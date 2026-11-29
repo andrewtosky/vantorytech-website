@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/assets/vantory-favicon.svg" type="image/svg+xml">
+<title>Re’em 需求问卷 · Vantory</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/for-reem-tatabr.css">
+</head>
+<body>
+<header class="top"><a href="/" class="logo" aria-label="Vantory Technologies"><img src="/assets/vantory-logo-light.svg" alt="Vantory Technologies" width="146" height="24"></a></header>
+<main>
+  <div class="intro">
+    <p class="eyebrow">Re’em Yarra Valley</p>
+    <h1>需求问卷 <span>Interest check</span></h1>
+    <p>Helen、Joey 您好！感谢您的时间。请为以下项目打分（1 = 不感兴趣，5 = 非常感兴趣），大约两分钟。不确定的可以跳过。</p>
+    <p class="en">Please rate each item from 1 (not interested) to 5 (very interested). It takes about two minutes. Skip anything you are unsure about.</p>
+  </div>
+  <form id="survey" novalidate>
+    <section class="group">
+      <h2>葡萄园 <span>Vineyard</span></h2>
+      <fieldset class="item" data-label="Robots that carry picked grapes out of the rows at harvest">
+        <legend><span class="zh">采收时帮忙运送葡萄出行间的机器人</span><span class="en">Robots that carry picked grapes out of the rows at harvest</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="v1" value="1"><span>1</span></label><label class="r"><input type="radio" name="v1" value="2"><span>2</span></label><label class="r"><input type="radio" name="v1" value="3"><span>3</span></label><label class="r"><input type="radio" name="v1" value="4"><span>4</span></label><label class="r"><input type="radio" name="v1" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="Robotic ground sprayer">
+        <legend><span class="zh">喷药机器人（地面）</span><span class="en">Robotic ground sprayer</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="v2" value="1"><span>1</span></label><label class="r"><input type="radio" name="v2" value="2"><span>2</span></label><label class="r"><input type="radio" name="v2" value="3"><span>3</span></label><label class="r"><input type="radio" name="v2" value="4"><span>4</span></label><label class="r"><input type="radio" name="v2" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="AI monitoring of vine health, yield and harvest timing">
+        <legend><span class="zh">葡萄长势、产量和采收时间的AI监测</span><span class="en">AI monitoring of vine health, yield and harvest timing</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="v3" value="1"><span>1</span></label><label class="r"><input type="radio" name="v3" value="2"><span>2</span></label><label class="r"><input type="radio" name="v3" value="3"><span>3</span></label><label class="r"><input type="radio" name="v3" value="4"><span>4</span></label><label class="r"><input type="radio" name="v3" value="5"><span>5</span></label></div>
+      </fieldset>
+    </section>
+    <section class="group">
+      <h2>酒厂 <span>Winery</span></h2>
+      <fieldset class="item" data-label="Automated pump-overs and cap management">
+        <legend><span class="zh">自动打循环 / 压帽（减少人工压帽）</span><span class="en">Automated pump-overs and cap management</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="w1" value="1"><span>1</span></label><label class="r"><input type="radio" name="w1" value="2"><span>2</span></label><label class="r"><input type="radio" name="w1" value="3"><span>3</span></label><label class="r"><input type="radio" name="w1" value="4"><span>4</span></label><label class="r"><input type="radio" name="w1" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="Automatic ferment monitoring with alerts">
+        <legend><span class="zh">发酵罐温度和糖度自动监测与提醒</span><span class="en">Automatic ferment monitoring with alerts</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="w2" value="1"><span>1</span></label><label class="r"><input type="radio" name="w2" value="2"><span>2</span></label><label class="r"><input type="radio" name="w2" value="3"><span>3</span></label><label class="r"><input type="radio" name="w2" value="4"><span>4</span></label><label class="r"><input type="radio" name="w2" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="Automated tank and barrel cleaning">
+        <legend><span class="zh">酒罐和酒桶自动清洗</span><span class="en">Automated tank and barrel cleaning</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="w3" value="1"><span>1</span></label><label class="r"><input type="radio" name="w3" value="2"><span>2</span></label><label class="r"><input type="radio" name="w3" value="3"><span>3</span></label><label class="r"><input type="radio" name="w3" value="4"><span>4</span></label><label class="r"><input type="radio" name="w3" value="5"><span>5</span></label></div>
+      </fieldset>
+    </section>
+    <section class="group">
+      <h2>餐厅厨房 <span>Restaurant kitchen</span></h2>
+      <fieldset class="item" data-label="Dishwashing and pot-washing automation">
+        <legend><span class="zh">洗碗、洗锅等后厨自动化</span><span class="en">Dishwashing and pot-washing automation</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="k1" value="1"><span>1</span></label><label class="r"><input type="radio" name="k1" value="2"><span>2</span></label><label class="r"><input type="radio" name="k1" value="3"><span>3</span></label><label class="r"><input type="radio" name="k1" value="4"><span>4</span></label><label class="r"><input type="radio" name="k1" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="Stir-fry robot for standard and banquet dishes">
+        <legend><span class="zh">炒菜机器人（适合标准菜和宴会菜）</span><span class="en">Stir-fry robot for standard and banquet dishes</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="k2" value="1"><span>1</span></label><label class="r"><input type="radio" name="k2" value="2"><span>2</span></label><label class="r"><input type="radio" name="k2" value="3"><span>3</span></label><label class="r"><input type="radio" name="k2" value="4"><span>4</span></label><label class="r"><input type="radio" name="k2" value="5"><span>5</span></label></div>
+      </fieldset>
+    </section>
+    <section class="group">
+      <h2>酒店 <span>Hotel</span></h2>
+      <fieldset class="item" data-label="Floor-cleaning robot for the restaurant, function room and corridors">
+        <legend><span class="zh">餐厅、宴会厅和走廊的清洁机器人</span><span class="en">Floor-cleaning robot for the restaurant, function room and corridors</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="h1" value="1"><span>1</span></label><label class="r"><input type="radio" name="h1" value="2"><span>2</span></label><label class="r"><input type="radio" name="h1" value="3"><span>3</span></label><label class="r"><input type="radio" name="h1" value="4"><span>4</span></label><label class="r"><input type="radio" name="h1" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="Robot to move linen trolleys and dishes">
+        <legend><span class="zh">运送布草和餐具的机器人</span><span class="en">Robot to move linen trolleys and dishes</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="h2" value="1"><span>1</span></label><label class="r"><input type="radio" name="h2" value="2"><span>2</span></label><label class="r"><input type="radio" name="h2" value="3"><span>3</span></label><label class="r"><input type="radio" name="h2" value="4"><span>4</span></label><label class="r"><input type="radio" name="h2" value="5"><span>5</span></label></div>
+      </fieldset>
+    </section>
+    <section class="group">
+      <h2>整个酒庄 <span>Whole estate</span></h2>
+      <fieldset class="item" data-label="Coolroom, fridge and equipment monitoring with early warnings">
+        <legend><span class="zh">冷库、冰箱和设备监测，出问题提前报警</span><span class="en">Coolroom, fridge and equipment monitoring with early warnings</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="e1" value="1"><span>1</span></label><label class="r"><input type="radio" name="e1" value="2"><span>2</span></label><label class="r"><input type="radio" name="e1" value="3"><span>3</span></label><label class="r"><input type="radio" name="e1" value="4"><span>4</span></label><label class="r"><input type="radio" name="e1" value="5"><span>5</span></label></div>
+      </fieldset>
+      <fieldset class="item" data-label="One daily report across the winery, restaurant and hotel">
+        <legend><span class="zh">每天一份全酒庄运营报告（酒厂、餐厅、酒店）</span><span class="en">One daily report across the winery, restaurant and hotel</span></legend>
+        <div class="scale" role="radiogroup"><label class="r"><input type="radio" name="e2" value="1"><span>1</span></label><label class="r"><input type="radio" name="e2" value="2"><span>2</span></label><label class="r"><input type="radio" name="e2" value="3"><span>3</span></label><label class="r"><input type="radio" name="e2" value="4"><span>4</span></label><label class="r"><input type="radio" name="e2" value="5"><span>5</span></label></div>
+      </fieldset>
+    </section>
+    <section class="group">
+      <h2>几个简单问题 <span>A few quick facts</span></h2>
+      <div class="field"><label for="f1"><span class="zh">大概有多少个发酵罐？</span><span class="en">About how many fermentation tanks?</span></label><input id="f1" type="text" autocomplete="off"></div>
+      <div class="field"><label for="f2"><span class="zh">人工采摘大约占多少？采收季大概请多少临时工？</span><span class="en">Roughly what share is hand-picked, and how many seasonal pickers at harvest?</span></label><input id="f2" type="text" autocomplete="off"></div>
+      <div class="field"><label for="f3"><span class="zh">装瓶是在酒庄自己做，还是请流动装瓶服务？</span><span class="en">Do you bottle on site or use a mobile bottler?</span></label><select id="f3"><option value="">请选择 Choose one</option><option>自己装瓶 On site</option><option>流动装瓶 Mobile bottler</option><option>其他 Other</option></select></div>
+      <div class="field"><label for="f4"><span class="zh">还有其他最想解决的问题吗？</span><span class="en">Anything else you most want to solve?</span></label><textarea id="f4" rows="3"></textarea></div>
+    </section>
+    <section class="group send">
+      <div class="field two">
+        <div><label for="s-name"><span class="zh">您的名字</span><span class="en">Your name</span></label><input id="s-name" type="text" autocomplete="name" required></div>
+        <div><label for="s-email"><span class="zh">邮箱</span><span class="en">Email</span></label><input id="s-email" type="email" autocomplete="email" required></div>
+      </div>
+      <input type="checkbox" name="botcheck" id="s-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn">提交 Send</button>
+      <p class="status" id="s-status" role="status" aria-live="polite"></p>
+      <p class="fine">我们只会用这些信息为您准备方案。Your answers are only used to prepare your proposal. <a href="/privacy.html">Privacy Policy</a></p>
+    </section>
+  </form>
+</main>
+<script src="/assets/for-reem-tatabr.js"></script>
+</body>
+</html>

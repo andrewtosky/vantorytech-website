@@ -1,0 +1,87 @@
+{
+  "preparedOn": "November 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Arnott's Biscuit Lines",
+  "company": "The Arnott's Group",
+  "short": "Arnott's",
+  "site": "NSW, Victoria, Queensland and South Australia",
+  "shape": "flatbag",
+  "productName": "Plain sweet biscuits 250 g",
+  "productShort": "biscuit packs",
+  "headline": "Every pack of biscuits checked, not a sample.",
+  "formProduct": "Sweet and savoury biscuits in sealed packs",
+  "labelTop": "SWEET BISCUITS",
+  "labelMain": "PLAIN SWEET",
+  "labelSize": "250 g",
+  "wrongTop": "SWEET BISCUITS",
+  "wrongMain": "CHOC COATED",
+  "code": "BB 30 MAY 27 L1334",
+  "codeWrong": "BB 30 MAY 26 L1334",
+  "lid": "#dfe6ec",
+  "label": "#FFFFFF",
+  "labelInk": "#8B1E2D",
+  "wrongLabel": "#F2E2C4",
+  "body": "#e9d3a0",
+  "fill": "#d9b77a",
+  "lineType": "biscuit packing line",
+  "vatsLabel": "Ovens and cooling",
+  "visitLine": "Call and visit to one of your bakeries",
+  "heroLede": "With many biscuit varieties running across your bakeries every day, the seal, the label and the best-before code are what keep each run right. Here's what a camera check could look like on your packing lines. Scroll through, then adjust the estimate at the end to your own numbers.",
+  "lidLede": "The camera checks every pack is sealed straight across at both ends, with no creases and no crumbs caught in the seal. A pack that is not sealed goes stale before its date.",
+  "labelLede": "Two varieties in the same pack size can look alike on a fast line. The camera checks every pack carries the right label for the biscuit inside, straight and intact, which matters most for allergen labelling.",
+  "codeLede": "The best-before and batch code has to be right and readable on every pack. The system reads the printed code and compares it with the variety and date set at changeover.",
+  "objectLede": "Film offcuts, glove pieces and loose machine parts can end up close to the line. The camera over the belt spots anything that should not be there before it reaches a carton.",
+  "vocab": {
+    "unit": "pack",
+    "units": "packs",
+    "c1": "Bag seals",
+    "c1h": "Bags sealed straight across",
+    "chips": [
+      "Open seals",
+      "Creased seals",
+      "Crumbs in the seal"
+    ],
+    "r1": [
+      "Seal creased",
+      "Pack not sealed",
+      "Crumbs caught in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, label and code OK",
+    "lidder": "Pack sealer",
+    "filler": "Flow wrapper",
+    "coder": "Date coder",
+    "alert": "Four creased seals in fifteen minutes on Line 1. Check the flow wrapper.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before and batch codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 0? D?C 2? L0??"
+  },
+  "extra": [
+    [
+      "<h2 id=\"h-label\">The right label for the run</h2>",
+      "<h2 id=\"h-label\">The right label for the product</h2>"
+    ],
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"400000\">$400,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a large biscuit maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 150000,
+    "days": 300,
+    "hours": 50,
+    "rate": 50,
+    "recall": 400000,
+    "recalls": 1,
+    "penalty": 60000,
+    "escape": 6
+  },
+  "slug": "arnotts",
+  "wholeOperation": true,
+  "wholeSites": "bakeries"
+}

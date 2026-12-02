@@ -1,0 +1,84 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Chilled dispatch",
+  "pageTitle": "NMPS Food Group Lines",
+  "company": "NMPS Food Group",
+  "short": "NMPS",
+  "site": "Preston, VIC",
+  "shape": "tray",
+  "productName": "Crumbed chicken schnitzel 400 g",
+  "productShort": "crumbed and marinated trays",
+  "headline": "Every tray and pack checked, not a sample.",
+  "formProduct": "Crumbed, marinated and plant-based products in retail trays and food-service packs",
+  "labelTop": "CRUMBED CHICKEN",
+  "labelMain": "SCHNITZEL",
+  "labelSize": "400 g",
+  "wrongTop": "PLANT-BASED",
+  "wrongMain": "SCHNITZEL",
+  "code": "USE BY 10 DEC 26 L0343",
+  "codeWrong": "USE BY 10 NOV 26 L0343",
+  "lid": "#e9eef2",
+  "label": "#FFFFFF",
+  "labelInk": "#8A4B12",
+  "wrongLabel": "#E3EED9",
+  "body": "#2b2b2b",
+  "fill": "#d6a24a",
+  "lineType": "value-added tray line",
+  "vatsLabel": "Crumbing and marinating",
+  "visitLine": "Call and visit to Preston",
+  "heroLede": "With crumbed, marinated and plant-based products packed for supermarkets, quick-service restaurants and food service, plus private-label runs for other brands, a lifted seal or the wrong label goes straight to a customer. Here's what a camera check could look like across your lines. Scroll through, then adjust the estimate at the end to your own numbers.",
+  "lidLede": "The camera checks every tray has its film on and sealed all the way round, with no crumb or product caught in the seal. A leaking tray of raw chicken comes back as a store complaint.",
+  "labelLede": "A crumbed chicken schnitzel and a plant-based schnitzel look almost the same through the film, and private-label runs change the artwork again. The camera checks every pack carries the right label for the run, straight and intact.",
+  "codeLede": "Chilled product has a short shelf life, so the use-by date has to be right on every pack. The system reads the printed date and batch code and compares them with the product and date set at changeover.",
+  "objectLede": "Glove pieces, blue plastic and tray offcuts are all close at hand on a busy processing floor. The camera over the belt spots anything that should not be there before it reaches a carton.",
+  "vocab": {
+    "unit": "tray",
+    "units": "trays",
+    "c1": "Film and seals",
+    "c1h": "Film on and sealed all round",
+    "chips": [
+      "Missing film",
+      "Creased seals",
+      "Product in the seal"
+    ],
+    "r1": [
+      "Seal creased",
+      "Film missing",
+      "Crumb caught in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, label and code OK",
+    "lidder": "Tray sealer",
+    "filler": "Tray loader",
+    "coder": "Label and code printer",
+    "alert": "Four creased seals in fifteen minutes on Line 1. Check the tray sealer.",
+    "smudge": "USE BY 0? D?C 2? L03??",
+    "wrongCode": "Wrong month: NOV printed, DEC expected",
+    "retailer": "store"
+  },
+  "extra": [
+    [
+      "<h2 id=\"h-label\">The right label for the run</h2>",
+      "<h2 id=\"h-label\">The right label for the product</h2>"
+    ],
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"300000\">$300,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a value-added meat and poultry processor: product destroyed, retrieval, customer fees and lost sales. Use your own figure below.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 60000,
+    "days": 280,
+    "hours": 40,
+    "rate": 50,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 50000,
+    "escape": 6
+  },
+  "slug": "nmps-food-group",
+  "wholeOperation": true,
+  "wholeSites": "sites"
+}

@@ -15,11 +15,13 @@ logo = open(os.path.join(HERE, 'vantory-logo.svg')).read().strip()
 tpl = open(os.path.join(HERE, 'safety-floor.html')).read()
 js = open(os.path.join(HERE, 'safety-floor.js')).read()
 jscfg = {k: cfg[k] for k in ['machines', 'report', 'stations', 'shop', 'shopLabel', 'lineLabel', 'yardLabel', 'nearWhere', 'zoneWhere', 'ppeWhere', 'okWhere', 'machPill', 'machFeed']}
+for k in ['item', 'laterTag']:
+    if k in cfg: jscfg[k] = cfg[k]
 js = js.replace('/*CFG*/{}', json.dumps(jscfg, ensure_ascii=False))
 rep = {
  'TITLE': e(cfg['pageTitle']), 'COMPANY': e(cfg['company']), 'SHORT': e(cfg['short']), 'HEADLINE': e(cfg['headline']),
  'HEROLEDE': e(cfg['heroLede']), 'FORKLEDE': e(cfg['forkLede']), 'ZONELEDE': e(cfg['zoneLede']), 'PPELEDE': e(cfg['ppeLede']),
- 'MACHLEDE': e(cfg['machLede']), 'MACHALERT': e(cfg['machAlert']), 'VISIT': e(cfg['visit']),
+ 'MACHLEDE': e(cfg['machLede']), 'ZONEH': e(cfg.get('zoneHead', 'Exclusion zones under gantries and around machines')), 'LATERNAV': e(cfg.get('laterNav', 'What comes next')), 'MACHALERT': e(cfg['machAlert']), 'VISIT': e(cfg['visit']),
  'AREAS': ''.join('<option>%s</option>' % e(a) for a in cfg['areas']),
  'LATER': '\n        '.join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in cfg['later']),
  'LOGO': logo, 'BASECSS': basecss,

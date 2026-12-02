@@ -1,0 +1,120 @@
+{
+  "slug": "sutton-tools",
+  "pageTitle": "Sutton Tools Production Floor",
+  "company": "Sutton Tools",
+  "short": "Sutton Tools",
+  "headline": "A safer, steadier production floor, every shift.",
+  "heroLede": "Sutton Tools makes drills, taps, end mills and other cutting tools, with grinders, heat treatment, forklifts and people sharing the floor all day. This page shows how cameras and sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across your manufacturing sites.",
+  "forkLede": "Cameras over aisles, crossings and loading areas track forklifts and people together. When a forklift and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around robot cells, heat treatment furnaces and automated loaders. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "At the grinders, heat treatment and coating areas, the cameras check for safety glasses, hearing protection and gloves, and flag a miss to the area leader.",
+  "machLede": "Sensors on the CNC grinders, furnaces, compressors and coolant systems learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix.",
+  "machAlert": "CNC grinder 4: spindle vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Spindle vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "CNC grinder 2",
+      "health": 93
+    },
+    {
+      "name": "CNC grinder 4",
+      "health": 62,
+      "warn": true
+    },
+    {
+      "name": "Heat treatment furnace",
+      "health": 90
+    },
+    {
+      "name": "Air compressor",
+      "health": 88
+    }
+  ],
+  "report": [
+    [
+      "Main crossing",
+      8
+    ],
+    [
+      "Robot cell zone",
+      5
+    ],
+    [
+      "Grinding PPE",
+      12
+    ],
+    [
+      "Dispatch dock",
+      4
+    ]
+  ],
+  "stations": [
+    "Blanks and cutting",
+    "Grinding",
+    "Heat treatment",
+    "Coating",
+    "Inspection and pack"
+  ],
+  "shop": [
+    {
+      "name": "Bar cutting",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "CNC grinder 4",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Heat treatment",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Stores",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Cutting, grinding and heat treatment",
+  "lineLabel": "Tool production line",
+  "yardLabel": "Packing and dispatch",
+  "nearWhere": "Main crossing, forklift aisle",
+  "zoneWhere": "Grinding cell, robot loader",
+  "ppeWhere": "Grinding area",
+  "okWhere": "Production hall",
+  "visit": "Call and visit to one of your sites",
+  "areas": [
+    "Grinding and machining",
+    "Heat treatment and coating",
+    "Forklift aisles and loading",
+    "Packing and dispatch",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Tool inspection",
+      "A camera checks every drill and tap for chips, burrs, coating faults and the right size marking before packing. This needs a model trained on your tools, so we scope it with your quality team."
+    ],
+    [
+      "Pack and label checks",
+      "Confirm the right tool and label are in every pack and set before it leaves."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: tool inspection camera",
+  "zoneHead": "Exclusion zones around cells and machines",
+  "laterNav": "What comes next"
+}

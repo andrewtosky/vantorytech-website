@@ -7,7 +7,7 @@ import re, sys
 
 def apply(s, sites='plants'):
     s = s.replace('<h2 id="h-trial">One camera, one line, alerts only</h2>',
-                  '<h2 id="h-trial">Every line and %s, one system</h2>' % {'plants': 'plant', 'sites': 'site', 'breweries': 'brewery'}.get(sites, sites))
+                  '<h2 id="h-trial">Every line and %s, one system</h2>' % {'plants': 'plant', 'sites': 'site', 'breweries': 'brewery', 'bakeries': 'bakery', 'mills': 'mill', 'wineries': 'winery'}.get(sites, sites))
     s = re.sub(r'We watch the [a-z ]+ line run and choose the inspection point\.',
                'We walk your lines with your team and map where checks are needed across your %s.' % sites, s)
     s = s.replace('<p class="callout">Our equipment never stops your line. Automatic rejects come in phase two, with your maintenance team.</p>',

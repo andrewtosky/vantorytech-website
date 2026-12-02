@@ -161,7 +161,22 @@ flat(66, 0.1, basic(COL.ok, 0.7), 0, WALK_Z - 1.1, 0.045); flat(66, 0.1, basic(C
 for (var zz = AISLE_Z - 2.3; zz < AISLE_Z + 2.4; zz += 0.7) flat(2.2, 0.38, basic(0xeef1f6, 0.55), CROSS_X, zz, 0.05);
 
 /* ---------- caravans ---------- */
+function makeCrate(){
+  // a stillage of tools moving through the cells: blanks, ground, packed
+  var g = new THREE.Group();
+  box(3.2, 0.25, 2.2, 0x6b4f2e, 0, 0.6, 0, g);
+  [-1.5, 1.5].forEach(function(x){ [-1.0, 1.0].forEach(function(z){ box(0.12, 1.6, 0.12, COL.dark, x, 1.3, z, g); }); });
+  var bars = new THREE.Group(); g.add(bars);
+  for (var i = -1.2; i <= 1.21; i += 0.3) for (var j = -0.8; j <= 0.81; j += 0.4){ var b = cyl(0.08, 0.08, 0.9, 0x9aa6bd, i, 1.2, j, bars, 8); }
+  var ground = new THREE.Group(); g.add(ground);
+  for (var i2 = -1.2; i2 <= 1.21; i2 += 0.3) for (var j2 = -0.8; j2 <= 0.81; j2 += 0.4){ cyl(0.08, 0.08, 0.9, 0xd4a537, i2, 1.2, j2, ground, 8); }
+  var packed = new THREE.Group(); g.add(packed);
+  for (var a = -1; a <= 1; a += 1) for (var c = -0.5; c <= 0.5; c += 1){ box(0.9, 0.7, 0.9, lam(COL.white), a, 1.1, c, packed); box(0.92, 0.12, 0.92, lam(COL.blue), a, 1.1, c, packed); }
+  g.userData.set = function(stage){ bars.visible = stage <= 1; ground.visible = stage === 2; packed.visible = stage >= 3; };
+  scene.add(g); return g;
+}
 function makeVan(){
+  if (CFG.item === 'crate') return makeCrate();
   var g = new THREE.Group();
   var frame = new THREE.Group(); g.add(frame);
   box(8.2, 0.25, 0.18, COL.dark, 0, 0.75, -1.0, frame); box(8.2, 0.25, 0.18, COL.dark, 0, 0.75, 1.0, frame);
@@ -331,7 +346,7 @@ tag('No safety glasses', 'warn', function(){ return sawOp.position.clone().setY(
 tag('Glasses and hearing protection zone', 'station', V(S0.x, 3.6, SHOP_Z - 2.6), function(){ return stop === 3; });
 tag(CFG.machPill, 'warn', V(S1.x, 4.8, SHOP_Z), function(){ return stop === 4; });
 CFG.shop.forEach(function(m, i){ if (!m.warn) tag(m.name, 'ok', V(SHOP3D[i][0], 4.0, SHOP_Z - 2.2), function(){ return stop === 4; }); });
-tag('Next step: finished van check', 'later', V(STX[4] + 4.8, 5.8, LINE_Z), function(){ return stop === 7; });
+tag(CFG.laterTag || 'Next step: finished van check', 'later', V(STX[4] + 4.8, 5.8, LINE_Z), function(){ return stop === 7; });
 tag('Hotspot: main crossing', 'alert', V(CROSS_X, 1.5, AISLE_Z), function(){ return stop === 5; });
 
 /* ---------- camera shots per stop ---------- */

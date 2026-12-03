@@ -4,7 +4,7 @@
   "company": "PACCAR Australia",
   "short": "PACCAR",
   "headline": "A safer, steadier production floor, every shift.",
-  "heroLede": "Your Bayswater plant builds Kenworth and DAF trucks, with overhead cranes, forklifts, tugs and people working side by side all day, and parts moving out through your distribution centres. This page shows how your existing cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across your sites.",
+  "heroLede": "Building Kenworth and DAF trucks and moving parts across Australia means overhead cranes, forklifts, tugs and people working side by side every shift. This page shows how your existing cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across your whole operation.",
   "forkLede": "Cameras over aisles, crossings and the parts docks track forklifts, tugs and people together. When a vehicle and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
   "zoneLede": "Zones are drawn under overhead crane lifts, around the cab and chassis marriage point, and at the paint shop. If someone steps inside while a lift is moving, the system raises an alert and logs a clip.",
   "ppeLede": "At welding, paint and heavy assembly stations the cameras check for safety glasses, hearing protection, gloves and hi-vis, and flag a miss to the area leader.",
@@ -91,7 +91,7 @@
   "zoneWhere": "Cab marriage, crane lift",
   "ppeWhere": "Welding area",
   "okWhere": "Assembly hall",
-  "visit": "Call and visit to Bayswater",
+  "visit": "Call and visit to one of your sites",
   "areas": [
     "Chassis and assembly line",
     "Paint shop",

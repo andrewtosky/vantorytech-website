@@ -1,0 +1,116 @@
+{
+  "slug": "fletcher-building",
+  "pageTitle": "Fletcher Building Plants",
+  "company": "Fletcher Building Australia",
+  "short": "Fletcher Building",
+  "headline": "Safer, steadier plants across every business, every shift.",
+  "heroLede": "Fletcher Building's Australian businesses, including Laminex, Iplex, Stramit and Fletcher Insulation, make board, pipe, steel roofing and insulation at plants across the country, with presses, extruders, roll formers, forklifts and people sharing the floor every shift. This page shows how cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every plant in one system.",
+  "forkLede": "Cameras over aisles, crossings and the dispatch yard track forklifts and people together. When a forklift and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around presses, roll formers, extruder take-offs and saws. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "Around presses, roll formers and cutting stations the cameras check for safety glasses, gloves, hearing protection and high-vis where needed, and flag a miss to the area leader.",
+  "machLede": "Sensors on presses, extruders, roll formers and compressors learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix.",
+  "machAlert": "Roll former 2: motor vibration rising for 5 days. Suggested check within the week.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Board press 1",
+      "health": 90
+    },
+    {
+      "name": "Roll former 2",
+      "health": 60,
+      "warn": true
+    },
+    {
+      "name": "Pipe extruder 3",
+      "health": 88
+    },
+    {
+      "name": "Air compressor",
+      "health": 85
+    }
+  ],
+  "report": [
+    [
+      "Dispatch crossing",
+      9
+    ],
+    [
+      "Roll former zone",
+      6
+    ],
+    [
+      "Press area PPE",
+      8
+    ],
+    [
+      "Saw station",
+      4
+    ]
+  ],
+  "stations": [
+    "Raw materials",
+    "Pressing and extrusion",
+    "Roll forming",
+    "Cutting and finishing",
+    "Dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Coil store",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Roll former 2",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Board press",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Saw",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Pressing and roll forming",
+  "lineLabel": "Finishing line",
+  "yardLabel": "Warehouse and dispatch",
+  "nearWhere": "Dispatch yard, forklift crossing",
+  "zoneWhere": "Roll former cell",
+  "ppeWhere": "Press area",
+  "okWhere": "Finishing hall",
+  "visit": "Call and visit to one of your plants",
+  "areas": [
+    "Pressing and laminating",
+    "Extrusion",
+    "Roll forming and cutting",
+    "Forklift aisles and dispatch",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Product and label checks",
+      "A camera at the end of each line checks product dimensions, finish and labels before dispatch."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: product and label checks",
+  "zoneHead": "Exclusion zones around presses and roll formers",
+  "laterNav": "What comes next"
+}

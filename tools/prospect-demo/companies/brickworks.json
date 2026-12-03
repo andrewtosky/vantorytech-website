@@ -1,0 +1,116 @@
+{
+  "slug": "brickworks",
+  "pageTitle": "Brickworks Plants",
+  "company": "Brickworks",
+  "short": "Brickworks",
+  "headline": "Safer, steadier brick plants, every shift.",
+  "heroLede": "Brickworks makes bricks, pavers, roof tiles and masonry at 19 plants across Australia, with presses, kilns, setting machines, forklifts and people sharing the floor every shift. This page shows how cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every plant in one system.",
+  "forkLede": "Cameras over the packing area, kiln car tracks and yard crossings track forklifts and people together. When a forklift and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around setting and dehacking machines, kiln car transfers and robot cells. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "In pressing, kiln and packing areas the cameras check for hard hats, high-vis, safety glasses and dust masks where needed, and flag a miss to the area leader.",
+  "machLede": "Sensors on extruders, presses, kiln fans and compressors learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix around firing schedules.",
+  "machAlert": "Kiln exhaust fan 2: vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Extruder 1",
+      "health": 91
+    },
+    {
+      "name": "Kiln exhaust fan 2",
+      "health": 58,
+      "warn": true
+    },
+    {
+      "name": "Setting machine",
+      "health": 88
+    },
+    {
+      "name": "Air compressor",
+      "health": 86
+    }
+  ],
+  "report": [
+    [
+      "Packing area crossing",
+      8
+    ],
+    [
+      "Setting machine zone",
+      5
+    ],
+    [
+      "Pressing PPE",
+      10
+    ],
+    [
+      "Yard and dispatch",
+      6
+    ]
+  ],
+  "stations": [
+    "Clay preparation",
+    "Extrusion and pressing",
+    "Setting and drying",
+    "Kiln",
+    "Packing and dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Clay store",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Kiln fan 2",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Extruder",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Dryer",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Extrusion and kiln",
+  "lineLabel": "Packing line",
+  "yardLabel": "Yard and dispatch",
+  "nearWhere": "Packing area, forklift crossing",
+  "zoneWhere": "Setting machine cell",
+  "ppeWhere": "Pressing area",
+  "okWhere": "Kiln hall",
+  "visit": "Call and visit to one of your plants",
+  "areas": [
+    "Clay preparation and pressing",
+    "Setting, drying and kilns",
+    "Packing and forklift aisles",
+    "Yard and dispatch",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Product and pack checks",
+      "A camera on each packing line checks packs are strapped and wrapped, and labels match the product being packed."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: pack and label checks",
+  "zoneHead": "Exclusion zones around machines and kiln transfers",
+  "laterNav": "What comes next"
+}

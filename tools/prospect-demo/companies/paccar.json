@@ -1,0 +1,116 @@
+{
+  "slug": "paccar",
+  "pageTitle": "PACCAR Assembly Floor",
+  "company": "PACCAR Australia",
+  "short": "PACCAR",
+  "headline": "A safer, steadier production floor, every shift.",
+  "heroLede": "Your Bayswater plant builds Kenworth and DAF trucks, with overhead cranes, forklifts, tugs and people working side by side all day, and parts moving out through your distribution centres. This page shows how your existing cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across your sites.",
+  "forkLede": "Cameras over aisles, crossings and the parts docks track forklifts, tugs and people together. When a vehicle and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn under overhead crane lifts, around the cab and chassis marriage point, and at the paint shop. If someone steps inside while a lift is moving, the system raises an alert and logs a clip.",
+  "ppeLede": "At welding, paint and heavy assembly stations the cameras check for safety glasses, hearing protection, gloves and hi-vis, and flag a miss to the area leader.",
+  "machLede": "Sensors on cranes, torque tools, paint booth fans and compressors learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix.",
+  "machAlert": "Overhead crane 2: hoist motor vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Hoist vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Overhead crane 1",
+      "health": 91
+    },
+    {
+      "name": "Overhead crane 2",
+      "health": 63,
+      "warn": true
+    },
+    {
+      "name": "Paint booth fans",
+      "health": 88
+    },
+    {
+      "name": "Air compressor",
+      "health": 86
+    }
+  ],
+  "report": [
+    [
+      "Parts dock crossing",
+      9
+    ],
+    [
+      "Crane lift zone",
+      6
+    ],
+    [
+      "Welding PPE",
+      10
+    ],
+    [
+      "Chassis line aisle",
+      4
+    ]
+  ],
+  "stations": [
+    "Chassis build",
+    "Axles and driveline",
+    "Cab marriage",
+    "Paint",
+    "Final inspection"
+  ],
+  "shop": [
+    {
+      "name": "Chassis rails",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Overhead crane 2",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Paint shop",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Parts store",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Chassis and paint",
+  "lineLabel": "Truck assembly line",
+  "yardLabel": "Final inspection and yard",
+  "nearWhere": "Parts dock crossing",
+  "zoneWhere": "Cab marriage, crane lift",
+  "ppeWhere": "Welding area",
+  "okWhere": "Assembly hall",
+  "visit": "Call and visit to Bayswater",
+  "areas": [
+    "Chassis and assembly line",
+    "Paint shop",
+    "Forklift and tug aisles",
+    "Parts distribution",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Build quality checks",
+      "Cameras at set stations check fittings, hoses and harnesses are in place before the truck moves on. This needs a model trained on your builds, so we scope it with your quality team."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as build sheets and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: build quality checks",
+  "zoneHead": "Exclusion zones around lifts and cells",
+  "laterNav": "What comes next"
+}

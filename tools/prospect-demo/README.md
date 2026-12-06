@@ -65,3 +65,7 @@ For prospects without a packing line (for example caravan makers), `build_safety
 python3 build_safety.py companies/jayco.json out/jayco.html          # preview
 python3 build_safety.py companies/jayco.json --publish jayco-<code>  # live page
 ```
+
+## Full-range pages (checks, safety, machine health, assistant)
+
+Add `"fullRange": true` to a line page's JSON (with `"wholeOperation": true`) to add three more stops after the shift report: safety on the floor (PPE, exclusion zones, forklift near misses from existing CCTV), machine health (warnings from machine and controller data) and a plant assistant (an example chat that answers from shift reports, procedures and machine logs). The estimate also gains downtime and injury inputs. Optional: `"frSites"` (three site names for the example dashboards) and `"frDowntime"` (example $ per hour of lost output). Code: `full_range.py`. Example: `companies/asahi-yatala.json`.

@@ -206,29 +206,36 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 @media (max-width:760px){ .prepared{display:none} .est-grid,.form2{grid-template-columns:1fr} .range{font-size:24px} }
 
 .feed{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;min-height:132px}
-.feed li{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;font-size:12.5px;background:var(--midnight-2);border:1px solid var(--line);border-radius:9px;padding:7px 9px;animation:feedin .35s ease}
+.feed li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;font-size:12.5px;background:var(--midnight-2);border:1px solid var(--line);border-radius:9px;padding:7px 9px;animation:feedin .35s ease}
 .feed li time{font:500 11px/1 var(--mono);color:var(--muted)}
 .feed li b{font-weight:600;color:var(--text)}
 .feed li small{display:block;color:var(--muted);font-size:11.5px}
 .tag{font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:5px;white-space:nowrap}
 .tag.ok{background:rgba(61,220,151,.16);color:var(--ok)} .tag.warn{background:rgba(255,181,71,.16);color:var(--warn)} .tag.bad{background:rgba(255,90,78,.18);color:#ff8b82}
 @keyframes feedin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.mh{display:flex;flex-direction:column;gap:7px}
-.mh .m{display:grid;grid-template-columns:1fr 92px 50px;gap:10px;align-items:center;font-size:12.5px}
-.mh .m span small{display:block;color:var(--muted);font-size:11px}
+.try{display:flex;flex-direction:column;gap:6px}
+.try-h{margin:0;font:600 11.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.try-b{display:flex;flex-wrap:wrap;gap:6px}
+.try-b button,.asks button{all:unset;cursor:pointer;font:500 12.5px/1.2 var(--font);color:var(--text);border:1px solid rgba(142,166,255,.45);background:rgba(35,80,245,.16);border-radius:999px;padding:8px 12px;transition:background .2s,border-color .2s}
+.try-b button:hover,.try-b button:focus-visible,.asks button:hover,.asks button:focus-visible{background:rgba(35,80,245,.35);border-color:var(--cobalt-soft)}
+.try-b button[disabled],.asks button[disabled]{opacity:.45;cursor:default}
+.mh{display:flex;flex-direction:column;gap:4px}
+.mh button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr 84px 44px;gap:10px;align-items:center;font-size:12.5px;padding:5px 8px;border-radius:8px;border:1px solid transparent}
+.mh button:hover,.mh button:focus-visible{background:var(--midnight-2)}
+.mh button[aria-pressed="true"]{background:var(--midnight-2);border-color:rgba(142,166,255,.45)}
+.mh small{display:block;color:var(--muted);font-size:11px}
 .mh .track{display:block;height:8px;border-radius:4px;background:#0E1A30;overflow:hidden}
-.mh .fill{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .8s,background .4s}
-.mh .fill.warn{background:var(--warn)} .mh .v{font:500 12px/1 var(--mono);text-align:right}
-.chat{display:flex;flex-direction:column;gap:8px;background:var(--midnight-2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:190px;max-height:280px;overflow:auto}
+.mh .fill{display:block;height:100%;border-radius:4px;background:var(--ok);transition:width .5s,background .4s}
+.mh .fill.warn{background:var(--warn)} .mh .fill.bad{background:var(--alert)} .mh .v{font:500 12px/1 var(--mono);text-align:right}
+.spark{display:block;width:100%;height:74px;background:var(--midnight-2);border:1px solid var(--line);border-radius:10px}
+.chat{display:flex;flex-direction:column;gap:8px;background:var(--midnight-2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:170px;max-height:260px;overflow:auto}
 .chat p{margin:0;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:10px;max-width:92%}
 .chat .q{align-self:flex-end;background:var(--cobalt);color:#fff}
 .chat .a{align-self:flex-start;background:#0E1A30;border:1px solid var(--line)}
 .chat .a.typing::after{content:"\258D";animation:blink 1s steps(1) infinite;color:var(--cobalt-soft)}
+.chat .src{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);color:var(--cobalt-soft)}
 @keyframes blink{50%{opacity:0}}
 .asks{display:flex;flex-wrap:wrap;gap:6px}
-.asks button{all:unset;cursor:pointer;font:500 12px/1.2 var(--font);color:var(--text);border:1px solid var(--line);background:var(--midnight-2);border-radius:999px;padding:7px 10px}
-.asks button:hover,.asks button:focus-visible{border-color:var(--cobalt-soft)}
-.asks button[disabled]{opacity:.45;cursor:default}
 @media (max-width:760px){
   .rail{display:none}
   .bar .logo svg{height:28px}
@@ -399,13 +406,20 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
     <div class="panel">
       <p class="eyebrow"><span class="dot"></span>Safety on the floor</p>
       <h2 id="h-safety">People and forklifts, watched on every shift</h2>
-      <p class="lede">The same system reads the CCTV cameras you already have. It spots missing PPE, people inside exclusion zones and forklift near misses, and alerts the area lead straight away. Nobody is identified by face, and footage stays on site.</p>
-      <ul class="feed" id="sf-feed" aria-live="off"></ul>
-            <p class="fact">Vehicles were involved in 42% of Australian worker deaths in 2024. <a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a></p>
+      <p class="lede">The same system reads the CCTV cameras you already have. It spots missing PPE, people inside robot zones and forklift near misses, and alerts the area lead straight away. Nobody is identified by face, and footage stays on site.</p>
+      <div class="try">
+        <p class="try-h">Try it on the floor</p>
+        <div class="try-b">
+          <button type="button" data-sf="zone">Walk into the robot zone</button>
+          <button type="button" data-sf="fork">Forklift near miss</button>
+          <button type="button" data-sf="ppe">Take off hearing protection</button>
+        </div>
+      </div>
+      <ul class="feed" id="sf-feed" aria-live="polite"></ul>
       <div class="save">
         <p class="save-h">Result elsewhere <em>Partner site overseas</em></p>
         <p class="big"><span>0</span><span class="per">safety violations recorded</span></p>
-        <p class="calc">A rubber products maker overseas brought recorded safety violations down to zero with this system. A trial measures the result on your floor.</p>
+        <p class="calc">A rubber products maker overseas brought recorded safety violations down to zero with this system. Vehicles were involved in 42% of Australian worker deaths in 2024 (<a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a>).</p>
       </div>
     </div>
   </section>
@@ -414,9 +428,11 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
     <div class="panel">
       <p class="eyebrow"><span class="dot"></span>Machine health</p>
       <h2 id="h-mh">A warning before the line stops</h2>
-      <p class="lede">It reads the data your machines and controllers already produce, such as vibration, temperature, motor current and cycle counts. When a filler, seamer or palletiser starts to drift, maintenance gets a warning and a likely cause before it turns into a breakdown.</p>
-      <div class="mh" id="mh"></div>
-      <p class="alertrow" id="mh-alert">Seamer 2 at Yatala: vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.</p>
+      <p class="lede">It reads the data your machines and controllers already produce, such as vibration, temperature and motor current. When a machine starts to drift, maintenance gets a warning and a likely cause. Pick a machine, or fast-forward three weeks.</p>
+      <div class="mh" id="mh" role="group" aria-label="Machines"></div>
+      <canvas class="spark" id="mh-spark" width="760" height="148" role="img" aria-label="Health trend for the selected machine"></canvas>
+      <div class="try-b"><button type="button" id="mh-ff">Fast-forward three weeks</button></div>
+      <p class="alertrow" id="mh-alert" hidden></p>
       <div class="save">
         <p class="save-h">Where it saves money <em>Example</em></p>
         <p class="big"><span class="num" data-to="480000">$480,000</span><span class="per">downtime avoided a year</span></p>
@@ -429,8 +445,8 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
     <div class="panel">
       <p class="eyebrow"><span class="dot"></span>Plant assistant</p>
       <h2 id="h-ai">Ask the plant, in plain English</h2>
-      <p class="lede">Supervisors and operators type a question and get an answer drawn from your shift reports, procedures, maintenance logs and the camera and safety data. It also drafts handovers and finds the right procedure. Try a question.</p>
-      <div class="chat" id="chat" aria-live="polite"><p class="a">Hi, I can see the line checks, safety alerts and machine data for every line and site. What do you need?</p></div>
+      <p class="lede">Supervisors type a question and get an answer drawn from shift reports, procedures, maintenance logs and the camera and safety data across Yatala, Abbotsford and Tullamarine. Try a question and watch where the answer comes from.</p>
+      <div class="chat" id="chat" aria-live="polite"><p class="a">I can see the line checks, safety alerts and machine data for every line and site. What do you need?</p></div>
       <div class="asks" id="asks">
         <button type="button" data-q="0">What stopped Line 3 last night?</button>
         <button type="button" data-q="1">Near misses across all sites this week?</button>
@@ -515,7 +531,7 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 
 <footer class="note">
   <p>Prepared for Asahi Beverages by Vantory Technologies, Melbourne. The line shown is an illustration of a typical beer canning line, not a model of your site, and the product labels are generic. Figures marked as guesses are ours, made from public information, and are not results from a client. All amounts in Australian dollars.</p>
-  <p>Sources: <a href="https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released">FSANZ, 2025 food recall statistics</a>; <a href="https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf">AFGC Product Recall Survey Report</a>; <a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a>. The safety feed, machine readings and assistant answers are examples, not your data. Safe Work Australia puts the median serious injury claim at $17,500 before lost output.</p>
+  <p>Sources: <a href="https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released">FSANZ, 2025 food recall statistics</a>; <a href="https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf">AFGC Product Recall Survey Report</a>; <a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a>. The safety floor, machine readings, site dashboards and assistant answers are examples, not your data. Safe Work Australia puts the median serious injury claim at $17,500 before lost output.</p>
 </footer>
 
 <script src="/assets/three-r128.min.js"></script>

@@ -757,6 +757,7 @@ function moveItem(it, dt, speed){
 
 
 /* ---------- full range: 3D scenes away from the line ---------- */
+var frFirst = scene.children.length;
 var FRZ = { safety: new THREE.Vector3(0, 0, 26), machines: new THREE.Vector3(-34, 0, 26), room: new THREE.Vector3(34, 0, 26) };
 var frStops = { sa: 6, sb: 7, sc: 8 };
 function frPad(cx, cz, w, d){
@@ -893,8 +894,12 @@ function drawRoom(){
 }
 drawRoom();
 var roomTimer = 0;
+var frObjs = scene.children.slice(frFirst), frShown = true;
 
 function frUpdate(dt, time, speed){
+  /* the safety floor, machine hall and control room sit away from the line: only draw them while the camera is travelling to or between them */
+  var fNow = stopFloat(), frOn = fNow > frStops.sa - 0.98 && fNow < frStops.sc + 0.98;
+  if (frOn !== frShown){ frShown = frOn; frObjs.forEach(function(o){ o.visible = frOn; }); }
   /* safety */
   var aSa = act[frStops.sa] || 0;
   if (aSa > 0.01){
@@ -902,10 +907,19 @@ function frUpdate(dt, time, speed){
     rArm.rotation.y = sf.zoneT > 0 ? rArm.rotation.y : Math.sin(time * 0.9) * 1.4;
     rFore.rotation.z = sf.zoneT > 0 ? rFore.rotation.z : Math.sin(time * 1.8) * 0.25;
     /* forklift loop along the walkway, faster pass during a near miss */
-    var fx = sf.forkT > 0 ? SZ.x - 5 + (4.5 - sf.forkT) * 2.6 : SZ.x + Math.sin(time * 0.35) * 10;
-    var fz = sf.forkT > 0 ? SZ.z - 3.4 : SZ.z + 0.4;
-    var dir = sf.forkT > 0 ? 1 : Math.cos(time * 0.35);
-    fork.position.set(fx, 0, fz); fork.rotation.y = dir >= 0 ? 0 : Math.PI;
+    /* idle loop stays clear of the robot zone (x < SZ.x - 6) and the racking; moves and turns are eased so it never jumps */
+    var tx = sf.forkT > 0 ? SZ.x - 3 + (4.5 - sf.forkT) * 2.2 : SZ.x + 4 + Math.sin(time * 0.35) * 6.5;
+    var tzF = sf.forkT > 0 ? SZ.z - 1.3 : SZ.z + 0.4; /* passes beside the walkway, close to the walker but never through them */
+    var e = Math.min(1, dt * 3);
+    var px = fork.position.x, pz = fork.position.z;
+    if (!fork.userData.init){ px = tx; pz = tzF; fork.userData.init = true; }
+    var fx = px + (tx - px) * e, fz = pz + (tzF - pz) * e;
+    var vx = fx - px, vz = fz - pz;
+    if (Math.abs(vx) + Math.abs(vz) > 0.002){
+      var want = Math.atan2(-vz, vx), cur = fork.rotation.y, d = Math.atan2(Math.sin(want - cur), Math.cos(want - cur));
+      fork.rotation.y = cur + d * Math.min(1, dt * 4);
+    }
+    fork.position.set(fx, 0, fz);
     forkRing.position.set(fx, 0.04, fz);
     /* walker crosses on the walkway */
     var wx = sf.forkT > 0 ? SZ.x + 2.5 - (4.5 - sf.forkT) * 0.6 : SZ.x - 12 + ((time * 1.2) % 24);

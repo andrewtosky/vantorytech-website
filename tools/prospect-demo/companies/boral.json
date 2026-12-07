@@ -1,0 +1,115 @@
+{
+  "slug": "boral",
+  "pageTitle": "Boral Sites",
+  "company": "Boral",
+  "short": "Boral",
+  "headline": "One system across your cement, quarry and concrete sites.",
+  "heroLede": "Boral runs more than 360 sites across Australia, from cement works like Berrima to quarries, concrete batch plants and asphalt plants, with crushers, kilns, conveyors, loaders, trucks and people sharing every site. This page shows how cameras and the data your machines already produce could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every site in one system. It connects to the cameras, machines and automation you already have.",
+  "forkLede": "Cameras over weighbridges, load-out bays, stockpiles and site crossings track loaders, trucks and people together. When a vehicle and a person come too close, or a loader moves through a pedestrian area, the site lead gets an alert straight away.",
+  "zoneLede": "Zones are drawn around crushers, conveyors, kiln inlets and batch plant mixers. If someone steps inside while equipment is running, the system raises an alert and logs a clip.",
+  "ppeLede": "At the crusher, kiln, mixer and load-out areas the cameras check for hard hats, high-vis, safety glasses and dust masks where needed, and flag a miss to the area leader.",
+  "machLede": "Readings from crushers, kiln fans, mill drives, conveyors and mixers show how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix instead of losing a shift of production.",
+  "machAlert": "Primary crusher bearing: vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Kiln ID fan",
+      "health": 90
+    },
+    {
+      "name": "Primary crusher",
+      "health": 56,
+      "warn": true
+    },
+    {
+      "name": "Cement mill drive",
+      "health": 88
+    },
+    {
+      "name": "Batch plant mixer",
+      "health": 86
+    }
+  ],
+  "report": [
+    [
+      "Load-out and weighbridge",
+      9
+    ],
+    [
+      "Crusher and conveyor zones",
+      6
+    ],
+    [
+      "Kiln area PPE",
+      8
+    ],
+    [
+      "Stockpiles and yard",
+      5
+    ]
+  ],
+  "stations": [
+    "Quarry and crushing",
+    "Raw mill",
+    "Kiln",
+    "Cement mill",
+    "Load-out and dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Crusher",
+      "x": 260,
+      "w": 200,
+      "warn": true
+    },
+    {
+      "name": "Raw mill",
+      "x": 520,
+      "w": 220
+    },
+    {
+      "name": "Kiln",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Cement mill",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Silos",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Crushing and kiln",
+  "lineLabel": "Load-out",
+  "yardLabel": "Stockpiles and yard",
+  "nearWhere": "Load-out, truck crossing",
+  "zoneWhere": "Primary crusher",
+  "ppeWhere": "Kiln area",
+  "okWhere": "Cement mill",
+  "visit": "Call and visit to one of your sites",
+  "areas": [
+    "Quarries and crushing",
+    "Cement works and kilns",
+    "Concrete and asphalt plants",
+    "Load-out and yards",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Plant assistant",
+      "Supervisors ask in plain English and get answers from shift reports, procedures, maintenance logs and alerts across your sites."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as dockets, permits and compliance paperwork."
+    ]
+  ],
+  "laterTag": "Next step: assistant and admin",
+  "zoneHead": "Exclusion zones around crushers, conveyors and mixers",
+  "laterNav": "What comes next"
+}

@@ -2,7 +2,9 @@
 line checks: safety on the floor, machine health and a plant assistant, all in one system.
 Each has its own interactive 3D scene away from the packing line (Andrew: "not still within the line checks").
 Used by build.py when a company JSON has "fullRange": true (apply after whole_op).
-Optional JSON fields: "frSites" (three site names), "frDowntime" (example $ per hour of downtime).
+Optional JSON fields: "frSites" (three site names), "frDowntime" (example $ per hour of downtime),
+"frReplace" (list of [old, new] pairs applied to the built page, to swap the default can-line
+machines, assistant questions and answers for the prospect's own line, e.g. carton lines).
 """
 import re, json
 
@@ -496,5 +498,8 @@ def apply(s, C):
     old = '  renderer.render(scene, camera);\n  requestAnimationFrame(frame);'
     assert old in s
     s = s.replace(old, '  frUpdate(dt, time, speed);\n' + old, 1)
+    for a, b in C.get('frReplace', []):
+        assert a in s, 'frReplace text not found: ' + a[:60]
+        s = s.replace(a, b)
     assert 'id="assistant"' in s and 'sf-feed' in s and '.chat{' in s
     return s

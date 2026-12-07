@@ -1,115 +1,231 @@
 {
-  "slug": "boral",
-  "pageTitle": "Boral Sites",
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Boral, One System",
   "company": "Boral",
   "short": "Boral",
-  "headline": "One system across your cement, quarry and concrete sites.",
-  "heroLede": "Boral runs more than 360 sites across Australia, from cement works like Berrima to quarries, concrete batch plants and asphalt plants, with crushers, kilns, conveyors, loaders, trucks and people sharing every site. This page shows how cameras and the data your machines already produce could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every site in one system. It connects to the cameras, machines and automation you already have.",
-  "forkLede": "Cameras over weighbridges, load-out bays, stockpiles and site crossings track loaders, trucks and people together. When a vehicle and a person come too close, or a loader moves through a pedestrian area, the site lead gets an alert straight away.",
-  "zoneLede": "Zones are drawn around crushers, conveyors, kiln inlets and batch plant mixers. If someone steps inside while equipment is running, the system raises an alert and logs a clip.",
-  "ppeLede": "At the crusher, kiln, mixer and load-out areas the cameras check for hard hats, high-vis, safety glasses and dust masks where needed, and flag a miss to the area leader.",
-  "machLede": "Readings from crushers, kiln fans, mill drives, conveyors and mixers show how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix instead of losing a shift of production.",
-  "machAlert": "Primary crusher bearing: vibration rising for 6 days. Suggested check within the week.",
-  "machPill": "Vibration rising",
-  "machFeed": "Vibration rising, check this week",
-  "machines": [
-    {
-      "name": "Kiln ID fan",
-      "health": 90
-    },
-    {
-      "name": "Primary crusher",
-      "health": 56,
-      "warn": true
-    },
-    {
-      "name": "Cement mill drive",
-      "health": 88
-    },
-    {
-      "name": "Batch plant mixer",
-      "health": 86
-    }
-  ],
-  "report": [
+  "site": "Cement works, quarries and plants across Australia",
+  "shape": "flatbag",
+  "productName": "General purpose cement 20 kg",
+  "productShort": "bags of cement",
+  "headline": "One system across your sites.",
+  "formProduct": "Bagged cement and packaged concrete products",
+  "labelTop": "CEMENT",
+  "labelMain": "GENERAL PURPOSE",
+  "labelSize": "20 kg",
+  "wrongTop": "CEMENT",
+  "wrongMain": "BUILDERS CEMENT",
+  "code": "MFD 02 DEC 26 L4 0815",
+  "codeWrong": "MFD 02 DEC 25 L4 0815",
+  "lid": "#c9c6bf",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#d8d4cc",
+  "fill": "#bdb8ae",
+  "lineType": "cement bagging line",
+  "vatsLabel": "Cement mill and silos",
+  "visitLine": "Call and visit to one of your sites",
+  "heroLede": "With more than 360 sites, from cement works like Berrima to quarries, concrete batch plants and packaging lines, small faults, near misses and machine wear add up fast. Here's what one system could look like across your sites: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bag is sealed at the valve and not split before it reaches the palletiser. A split bag of cement on a pallet is a mess on site and a claim from the customer.",
+  "labelLede": "General purpose and builders cement in the same 20 kg bag look much the same at line speed. The camera checks every bag carries the right print for the run, straight and readable.",
+  "codeLede": "The manufacture date and lot code tie every bag back to its mill run, which customers and quality audits rely on. The system reads the printed code on every bag and compares it with the product and date set at changeover.",
+  "objectLede": "Bag scraps, wrap offcuts and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before bags are palletised.",
+  "vocab": {
+    "unit": "bag",
+    "units": "bags",
+    "c1": "Bag seals",
+    "c1h": "Bags sealed and intact",
+    "chips": [
+      "Open valves",
+      "Split bags",
+      "Torn bags"
+    ],
+    "r1": [
+      "Valve not sealed",
+      "Bag split",
+      "Bag torn"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, print and code OK",
+    "lidder": "Valve sealer",
+    "filler": "Rotary packer",
+    "coder": "Date coder",
+    "alert": "Four unsealed valves in fifteen minutes. Check the valve sealer.",
+    "codes": "Manufacture codes",
+    "codesLong": "Manufacture dates and lot codes",
+    "code1": "Manufacture code",
+    "codeLower": "manufacture date",
+    "codeShort": "manufacture",
+    "smudge": "MFD 0? D?C 2? L4 08??",
+    "wrongCode": "Wrong year: 25 printed, 26 expected",
+    "audits": "quality audits",
+    "retailer": "customer"
+  },
+  "extra": [
     [
-      "Load-out and weighbridge",
-      9
+      "<h2 id=\"h-label\">The right label for the run</h2>",
+      "<h2 id=\"h-label\">The right label for the product</h2>"
     ],
     [
-      "Crusher and conveyor zones",
-      6
+      "['Case packer', X_PACK + 0.9",
+      "['Palletiser', X_PACK + 0.9"
     ],
     [
-      "Kiln area PPE",
-      8
+      "<p class=\"fact\">38% of Australian food recalls in 2025 were for undeclared allergens, with packaging errors among the main causes. <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ</a></p>",
+      "<p class=\"fact\">A bag with the wrong label is usually found by the customer, often after it has gone into their mix. That is when it costs the most to fix.</p>"
     ],
     [
-      "Stockpiles and yard",
-      5
+      "<p class=\"fact\">Foreign matter was the most common incident reported by manufacturers in the AFGC recall survey. <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC</a></p>",
+      ""
+    ],
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"250000\">$250,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one product recall: stock destroyed, retrieval, customer credits and lost sales. Use your own figure below.</p>"
+    ],
+    [
+      "Cost of one recall or withdrawal",
+      "Cost of one product recall"
+    ],
+    [
+      "Recalls or withdrawals in the past 5 years",
+      "Recalls or withdrawals in the past 5 years"
+    ],
+    [
+      "['Recall risk',",
+      "['Recall risk',"
+    ],
+    [
+      "how often recalls happen",
+      "how often recalls happen"
+    ],
+    [
+      "manual label and code checks",
+      "manual label and code checks"
+    ],
+    [
+      "Staff hours a week on label and code checks",
+      "Staff hours a week on label and code checks"
+    ],
+    [
+      "How are labels and codes checked today?",
+      "How are bags checked today?"
+    ],
+    [
+      "Tubs a day on the busiest line",
+      "Bags a day on the busiest line"
+    ],
+    [
+      "the product labels are generic",
+      "the bag labels shown are generic"
+    ],
+    [
+      "Retailer penalties and rejected loads a year",
+      "Customer claims and credits a year"
+    ],
+    [
+      "['Retailer penalties',",
+      "['Customer claims',"
+    ],
+    [
+      "retailer penalties a year",
+      "customer claims a year"
+    ],
+    [
+      "<p>Sources: <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>.</p>",
+      "<p>Sources: <a href=\"https://www.boral.com.au/\">Boral website</a>; <a href=\"https://data.safeworkaustralia.gov.au/\">Safe Work Australia</a>. The safety floor, machine readings, site dashboards and assistant answers are examples, not your data.</p>"
     ]
   ],
-  "stations": [
-    "Quarry and crushing",
-    "Raw mill",
-    "Kiln",
-    "Cement mill",
-    "Load-out and dispatch"
+  "est": {
+    "packs": 20000,
+    "days": 250,
+    "hours": 15,
+    "rate": 45,
+    "recall": 150000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 30
+  },
+  "slug": "boral",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Berrima",
+    "Maldon",
+    "Peppertree"
   ],
-  "shop": [
-    {
-      "name": "Crusher",
-      "x": 260,
-      "w": 200,
-      "warn": true
-    },
-    {
-      "name": "Raw mill",
-      "x": 520,
-      "w": 220
-    },
-    {
-      "name": "Kiln",
-      "x": 800,
-      "w": 240
-    },
-    {
-      "name": "Cement mill",
-      "x": 1100,
-      "w": 160
-    },
-    {
-      "name": "Silos",
-      "x": 1320,
-      "w": 160
-    }
-  ],
-  "shopLabel": "Crushing and kiln",
-  "lineLabel": "Load-out",
-  "yardLabel": "Stockpiles and yard",
-  "nearWhere": "Load-out, truck crossing",
-  "zoneWhere": "Primary crusher",
-  "ppeWhere": "Kiln area",
-  "okWhere": "Cement mill",
-  "visit": "Call and visit to one of your sites",
-  "areas": [
-    "Quarries and crushing",
-    "Cement works and kilns",
-    "Concrete and asphalt plants",
-    "Load-out and yards",
-    "Not sure yet"
-  ],
-  "later": [
+  "frDowntime": 25000,
+  "frReplace": [
     [
-      "Plant assistant",
-      "Supervisors ask in plain English and get answers from shift reports, procedures, maintenance logs and alerts across your sites."
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the rotary packer</button>"
     ],
     [
-      "Paperwork and admin",
-      "Take repetitive, time-consuming office tasks off your team's plate, such as dockets, permits and compliance paperwork."
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Rotary packer 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Kiln ID fan', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the fan bearings at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Cement mill drive', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Primary crusher', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Kiln feed conveyor', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the rotary packer: the line camera flagged 11 unsealed valves"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn valve sealer at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, packer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the rotary packer procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (spout change)"
+    ],
+    [
+      "1.94 million cans checked",
+      "41,800 bags checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Kiln ID fan on watch for vibration. Open job: replace the valve sealer at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and packer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Kiln fan warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Kiln', 'Running', 'ok']"
+    ],
+    [
+      "['Cold rooms', 'In range', 'ok']",
+      "['Quarry', 'Crushing', 'ok']"
     ]
-  ],
-  "laterTag": "Next step: assistant and admin",
-  "zoneHead": "Exclusion zones around crushers, conveyors and mixers",
-  "laterNav": "What comes next"
+  ]
 }

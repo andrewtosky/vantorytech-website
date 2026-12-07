@@ -1,0 +1,198 @@
+{
+ "preparedOn": "December 2026",
+ "preparedBy": "Andrew Tosky",
+ "contact": "enquiries@vantorytech.com",
+ "dispatchLabel": "Dispatch",
+ "pageTitle": "Baxters Foods Australia",
+ "company": "Baxters Foods Australia",
+ "short": "Baxters",
+ "site": "Campbellfield, VIC",
+ "shape": "tub",
+ "productName": "Tomato relish 520 g",
+ "productShort": "chutneys, relishes and sauces",
+ "headline": "Every jar checked, not a sample.",
+ "formProduct": "Chutneys, relishes, mustards, sauces, pesto and chilled lines",
+ "labelTop": "TOMATO",
+ "labelMain": "RELISH",
+ "labelSize": "520 g",
+ "wrongTop": "TOMATO",
+ "wrongMain": "CHUTNEY",
+ "code": "BEST BEFORE 08 DEC 27 L342",
+ "codeWrong": "BEST BEFORE 08 DEC 26 L342",
+ "lid": "#C9A43A",
+ "label": "#FFF8EC",
+ "labelInk": "#7A2416",
+ "wrongLabel": "#F2E3C4",
+ "body": "#9B3A22",
+ "fill": "#9B3A22",
+ "lineType": "jar filling line",
+ "vatsLabel": "Cooking kettles",
+ "visitLine": "Coffee and a walk round Campbellfield",
+ "heroLede": "Chutneys, relishes, mustards, sauces and pesto under your own brands, for food service, and for export, all changing over on the same lines. Here's what one system could look like across your operation: checks on every jar, safety on the floor and early warning on your machines, built on the equipment and software you already run. Scroll through, then adjust the estimate at the end to your own numbers.",
+ "lidLede": "The camera checks every jar has its lid on, straight and fully sealed. A loose lid on a hot-filled jar means a spoiled product and a complaint.",
+ "labelLede": "A tomato relish and a tomato chutney look almost the same through the glass, and retail, food service and export runs all carry different artwork. The camera checks every jar carries the right label for the run, straight and intact.",
+ "codeLede": "Ambient jars sit on shelves for a long time, so the best-before and batch code have to be right on every one. The system reads the printed code and compares it with the product and date set at changeover.",
+ "objectLede": "Glass fragments, lid liners and label backing are all close at hand on a jar line. The camera over the belt spots anything that should not be there before it reaches a carton.",
+ "vocab": {
+  "unit": "jar",
+  "units": "jars",
+  "c1": "Lids",
+  "c1h": "Lids on, straight and sealed",
+  "chips": [
+   "Missing lids",
+   "Crooked lids",
+   "Lids not sealed"
+  ],
+  "r1": [
+   "Lid crooked",
+   "Lid missing",
+   "Lid not sealed"
+  ],
+  "tag1": "LID",
+  "ok": "Lid, label and code OK",
+  "lidder": "Capper",
+  "filler": "Jar filler",
+  "coder": "Best-before coder",
+  "alert": "Four crooked lids in fifteen minutes on Line 1. Check the capper.",
+  "codes": "Best-before codes",
+  "codesLong": "Best-before and batch codes",
+  "code1": "Best-before code",
+  "codeLower": "best-before date",
+  "codeShort": "best-before",
+  "smudge": "BEST BEFORE 0? D?C 2? L3??",
+  "wrongCode": "Wrong year: 26 printed, 27 expected",
+  "retailer": "customer"
+ },
+ "est": {
+  "packs": 40000,
+  "days": 240,
+  "hours": 30,
+  "rate": 50,
+  "recall": 250000,
+  "recalls": 1,
+  "penalty": 30000,
+  "escape": 5
+ },
+ "slug": "baxters-foods-australia",
+ "fullRange": true,
+ "frSites": [
+  "Jar lines",
+  "Kitchen",
+  "Warehouse"
+ ],
+ "frDowntime": 8000,
+ "frReplace": [
+  [
+   "camera and safety data across Jar lines, Kitchen and Warehouse",
+   "camera and safety data across your jar lines, kitchen and warehouse"
+  ],
+  [
+   "every line and site",
+   "every line and area"
+  ],
+  [
+   "Near misses across all sites this week?",
+   "Near misses across the plant this week?"
+  ],
+  [
+   "Changeover steps for the can filler</button>",
+   "Changeover steps for the jar filler</button>"
+  ],
+  [
+   "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+   "{ n: 'Jar filler 1', s: S[0], h: 95, why: '' }"
+  ],
+  [
+   "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+   "{ n: 'Capper 2', s: S[0], h: 88, why: 'torque and motor current up 16% over 3 days. Check the capping chucks at the next planned stop.' }"
+  ],
+  [
+   "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+   "{ n: 'Jar pasteuriser', s: S[0], h: 91, why: '' }"
+  ],
+  [
+   "{ n: 'Palletiser', s: S[1], h: 89, why: '' }",
+   "{ n: 'Cooking kettle 3', s: S[1], h: 89, why: '' }"
+  ],
+  [
+   "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+   "{ n: 'Kitchen CIP pump', s: S[1], h: 90, why: '' }"
+  ],
+  [
+   "['Brewhouse', 'CIP running', 'ok']",
+   "['Kettles', 'Batch 4 cooking', 'ok']"
+  ],
+  [
+   "'Warehouse aisle 3, ' + S[1]",
+   "'Aisle 3, ' + S[2]"
+  ],
+  [
+   "'Packaging hall, ' + S[0]",
+   "'Packing area, ' + S[0]"
+  ],
+  [
+   "fork: ['Forklift and pedestrian near miss', 'Dispatch, ' + S[0]",
+   "fork: ['Forklift and pedestrian near miss', 'Loading dock, ' + S[2]"
+  ],
+  [
+   "ppe: ['No hearing protection', 'Dispatch, ' + S[0]",
+   "ppe: ['No hearing protection', 'Capper area, ' + S[0]"
+  ],
+  [
+   "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+   "Both stops were at the capper: the line camera flagged 11 crooked lids"
+  ],
+  [
+   "Maintenance logged a worn seaming roll at 2:20am",
+   "Maintenance logged a worn capping chuck at 2:20am"
+  ],
+  [
+   "'Line 3 camera, seamer data, maintenance log'",
+   "'Line 3 camera, capper data, maintenance log'"
+  ],
+  [
+   "7 near misses this week across 3 sites, down from 12 last week. 4 were forklift and pedestrian at dispatch, mostly in the 5 to 7am shift change. ' + S[0] + ' had 3. I can",
+   "7 near misses this week across the plant, down from 12 last week. 4 were forklift and pedestrian at the loading dock, mostly in the 5 to 7am shift change. I can"
+  ],
+  [
+   "'Safety cameras at all 3 sites'",
+   "'Safety cameras across the plant'"
+  ],
+  [
+   "'Safety cameras, all 3 sites'",
+   "'Safety cameras, whole plant'"
+  ],
+  [
+   "from the can filler procedure (revision 4)",
+   "from the jar filler procedure (revision 4)"
+  ],
+  [
+   "mostly at step 6 (valve clean)",
+   "mostly at step 6 (nozzle clean for allergens)"
+  ],
+  [
+   "1.94 million cans checked",
+   "212,400 jars checked"
+  ],
+  [
+   "One near miss at dispatch, reviewed.",
+   "One near miss at the loading dock, reviewed."
+  ],
+  [
+   "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+   "Capper 2 on watch for torque. Open job: replace the capping chuck at the 6am stop."
+  ],
+  [
+   "'Line 3 camera and seamer data, '",
+   "'Line 3 camera and capper data, '"
+  ],
+  [
+   "Lost-time injuries a year, all sites",
+   "Lost-time injuries a year, whole plant"
+  ],
+  [
+   "'Seamer 2 warning'",
+   "'Capper 2 warning'"
+  ]
+ ]
+}

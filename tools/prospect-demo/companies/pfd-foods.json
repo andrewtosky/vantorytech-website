@@ -1,180 +1,170 @@
 {
-  "slug": "pfd-foods",
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Cold store and dispatch",
   "pageTitle": "PFD Foods, One System",
   "company": "PFD Food Services",
   "short": "PFD",
-  "headline": "One system across your distribution centres.",
-  "heroLede": "With around 50 branches and cold rooms, freezers and ambient stores in every state, small slips add up across the network. Here is how one system could check the work steps that matter, keep forklifts and people apart and warn you before equipment fails, at every site. It connects to the cameras, scanners and systems you already have, and supports your team rather than watching individuals.",
-  "forkLede": "Cameras over aisles, crossings and docks track forklifts, reach trucks and pallet jacks together with people on foot. When a forklift and a person come too close, or a forklift speeds through a pedestrian walkway, the shift supervisor gets an alert straight away.",
-  "zoneHead": "Docks, cold rooms and racking zones",
-  "zoneLede": "Zones are drawn at dock edges while trucks reverse, under racking during put-away and at freezer doors. If someone steps into a live zone, or a cold room door is left open too long, the system raises an alert and logs a short clip.",
-  "ppeLede": "At the docks, freezer entries and forklift aisles, the cameras check for hi-vis, freezer gear and safety boots, and flag a miss to the team leader so it can be fixed on the spot.",
-  "machLede": "Sensors on refrigeration compressors, evaporator fans, rapid roller doors, dock levellers, conveyors and battery chargers learn how each one normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix before stock or a dispatch run is at risk.",
-  "machAlert": "Freezer evaporator fan 3: vibration rising for 5 days. Suggested check within the week.",
-  "machPill": "Fan vibration rising",
-  "machFeed": "Vibration rising, check this week",
-  "machines": [
-    {
-      "name": "Refrigeration compressor 1",
-      "health": 93
-    },
-    {
-      "name": "Freezer evaporator fan 3",
-      "health": 61,
-      "warn": true
-    },
-    {
-      "name": "Dock leveller 4",
-      "health": 89
-    },
-    {
-      "name": "Rapid roller door 2",
-      "health": 90
-    }
+  "site": "Seafood and meat processing sites and distribution centres across Australia",
+  "shape": "carton",
+  "productName": "Raw green prawns, frozen 5 kg carton",
+  "productShort": "seafood and meat cartons",
+  "headline": "One system across your sites.",
+  "formProduct": "Fresh and frozen seafood, portioned meat, cartons for foodservice",
+  "labelTop": "FROZEN PRAWNS",
+  "labelMain": "RAW GREEN",
+  "labelSize": "5 kg",
+  "wrongTop": "FROZEN PRAWNS",
+  "wrongMain": "COOKED",
+  "code": "BEST BEFORE 08 DEC 27 L3421",
+  "codeWrong": "BEST BEFORE 08 DEC 26 L3421",
+  "lid": "#d9dee6",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#c7ced8",
+  "fill": "#e8846b",
+  "lineType": "seafood packing line",
+  "vatsLabel": "Seafood processing room",
+  "visitLine": "Call and visit to one of your sites",
+  "heroLede": "PFD started at the Melbourne Fish Market in 1943. Today your seafood and meat processing rooms and around 50 distribution centres move fresh and frozen product to venues every day. Here's what one system could look like across your sites: checks on every carton, safety on the floor, warnings before equipment fails, and an assistant your team can ask in plain English. It connects to what you already have and supports your staff rather than watching individuals.",
+  "lidLede": "The camera checks every carton is closed and taped flat before it goes into the freezer, with no flap lifted and no liner showing. A carton that opens in the cold store or on the truck means freezer burn and a credit to the venue.",
+  "labelLede": "Raw and cooked prawns, or two fillet sizes, go into cartons that look the same at line speed. The camera checks every carton carries the right label for what is being packed, straight and readable, so crustacean and fish allergen details always match the product.",
+  "codeLede": "Every carton carries a best-before date and lot code that tie it back to the catch and the processing run, which traceability and customer audits rely on. The system reads the printed code on every carton and compares it with what was set for the run.",
+  "objectLede": "Glove pieces, band offcuts, shell and tape can end up on the belt in a busy processing room. The camera over the belt spots anything that should not be there before cartons are palletised.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1": "Cartons closed",
+    "c1h": "Closed and taped flat",
+    "chips": [
+      "Open flaps",
+      "Lifted tape",
+      "Liner showing"
+    ],
+    "r1": [
+      "Flap lifted",
+      "Carton open",
+      "Tape missing"
+    ],
+    "ok": "Carton, label and date OK",
+    "lidder": "Carton taper",
+    "filler": "Pack-off table",
+    "coder": "Carton labeller",
+    "alert": "Four lifted flaps in fifteen minutes on Line 1. Check the carton taper.",
+    "codes": "Best-before dates",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before date",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BEST BEF?RE 0? D?C 2? L34??",
+    "tag3": "DATE",
+    "audits": "customer and food safety audits",
+    "retailer": "customer"
+  },
+  "est": {
+    "packs": 8000,
+    "days": 300,
+    "hours": 20,
+    "rate": 45,
+    "recall": 200000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 12
+  },
+  "slug": "pfd-foods",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Melbourne",
+    "Chullora",
+    "Jandakot"
   ],
-  "report": [
+  "frDowntime": 15000,
+  "frReplace": [
     [
-      "Dock crossing",
-      9
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the carton labeller</button>"
     ],
     [
-      "Freezer door",
-      6
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Ice machine 1', s: S[0], h: 95, why: '' }"
     ],
     [
-      "Racking aisle 7",
-      5
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Carton taper 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
     ],
     [
-      "Dispatch dock PPE",
-      11
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Plate freezer 2', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Dock leveller 4', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the carton taper: the line camera flagged 11 lifted flaps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, taper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the carton labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "18,400 cartons checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Carton taper 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and taper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Taper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Seafood room', 'Running', 'ok']"
+    ],
+    [
+      "People and forklifts, watched on every shift",
+      "People and forklifts, kept apart on every shift"
     ]
   ],
-  "stations": [
-    "Receiving",
-    "Put-away",
-    "Picking",
-    "Pack and wrap",
-    "Dispatch"
-  ],
-  "shop": [
-    {
-      "name": "Chiller room",
-      "x": 260,
-      "w": 200
-    },
-    {
-      "name": "Evaporator fan 3",
-      "x": 520,
-      "w": 220,
-      "warn": true
-    },
-    {
-      "name": "Freezer",
-      "x": 800,
-      "w": 240
-    },
-    {
-      "name": "Compressors",
-      "x": 1100,
-      "w": 160
-    },
-    {
-      "name": "Chargers",
-      "x": 1320,
-      "w": 160
-    }
-  ],
-  "shopLabel": "Chiller, freezer and plant room",
-  "lineLabel": "Inbound to dispatch",
-  "yardLabel": "Loading docks",
-  "nearWhere": "Dock crossing, forklift aisle",
-  "zoneWhere": "Freezer door, racking aisle",
-  "ppeWhere": "Dispatch dock",
-  "okWhere": "Ambient store",
-  "visit": "Call and visit to one of your sites",
-  "areas": [
-    "Docks and dispatch",
-    "Cold rooms and freezers",
-    "Picking and packing",
-    "Forklift aisles and racking",
-    "Not sure yet"
-  ],
-  "later": [
-    [
-      "Pick and pack checks",
-      "A camera at pack-out checks each order against the pick list before it is wrapped: right product, right count, labels readable. This is set up on your own products, so we scope it with your operations team."
-    ],
-    [
-      "Work steps followed",
-      "Checks that the agreed steps happen at the right point, such as a pallet wrapped and labelled before loading, a temperature check logged at receiving, or a load checked before the truck leaves. Staff get a prompt, not a mark against them."
-    ],
-    [
-      "Ask your operation",
-      "An assistant your team can ask in plain English, such as which docks had the most near misses this month, drawing on alerts, procedures and maintenance logs."
-    ],
-    [
-      "Paperwork and admin",
-      "Take other repetitive, time-consuming tasks off your team's plate, such as compliance records and audit paperwork."
-    ]
-  ],
-  "item": "crate",
-  "laterTag": "Next step: pick and pack checks",
-  "laterNav": "What comes next",
   "extra": [
     [
-      "<li><b>24/7</b><span>every shift watched</span></li>",
-      "<li><b>24/7</b><span>every shift covered</span></li>"
+      "<p>Sources: <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>.</p>",
+      "<p>Sources: <a href=\"https://www.pfdfoods.com.au/about-us\">PFD website</a>; <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>. The safety floor, machine readings, site dashboards and assistant answers are examples, not your data.</p>"
     ],
     [
-      "We walk the floor with your safety and production leads and pick the busiest area.",
-      "We walk the floor with your safety and operations leads and pick the busiest area."
+      "Retailer penalties and rejected loads a year",
+      "Customer credits and rejected deliveries a year"
     ],
     [
-      "Cameras and an on-site unit go in outside production hours, then we cut false alarms.",
-      "Cameras and an on-site unit go in at a quiet time, then we cut false alarms."
+      "['Retailer penalties',",
+      "['Customer credits',"
     ],
     [
-      "Nothing connects to your machines or stops production during the trial.",
-      "Nothing connects to your warehouse systems or slows dispatch during the trial."
-    ],
-    [
-      "The same on-site unit can take on more of the plant.",
-      "The same on-site unit can take on more of the operation."
-    ],
-    [
-      "<li>Inside a machine guard area</li>",
-      "<li>Dock edge while a truck reverses</li>"
-    ],
-    [
-      "<li>Safety glasses</li><li>Hearing protection</li><li>Gloves</li>",
-      "<li>Freezer gear</li><li>Safety boots</li>"
-    ],
-    [
-      "value=\"Finished product checks\"> Finished product checks",
-      "value=\"Pick and pack checks\"> Pick and pack checks"
-    ],
-    [
-      "The factory floor shown is an illustration",
-      "The warehouse floor shown is an illustration"
-    ],
-    [
-      "Faces can be blurred in saved clips. The aim is fewer injuries, not watching people.",
-      "Faces can be blurred in saved clips. The aim is fewer injuries and fewer errors, not watching individuals. We set it up with your team and help you give staff clear notice before anything goes live."
-    ]
-  ],
-  "jsExtra": [
-    [
-      "'No safety glasses'",
-      "'No freezer gloves'"
-    ],
-    [
-      "'Glasses and hearing protection zone'",
-      "'Hi-vis and freezer gear zone'"
-    ],
-    [
-      "'Hotspot: main crossing'",
-      "'Hotspot: dock crossing'"
+      "retailer penalties a year",
+      "customer credits a year"
     ]
   ]
 }

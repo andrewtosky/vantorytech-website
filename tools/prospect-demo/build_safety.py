@@ -17,6 +17,9 @@ js = open(os.path.join(HERE, 'safety-floor.js')).read()
 jscfg = {k: cfg[k] for k in ['machines', 'report', 'stations', 'shop', 'shopLabel', 'lineLabel', 'yardLabel', 'nearWhere', 'zoneWhere', 'ppeWhere', 'okWhere', 'machPill', 'machFeed']}
 for k in ['item', 'laterTag']:
     if k in cfg: jscfg[k] = cfg[k]
+for a, b in cfg.get('jsExtra', []):
+    assert a in js, 'jsExtra not found: ' + a
+    js = js.replace(a, b)
 js = js.replace('/*CFG*/{}', json.dumps(jscfg, ensure_ascii=False))
 rep = {
  'TITLE': e(cfg['pageTitle']), 'COMPANY': e(cfg['company']), 'SHORT': e(cfg['short']), 'HEADLINE': e(cfg['headline']),
@@ -29,6 +32,9 @@ rep = {
 s = tpl
 for k, v in rep.items():
     s = s.replace('{{%s}}' % k, v)
+for a, b in cfg.get('extra', []):
+    assert a in s, 'extra not found: ' + a
+    s = s.replace(a, b)
 for banned in ['—', '–', 'ADTTech', 'China', 'Suzhou']:
     assert banned not in s.replace(basecss, '') and banned not in js, banned
 if len(sys.argv) > 3 and sys.argv[2] == '--publish':

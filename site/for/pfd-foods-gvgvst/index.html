@@ -236,8 +236,12 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 .chat .src{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);color:var(--cobalt-soft)}
 @keyframes blink{50%{opacity:0}}
 .asks{display:flex;flex-wrap:wrap;gap:6px}
+.hero-feed + .facts{display:none}
+.hero-feed{margin:14px 0 4px;max-width:560px}
+.hero-feed li{grid-template-columns:40px 1fr auto}
 @media (max-width:760px){
   .rail{display:none}
+  .hero-feed li:nth-child(n+3){display:none}
   .bar .logo svg{height:28px}
   .btn{padding:10px 14px;font-size:13px}
   .panel{margin-left:0;padding:16px;gap:10px;top:calc(68px + env(safe-area-inset-top,0px))}
@@ -277,7 +281,7 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 <div id="labels" aria-hidden="true"></div>
 
 <ol class="rail" aria-label="Sections">
-  <li><button type="button" data-go="0"><span>Your line</span></button></li>
+  <li><button type="button" data-go="0"><span>Work standards</span></button></li>
   <li><button type="button" data-go="1"><span>Cartons closed</span></button></li>
   <li><button type="button" data-go="2"><span>Labels</span></button></li>
   <li><button type="button" data-go="3"><span>Best-before dates</span></button></li>
@@ -313,21 +317,27 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 <main>
   <section class="stop hero" data-stop="0" id="line" aria-labelledby="h-line">
     <div class="intro">
-      <p class="eyebrow"><span class="dot"></span>For PFD Food Services · Seafood and meat processing sites and distribution centres across Australia</p>
-      <h1 id="h-line">One system across your sites.</h1>
-      <p class="lede">PFD started at the Melbourne Fish Market in 1943. Today your seafood and meat processing rooms and around 50 distribution centres move fresh and frozen product to venues every day. Here's what one system could look like across your sites: checks on every carton, safety on the floor, warnings before equipment fails, and an assistant your team can ask in plain English. It connects to what you already have and supports your staff rather than watching individuals.</p>
-      <ul class="facts">
-        <li><b>One system</b><span>checks, safety, machine health and an assistant</span></li>
-        <li><b>Connects</b><span>to the cameras, machines and automation you already have</span></li>
-        <li><b>On site</b><span>the AI runs beside your lines and footage stays on site</span></li>
+      <p class="eyebrow"><span class="dot"></span>For PFD Food Services · Processing sites and distribution centres</p>
+      <h1 id="h-line">Work done right, to your standard, at every site.</h1>
+      <p class="lede">The cameras you already have can check the steps that matter are done to your standard, across your seafood and meat rooms and around 50 distribution centres. When a step is missed, the team leader gets a prompt straight away, and each shift gets a report by area. The same system also checks every carton, keeps forklifts and people apart and warns before equipment fails.</p>
+      <ul class="feed hero-feed" aria-label="Example work standard checks">
+        <li><time>06:12</time><div><b>Hands washed, gloves and apron on</b><small>Seafood room entry, Melbourne · 42 of 42</small></div><span class="tag ok">OK</span></li>
+        <li><time>07:40</time><div><b>Product out of the chiller over 20 min</b><small>Pack-off table 2 · team leader prompted</small></div><span class="tag warn">PROMPT</span></li>
+        <li><time>09:05</time><div><b>Prawn cartons packed and glazed to spec</b><small>Line 1 · 312 cartons checked</small></div><span class="tag ok">OK</span></li>
+        <li><time>10:31</time><div><b>Pallet staged without wrap or label</b><small>Dock 3, Chullora · fixed before loading</small></div><span class="tag warn">FIXED</span></li>
       </ul>
-      <p class="hint">Scroll to follow a carton down the line</p>
+      <ul class="facts">
+        <li><b>Your standard</b><span>checked against your own procedures, step by step</span></li>
+        <li><b>By area</b><span>prompts and shift reports by area, not a score for each person</span></li>
+        <li><b>One system</b><span>work standards, carton checks, safety and machine health</span></li>
+      </ul>
+      <p class="hint">Scroll for carton checks, safety and machine health</p>
     </div>
   </section>
 
   <section class="stop" data-stop="1" id="lids" aria-labelledby="h-lid">
     <div class="panel">
-      <p class="eyebrow"><span class="dot"></span>Line check 1</p>
+      <p class="eyebrow"><span class="dot"></span>Also included · Carton check 1</p>
       <h2 id="h-lid">Closed and taped flat</h2>
       <p class="lede">The camera checks every carton is closed and taped flat before it goes into the freezer, with no flap lifted and no liner showing. A carton that opens in the cold store or on the truck means freezer burn and a credit to the venue.</p>
       <ul class="chips"><li>Open flaps</li><li>Lifted tape</li><li>Liner showing</li></ul>
@@ -341,7 +351,7 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 
   <section class="stop" data-stop="2" id="labels-check" aria-labelledby="h-label">
     <div class="panel">
-      <p class="eyebrow"><span class="dot"></span>Line check 2</p>
+      <p class="eyebrow"><span class="dot"></span>Also included · Carton check 2</p>
       <h2 id="h-label">The right label for the run</h2>
       <p class="lede">Raw and cooked prawns, or two fillet sizes, go into cartons that look the same at line speed. The camera checks every carton carries the right label for what is being packed, straight and readable, so crustacean and fish allergen details always match the product.</p>
       <p class="fact">38% of Australian food recalls in 2025 were for undeclared allergens, with packaging errors among the main causes. <a href="https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released">FSANZ</a></p>
@@ -355,7 +365,7 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 
   <section class="stop" data-stop="3" id="codes" aria-labelledby="h-code">
     <div class="panel">
-      <p class="eyebrow"><span class="dot"></span>Line check 3</p>
+      <p class="eyebrow"><span class="dot"></span>Also included · Carton check 3</p>
       <h2 id="h-code">Best-before dates and lot codes, read on every carton</h2>
       <p class="lede">Every carton carries a best-before date and lot code that tie it back to the catch and the processing run, which traceability and customer audits rely on. The system reads the printed code on every carton and compares it with what was set for the run.</p>
       <ol class="steps" id="steps" aria-label="What happens for each carton">
@@ -374,7 +384,7 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
 
   <section class="stop" data-stop="4" id="foreign-objects" aria-labelledby="h-obj">
     <div class="panel">
-      <p class="eyebrow"><span class="dot"></span>Line check 4</p>
+      <p class="eyebrow"><span class="dot"></span>Also included · Carton check 4</p>
       <h2 id="h-obj">Foreign objects on the conveyor</h2>
       <p class="lede">Glove pieces, band offcuts, shell and tape can end up on the belt in a busy processing room. The camera over the belt spots anything that should not be there before cartons are palletised.</p>
       <p class="fact">Foreign matter was the most common incident reported by manufacturers in the AFGC recall survey. <a href="https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf">AFGC</a></p>
@@ -505,12 +515,13 @@ footer.note p{max-width:640px;margin:0 0 8px clamp(0px,3vw,48px);font-size:12.5p
           <div class="field"><label for="t-role">Your role</label><input id="t-role" type="text" autocomplete="organization-title" placeholder="e.g. Operations manager"></div>
           <div class="field"><label for="t-email">Work email</label><input id="t-email" type="email" autocomplete="email"></div>
           <div class="field"><label for="t-company">Company</label><input id="t-company" type="text" value="PFD Food Services" readonly></div>
-          <div class="field"><label for="t-product">Product on the line</label><input id="t-product" type="text" value="Fresh and frozen seafood, portioned meat, cartons for foodservice"></div>
+          <div class="field"><label for="t-product">Product on the line</label><input id="t-product" type="text" value="Work standards in processing rooms and DCs, seafood and meat cartons"></div>
           <div class="field"><label for="t-checked">How are labels and codes checked today?</label>
             <select id="t-checked"><option value="">Choose one</option><option>Staff check every carton</option><option>Staff check a sample</option><option>We have a camera or vision system</option><option>Not checked regularly</option></select></div>
           <div class="field full"><span class="label" style="font-size:13px;color:var(--muted)">What would you like to look at?</span>
             <div class="pick">
-              <label><input type="checkbox" name="t-check" value="Cartons closed" checked>Cartons closed</label>
+              <label><input type="checkbox" name="t-check" value="Work standards" checked>Work done to standard</label>
+              <label><input type="checkbox" name="t-check" value="Cartons closed">Cartons closed</label>
               <label><input type="checkbox" name="t-check" value="Labels" checked>Labels</label>
               <label><input type="checkbox" name="t-check" value="Best-before dates and lot codes" checked>Best-before dates and lot codes</label>
               <label><input type="checkbox" name="t-check" value="Foreign objects">Foreign objects</label>

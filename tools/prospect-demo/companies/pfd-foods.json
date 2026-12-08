@@ -6,12 +6,12 @@
   "pageTitle": "PFD Foods, One System",
   "company": "PFD Food Services",
   "short": "PFD",
-  "site": "Seafood and meat processing sites and distribution centres across Australia",
+  "site": "Processing sites and distribution centres",
   "shape": "carton",
   "productName": "Raw green prawns, frozen 5 kg carton",
   "productShort": "seafood and meat cartons",
-  "headline": "One system across your sites.",
-  "formProduct": "Fresh and frozen seafood, portioned meat, cartons for foodservice",
+  "headline": "Work done right, to your standard, at every site.",
+  "formProduct": "Work standards in processing rooms and DCs, seafood and meat cartons",
   "labelTop": "FROZEN PRAWNS",
   "labelMain": "RAW GREEN",
   "labelSize": "5 kg",
@@ -28,7 +28,7 @@
   "lineType": "seafood packing line",
   "vatsLabel": "Seafood processing room",
   "visitLine": "Call and visit to one of your sites",
-  "heroLede": "PFD started at the Melbourne Fish Market in 1943. Today your seafood and meat processing rooms and around 50 distribution centres move fresh and frozen product to venues every day. Here's what one system could look like across your sites: checks on every carton, safety on the floor, warnings before equipment fails, and an assistant your team can ask in plain English. It connects to what you already have and supports your staff rather than watching individuals.",
+  "heroLede": "The cameras you already have can check the steps that matter are done to your standard, across your seafood and meat rooms and around 50 distribution centres. When a step is missed, the team leader gets a prompt straight away, and each shift gets a report by area. The same system also checks every carton, keeps forklifts and people apart and warns before equipment fails.",
   "lidLede": "The camera checks every carton is closed and taped flat before it goes into the freezer, with no flap lifted and no liner showing. A carton that opens in the cold store or on the truck means freezer burn and a credit to the venue.",
   "labelLede": "Raw and cooked prawns, or two fillet sizes, go into cartons that look the same at line speed. The camera checks every carton carries the right label for what is being packed, straight and readable, so crustacean and fish allergen details always match the product.",
   "codeLede": "Every carton carries a best-before date and lot code that tie it back to the catch and the processing run, which traceability and customer audits rely on. The system reads the printed code on every carton and compares it with what was set for the run.",
@@ -147,6 +147,42 @@
     [
       "People and forklifts, watched on every shift",
       "People and forklifts, kept apart on every shift"
+    ],
+    [
+      "<ul class=\"facts\">\n        <li><b>One system</b><span>checks, safety, machine health and an assistant</span></li>\n        <li><b>Connects</b><span>to the cameras, machines and automation you already have</span></li>\n        <li><b>On site</b><span>the AI runs beside your lines and footage stays on site</span></li>",
+      "<ul class=\"feed hero-feed\" aria-label=\"Example work standard checks\">\n        <li><time>06:12</time><div><b>Hands washed, gloves and apron on</b><small>Seafood room entry, Melbourne · 42 of 42</small></div><span class=\"tag ok\">OK</span></li>\n        <li><time>07:40</time><div><b>Product out of the chiller over 20 min</b><small>Pack-off table 2 · team leader prompted</small></div><span class=\"tag warn\">PROMPT</span></li>\n        <li><time>09:05</time><div><b>Prawn cartons packed and glazed to spec</b><small>Line 1 · 312 cartons checked</small></div><span class=\"tag ok\">OK</span></li>\n        <li><time>10:31</time><div><b>Pallet staged without wrap or label</b><small>Dock 3, Chullora · fixed before loading</small></div><span class=\"tag warn\">FIXED</span></li>\n      </ul>\n      <ul class=\"facts\">\n        <li><b>Your standard</b><span>checked against your own procedures, step by step</span></li>\n        <li><b>By area</b><span>prompts and shift reports by area, not a score for each person</span></li>\n        <li><b>One system</b><span>work standards, carton checks, safety and machine health</span></li>"
+    ],
+    [
+      "<span>Your line</span>",
+      "<span>Work standards</span>"
+    ],
+    [
+      "Scroll to follow a carton down the line",
+      "Scroll for carton checks, safety and machine health"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 1</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 1</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 2</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 2</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 3</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 3</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 4</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 4</p>"
+    ],
+    [
+      "@media (max-width:760px){\n  .rail{display:none}",
+      ".hero-feed + .facts{display:none}\n.hero-feed{margin:14px 0 4px;max-width:560px}\n.hero-feed li{grid-template-columns:40px 1fr auto}\n@media (max-width:760px){\n  .rail{display:none}\n  .hero-feed li:nth-child(n+3){display:none}"
+    ],
+    [
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\" checked>Cartons closed</label>",
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Work standards\" checked>Work done to standard</label>\n              <label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\">Cartons closed</label>"
     ]
   ],
   "extra": [

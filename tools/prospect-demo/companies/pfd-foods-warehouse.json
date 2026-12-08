@@ -1,0 +1,180 @@
+{
+  "slug": "pfd-foods",
+  "pageTitle": "PFD Foods, One System",
+  "company": "PFD Food Services",
+  "short": "PFD",
+  "headline": "One system across your distribution centres.",
+  "heroLede": "With around 50 branches and cold rooms, freezers and ambient stores in every state, small slips add up across the network. Here is how one system could check the work steps that matter, keep forklifts and people apart and warn you before equipment fails, at every site. It connects to the cameras, scanners and systems you already have, and supports your team rather than watching individuals.",
+  "forkLede": "Cameras over aisles, crossings and docks track forklifts, reach trucks and pallet jacks together with people on foot. When a forklift and a person come too close, or a forklift speeds through a pedestrian walkway, the shift supervisor gets an alert straight away.",
+  "zoneHead": "Docks, cold rooms and racking zones",
+  "zoneLede": "Zones are drawn at dock edges while trucks reverse, under racking during put-away and at freezer doors. If someone steps into a live zone, or a cold room door is left open too long, the system raises an alert and logs a short clip.",
+  "ppeLede": "At the docks, freezer entries and forklift aisles, the cameras check for hi-vis, freezer gear and safety boots, and flag a miss to the team leader so it can be fixed on the spot.",
+  "machLede": "Sensors on refrigeration compressors, evaporator fans, rapid roller doors, dock levellers, conveyors and battery chargers learn how each one normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix before stock or a dispatch run is at risk.",
+  "machAlert": "Freezer evaporator fan 3: vibration rising for 5 days. Suggested check within the week.",
+  "machPill": "Fan vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Refrigeration compressor 1",
+      "health": 93
+    },
+    {
+      "name": "Freezer evaporator fan 3",
+      "health": 61,
+      "warn": true
+    },
+    {
+      "name": "Dock leveller 4",
+      "health": 89
+    },
+    {
+      "name": "Rapid roller door 2",
+      "health": 90
+    }
+  ],
+  "report": [
+    [
+      "Dock crossing",
+      9
+    ],
+    [
+      "Freezer door",
+      6
+    ],
+    [
+      "Racking aisle 7",
+      5
+    ],
+    [
+      "Dispatch dock PPE",
+      11
+    ]
+  ],
+  "stations": [
+    "Receiving",
+    "Put-away",
+    "Picking",
+    "Pack and wrap",
+    "Dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Chiller room",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Evaporator fan 3",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Freezer",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressors",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Chargers",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Chiller, freezer and plant room",
+  "lineLabel": "Inbound to dispatch",
+  "yardLabel": "Loading docks",
+  "nearWhere": "Dock crossing, forklift aisle",
+  "zoneWhere": "Freezer door, racking aisle",
+  "ppeWhere": "Dispatch dock",
+  "okWhere": "Ambient store",
+  "visit": "Call and visit to one of your sites",
+  "areas": [
+    "Docks and dispatch",
+    "Cold rooms and freezers",
+    "Picking and packing",
+    "Forklift aisles and racking",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Pick and pack checks",
+      "A camera at pack-out checks each order against the pick list before it is wrapped: right product, right count, labels readable. This is set up on your own products, so we scope it with your operations team."
+    ],
+    [
+      "Work steps followed",
+      "Checks that the agreed steps happen at the right point, such as a pallet wrapped and labelled before loading, a temperature check logged at receiving, or a load checked before the truck leaves. Staff get a prompt, not a mark against them."
+    ],
+    [
+      "Ask your operation",
+      "An assistant your team can ask in plain English, such as which docks had the most near misses this month, drawing on alerts, procedures and maintenance logs."
+    ],
+    [
+      "Paperwork and admin",
+      "Take other repetitive, time-consuming tasks off your team's plate, such as compliance records and audit paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: pick and pack checks",
+  "laterNav": "What comes next",
+  "extra": [
+    [
+      "<li><b>24/7</b><span>every shift watched</span></li>",
+      "<li><b>24/7</b><span>every shift covered</span></li>"
+    ],
+    [
+      "We walk the floor with your safety and production leads and pick the busiest area.",
+      "We walk the floor with your safety and operations leads and pick the busiest area."
+    ],
+    [
+      "Cameras and an on-site unit go in outside production hours, then we cut false alarms.",
+      "Cameras and an on-site unit go in at a quiet time, then we cut false alarms."
+    ],
+    [
+      "Nothing connects to your machines or stops production during the trial.",
+      "Nothing connects to your warehouse systems or slows dispatch during the trial."
+    ],
+    [
+      "The same on-site unit can take on more of the plant.",
+      "The same on-site unit can take on more of the operation."
+    ],
+    [
+      "<li>Inside a machine guard area</li>",
+      "<li>Dock edge while a truck reverses</li>"
+    ],
+    [
+      "<li>Safety glasses</li><li>Hearing protection</li><li>Gloves</li>",
+      "<li>Freezer gear</li><li>Safety boots</li>"
+    ],
+    [
+      "value=\"Finished product checks\"> Finished product checks",
+      "value=\"Pick and pack checks\"> Pick and pack checks"
+    ],
+    [
+      "The factory floor shown is an illustration",
+      "The warehouse floor shown is an illustration"
+    ],
+    [
+      "Faces can be blurred in saved clips. The aim is fewer injuries, not watching people.",
+      "Faces can be blurred in saved clips. The aim is fewer injuries and fewer errors, not watching individuals. We set it up with your team and help you give staff clear notice before anything goes live."
+    ]
+  ],
+  "jsExtra": [
+    [
+      "'No safety glasses'",
+      "'No freezer gloves'"
+    ],
+    [
+      "'Glasses and hearing protection zone'",
+      "'Hi-vis and freezer gear zone'"
+    ],
+    [
+      "'Hotspot: main crossing'",
+      "'Hotspot: dock crossing'"
+    ]
+  ]
+}

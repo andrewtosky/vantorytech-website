@@ -28,7 +28,7 @@
   "lineType": "seafood packing line",
   "vatsLabel": "Seafood processing room",
   "visitLine": "Call and visit to one of your sites",
-  "heroLede": "The cameras you already have can check the steps that matter are done to your standard, across your seafood and meat rooms and around 50 distribution centres. When a step is missed, the team leader gets a prompt straight away, and each shift gets a report by area. The same system also checks every carton, keeps forklifts and people apart and warns before equipment fails.",
+  "heroLede": "With more than 2,800 people across around 50 branches and seven seafood and meat processing sites, the cameras you already have can check the steps that matter are done to your standard. When a step is missed, the team leader gets a prompt straight away, and each shift gets a report by area. The same system also checks every carton, keeps forklifts and people apart and warns before equipment fails.",
   "lidLede": "The camera checks every carton is closed and taped flat before it goes into the freezer, with no flap lifted and no liner showing. A carton that opens in the cold store or on the truck means freezer burn and a credit to the venue.",
   "labelLede": "Raw and cooked prawns, or two fillet sizes, go into cartons that look the same at line speed. The camera checks every carton carries the right label for what is being packed, straight and readable, so crustacean and fish allergen details always match the product.",
   "codeLede": "Every carton carries a best-before date and lot code that tie it back to the catch and the processing run, which traceability and customer audits rely on. The system reads the printed code on every carton and compares it with what was set for the run.",
@@ -64,14 +64,14 @@
     "retailer": "customer"
   },
   "est": {
-    "packs": 8000,
+    "packs": 5000,
     "days": 300,
-    "hours": 20,
-    "rate": 45,
+    "hours": 40,
+    "rate": 40,
     "recall": 200000,
     "recalls": 1,
     "penalty": 40000,
-    "escape": 12
+    "escape": 80
   },
   "slug": "pfd-foods",
   "wholeOperation": true,
@@ -82,7 +82,7 @@
     "Chullora",
     "Jandakot"
   ],
-  "frDowntime": 15000,
+  "frDowntime": 10000,
   "frReplace": [
     [
       "Changeover steps for the can filler</button>",
@@ -183,6 +183,50 @@
     [
       "<label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\" checked>Cartons closed</label>",
       "<label><input type=\"checkbox\" name=\"t-check\" value=\"Work standards\" checked>Work done to standard</label>\n              <label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\">Cartons closed</label>"
+    ],
+    [
+      "var report = { checked: 14820, cats: { 'Cartons closed': 8, 'Labels': 6, 'Best-before dates': 4, 'Foreign objects': 1 } };",
+      "var report = { checked: 1460, cats: { 'Cartons closed': 3, 'Labels': 2, 'Best-before dates': 2, 'Foreign objects': 1 } };"
+    ],
+    [
+      "<b id=\"rp-checked\">14,820</b>",
+      "<b id=\"rp-checked\">1,460</b>"
+    ],
+    [
+      "Hours of unplanned stops a month, all lines <span class=\"guess\" data-g=\"c-dthours\">GUESS</span></label><input id=\"c-dthours\" type=\"number\" min=\"0\" step=\"1\" value=\"10\"",
+      "Hours of unplanned stops a month, all sites <span class=\"guess\" data-g=\"c-dthours\">GUESS</span></label><input id=\"c-dthours\" type=\"number\" min=\"0\" step=\"1\" value=\"20\""
+    ],
+    [
+      "Lost-time injuries a year, all sites <span class=\"guess\" data-g=\"c-inj\">GUESS</span></label><input id=\"c-inj\" type=\"number\" min=\"0\" step=\"1\" value=\"6\"",
+      "Serious injury claims a year, all sites <span class=\"guess\" data-g=\"c-inj\">GUESS</span></label><input id=\"c-inj\" type=\"number\" min=\"0\" step=\"1\" value=\"46\""
+    ],
+    [
+      "Cost of one lost-time injury ($) <span class=\"guess\" data-g=\"c-injcost\">GUESS</span></label><input id=\"c-injcost\" type=\"number\" min=\"0\" step=\"1000\" value=\"40000\"",
+      "Cost of one serious injury claim ($) <span class=\"guess\" data-g=\"c-injcost\">GUESS</span></label><input id=\"c-injcost\" type=\"number\" min=\"0\" step=\"1000\" value=\"20700\""
+    ],
+    [
+      "Cartons a day on the busiest line",
+      "Cartons a day across your processing sites"
+    ],
+    [
+      "Our guess, for a maker your size",
+      "Our guess, for an operation your size"
+    ],
+    [
+      "We started from public information about a maker your size",
+      "We started from PFD's published size (more than 2,800 people, around 50 branches, seven processing sites) and national injury rates"
+    ],
+    [
+      "Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales.",
+      "Example cost of one seafood or meat recall: stock destroyed, retrieval from venues, customer credits and lost sales."
+    ],
+    [
+      " per return or complaint.",
+      " per faulty carton (product, handling and credit)."
+    ],
+    [
+      "The safety floor, machine readings, site dashboards and assistant answers are examples, not your data.</p>",
+      "The safety floor, machine readings, site dashboards and assistant answers are examples, not your data. <a href=\"https://data.safeworkaustralia.gov.au/insights/key-whs-statistics-australia/latest-release\">Safe Work Australia (2025)</a>: transport, postal and warehousing averages 16.2 serious injury claims per 1,000 workers a year, with median compensation of $20,700 per claim. PFD size from its website and its 2023 Modern Slavery Statement.</p>"
     ]
   ],
   "extra": [

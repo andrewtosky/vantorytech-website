@@ -4,3 +4,4 @@ Thumbs.db
 # Never commit secrets or local settings
 .env
 *.zip
+__pycache__/

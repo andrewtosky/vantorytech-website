@@ -551,6 +551,12 @@ s = shapes.apply_vocab(s, V, C)
 if C.get('wholeOperation'):
     import whole_op
     s = whole_op.apply(s, C.get('wholeSites', 'plants'))
+if C.get('fullRange'):
+    import full_range
+    s = full_range.apply(s, C)
+    if C.get('workStd'):
+        import work_std
+        s = work_std.apply(s, C)
 s = s.replace('{{LOGO}}', logo)
 open(sys.argv[2], 'w').write(s)
 print('ok', len(s))

@@ -1,0 +1,207 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Cold store and dispatch",
+  "pageTitle": "PFD Foods, One System",
+  "company": "PFD Food Services",
+  "short": "PFD",
+  "site": "Processing sites and distribution centres",
+  "shape": "carton",
+  "productName": "Raw green prawns, frozen 5 kg carton",
+  "productShort": "seafood and meat cartons",
+  "headline": "Work done right, to your standard, at every site.",
+  "formProduct": "Work standards in processing rooms and DCs, seafood and meat cartons",
+  "labelTop": "FROZEN PRAWNS",
+  "labelMain": "RAW GREEN",
+  "labelSize": "5 kg",
+  "wrongTop": "FROZEN PRAWNS",
+  "wrongMain": "COOKED",
+  "code": "BEST BEFORE 08 DEC 27 L3421",
+  "codeWrong": "BEST BEFORE 08 DEC 26 L3421",
+  "lid": "#d9dee6",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#c7ced8",
+  "fill": "#e8846b",
+  "lineType": "seafood packing line",
+  "vatsLabel": "Seafood processing room",
+  "visitLine": "Call and visit to one of your sites",
+  "heroLede": "The cameras you already have can check the steps that matter are done to your standard, across your seafood and meat rooms and around 50 distribution centres. When a step is missed, the team leader gets a prompt straight away, and each shift gets a report by area. The same system also checks every carton, keeps forklifts and people apart and warns before equipment fails.",
+  "lidLede": "The camera checks every carton is closed and taped flat before it goes into the freezer, with no flap lifted and no liner showing. A carton that opens in the cold store or on the truck means freezer burn and a credit to the venue.",
+  "labelLede": "Raw and cooked prawns, or two fillet sizes, go into cartons that look the same at line speed. The camera checks every carton carries the right label for what is being packed, straight and readable, so crustacean and fish allergen details always match the product.",
+  "codeLede": "Every carton carries a best-before date and lot code that tie it back to the catch and the processing run, which traceability and customer audits rely on. The system reads the printed code on every carton and compares it with what was set for the run.",
+  "objectLede": "Glove pieces, band offcuts, shell and tape can end up on the belt in a busy processing room. The camera over the belt spots anything that should not be there before cartons are palletised.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1": "Cartons closed",
+    "c1h": "Closed and taped flat",
+    "chips": [
+      "Open flaps",
+      "Lifted tape",
+      "Liner showing"
+    ],
+    "r1": [
+      "Flap lifted",
+      "Carton open",
+      "Tape missing"
+    ],
+    "ok": "Carton, label and date OK",
+    "lidder": "Carton taper",
+    "filler": "Pack-off table",
+    "coder": "Carton labeller",
+    "alert": "Four lifted flaps in fifteen minutes on Line 1. Check the carton taper.",
+    "codes": "Best-before dates",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before date",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BEST BEF?RE 0? D?C 2? L34??",
+    "tag3": "DATE",
+    "audits": "customer and food safety audits",
+    "retailer": "customer"
+  },
+  "est": {
+    "packs": 8000,
+    "days": 300,
+    "hours": 20,
+    "rate": 45,
+    "recall": 200000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 12
+  },
+  "slug": "pfd-foods",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Melbourne",
+    "Chullora",
+    "Jandakot"
+  ],
+  "frDowntime": 15000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the carton labeller</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Ice machine 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Carton taper 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Plate freezer 2', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Dock leveller 4', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the carton taper: the line camera flagged 11 lifted flaps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, taper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the carton labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "18,400 cartons checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Carton taper 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and taper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Taper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Seafood room', 'Running', 'ok']"
+    ],
+    [
+      "People and forklifts, watched on every shift",
+      "People and forklifts, kept apart on every shift"
+    ],
+    [
+      "<ul class=\"facts\">\n        <li><b>One system</b><span>checks, safety, machine health and an assistant</span></li>\n        <li><b>Connects</b><span>to the cameras, machines and automation you already have</span></li>\n        <li><b>On site</b><span>the AI runs beside your lines and footage stays on site</span></li>",
+      "<ul class=\"feed hero-feed\" aria-label=\"Example work standard checks\">\n        <li><time>06:12</time><div><b>Hands washed, gloves and apron on</b><small>Seafood room entry, Melbourne · 42 of 42</small></div><span class=\"tag ok\">OK</span></li>\n        <li><time>07:40</time><div><b>Product out of the chiller over 20 min</b><small>Pack-off table 2 · team leader prompted</small></div><span class=\"tag warn\">PROMPT</span></li>\n        <li><time>09:05</time><div><b>Prawn cartons packed and glazed to spec</b><small>Line 1 · 312 cartons checked</small></div><span class=\"tag ok\">OK</span></li>\n        <li><time>10:31</time><div><b>Pallet staged without wrap or label</b><small>Dock 3, Chullora · fixed before loading</small></div><span class=\"tag warn\">FIXED</span></li>\n      </ul>\n      <ul class=\"facts\">\n        <li><b>Your standard</b><span>checked against your own procedures, step by step</span></li>\n        <li><b>By area</b><span>prompts and shift reports by area, not a score for each person</span></li>\n        <li><b>One system</b><span>work standards, carton checks, safety and machine health</span></li>"
+    ],
+    [
+      "<span>Your line</span>",
+      "<span>Work standards</span>"
+    ],
+    [
+      "Scroll to follow a carton down the line",
+      "Scroll for carton checks, safety and machine health"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 1</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 1</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 2</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 2</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 3</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 3</p>"
+    ],
+    [
+      "<span class=\"dot\"></span>Line check 4</p>",
+      "<span class=\"dot\"></span>Also included · Carton check 4</p>"
+    ],
+    [
+      "@media (max-width:760px){\n  .rail{display:none}",
+      ".hero-feed + .facts{display:none}\n.hero-feed{margin:14px 0 4px;max-width:560px}\n.hero-feed li{grid-template-columns:40px 1fr auto}\n@media (max-width:760px){\n  .rail{display:none}\n  .hero-feed li:nth-child(n+3){display:none}"
+    ],
+    [
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\" checked>Cartons closed</label>",
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Work standards\" checked>Work done to standard</label>\n              <label><input type=\"checkbox\" name=\"t-check\" value=\"Cartons closed\">Cartons closed</label>"
+    ]
+  ],
+  "extra": [
+    [
+      "<p>Sources: <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>.</p>",
+      "<p>Sources: <a href=\"https://www.pfdfoods.com.au/about-us\">PFD website</a>; <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>. The safety floor, machine readings, site dashboards and assistant answers are examples, not your data.</p>"
+    ],
+    [
+      "Retailer penalties and rejected loads a year",
+      "Customer credits and rejected deliveries a year"
+    ],
+    [
+      "['Retailer penalties',",
+      "['Customer credits',"
+    ],
+    [
+      "retailer penalties a year",
+      "customer credits a year"
+    ]
+  ],
+  "workStd": true
+}

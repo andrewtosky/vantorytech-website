@@ -1,0 +1,211 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "andrew.tosky@vantorytech.com",
+  "pageTitle": "Costa Group, One System",
+  "company": "Costa Group",
+  "short": "Costa",
+  "site": "Packhouses across Australia",
+  "shape": "tray",
+  "productName": "Fresh blueberries, 125 g punnet",
+  "productShort": "punnets",
+  "headline": "One system across your packhouses.",
+  "formProduct": "Berries, glasshouse tomatoes, mushrooms, citrus and avocados",
+  "labelTop": "FRESH",
+  "labelMain": "BLUEBERRIES",
+  "labelSize": "125 g",
+  "wrongTop": "FRESH JUMBO",
+  "wrongMain": "BLUEBERRIES",
+  "code": "BB 15 DEC 26 L342",
+  "codeWrong": "BB 15 DEC 25 L342",
+  "lid": "#dfe7ef",
+  "label": "#FFFFFF",
+  "labelInk": "#2B3A78",
+  "wrongLabel": "#E8ECF7",
+  "body": "#cfd9e4",
+  "fill": "#3b3f7a",
+  "lineType": "punnet packing line",
+  "vatsLabel": "Optical grader",
+  "dispatchLabel": "Cool room and dispatch",
+  "visitLine": "Gap analysis and a walk through one packhouse",
+  "heroLede": "From berries in Tasmania and Queensland to glasshouse tomatoes at Guyra, mushrooms at Monarto and citrus in the Riverland, your packhouses grade, pack and ship fresh produce every day, and small faults, near misses and machine wear add up across all of them. Here's what one system could look like across your packhouses: checks on every punnet and carton, safety on the packshed floor, warnings before graders and cool rooms fail, and an assistant your team can ask in plain English. It connects to the graders, cameras and equipment you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every punnet is closed and its film sealed flat before it is cartoned, with no lifted corner and no fruit caught in the seal. A punnet that opens in the cool chain is a claim from the retailer.",
+  "labelLede": "A standard punnet and a jumbo pack look almost the same on a fast line, and each retailer programme has its own label. The camera checks every punnet carries the right label for the order being packed, straight and readable.",
+  "codeLede": "Every punnet carries a best-before date and lot code that trace it back to the farm, block and pack date. The system reads the printed date and lot on every punnet and compares them with what was set for the run.",
+  "objectLede": "The optical grader sorts by size and colour, but mould, splits, soft fruit, stems and leaves still slip through into packs. A camera over the punnets, trained on photos of your own fruit and your own grade rules, flags them before the punnet is sealed, along with anything that should not be there, such as glove pieces or tape.",
+  "vocab": {
+    "unit": "punnet",
+    "units": "punnets",
+    "c1": "Punnets sealed",
+    "c1h": "Closed and sealed flat",
+    "chips": [
+      "Lifted film",
+      "Open punnets",
+      "Fruit in the seal"
+    ],
+    "r1": [
+      "Film lifted",
+      "Punnet open",
+      "Fruit in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, label and date OK",
+    "lidder": "Punnet sealer",
+    "filler": "Punnet filler",
+    "coder": "Date coder",
+    "alert": "Four lifted films in fifteen minutes on Line 1. Check the punnet sealer.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? D?C 2? L3??",
+    "tag3": "DATE",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "est": {
+    "packs": 40000,
+    "days": 220,
+    "hours": 30,
+    "rate": 45,
+    "recall": 200000,
+    "recalls": 1,
+    "penalty": 60000,
+    "escape": 8
+  },
+  "slug": "costa-group",
+  "wholeOperation": true,
+  "wholeSites": "packhouses",
+  "fullRange": true,
+  "frSites": [
+    "Guyra",
+    "Monarto",
+    "Renmark"
+  ],
+  "frDowntime": 15000,
+  "extra": [
+    [
+      "<h2 id=\"h-obj\">Foreign objects on the conveyor</h2>",
+      "<h2 id=\"h-obj\">Defects the grader misses, caught before sealing</h2>"
+    ],
+    [
+      "<p class=\"fact\">38% of Australian food recalls in 2025 were for undeclared allergens, with packaging errors among the main causes. <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ</a></p>",
+      "<p class=\"fact\">Every reject is kept as a photo with the line, time and lot, so your QC team can answer a retailer claim with evidence.</p>"
+    ],
+    [
+      "<li><button type=\"button\" data-go=\"4\"><span>Foreign objects</span></button></li>",
+      "<li><button type=\"button\" data-go=\"4\"><span>Defects and objects</span></button></li>"
+    ]
+  ],
+  "frReplace": [
+    [
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Foreign objects\">Foreign objects</label>",
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Fruit defects and foreign matter\" checked>Fruit defects and foreign matter</label>"
+    ],
+    [
+      "<p class=\"eyebrow\"><span class=\"dot\"></span>Plant assistant</p>\n      <h2 id=\"h-ai\">Ask the plant, in plain English</h2>",
+      "<p class=\"eyebrow\"><span class=\"dot\"></span>Packhouse assistant</p>\n      <h2 id=\"h-ai\">Ask your packhouses, in plain English</h2>"
+    ],
+    [
+      "<span>Plant assistant</span>",
+      "<span>Packhouse assistant</span>"
+    ],
+    [
+      "value=\"Plant assistant\" checked>Plant assistant<",
+      "value=\"Packhouse assistant\" checked>Packhouse assistant<"
+    ],
+    [
+      "What stopped Line 3 last night?</button>",
+      "What stopped Line 3 at Guyra last night?</button>"
+    ],
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the punnet labeller</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Tomato grader', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Punnet sealer 2', s: S[0], h: 88, why: 'sealing temperature unsteady and motor current up 15% over 3 days. Check the heater plate and drive belt at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Packhouse cool room', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Palletiser', s: S[1], h: 89, why: '' }",
+      "{ n: 'Mushroom packing line', s: S[1], h: 89, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Citrus grader', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "['Growing rooms', 'Harvest running', 'ok']"
+    ],
+    [
+      "Line 3 stopped twice between 1:10 and 2:05am, 34 minutes in total.",
+      "Line 3 at Guyra stopped twice between 1:10 and 2:05am, 34 minutes in total."
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the punnet sealer: the line camera flagged 11 punnets with lifted film"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn heater plate at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, sealer data, maintenance log'"
+    ],
+    [
+      "4 were forklift and pedestrian at dispatch, mostly in the 5 to 7am shift change.",
+      "4 were forklift and pedestrian near the cool room doors, mostly in the 5 to 7am shift change."
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the punnet labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "186,400 punnets checked"
+    ],
+    [
+      "One near miss at dispatch, reviewed.",
+      "One near miss at the cool room doors, reviewed."
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Punnet sealer 2 on watch. Open job: replace the heater plate at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and sealer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Sealer 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Growing rooms', 'Harvest running', 'ok']"
+    ],
+    [
+      "fork: ['Forklift and pedestrian near miss', 'Dispatch, ' + S[0]",
+      "fork: ['Forklift and pedestrian near miss', 'Cool room doors, ' + S[0]"
+    ],
+    [
+      "ppe: ['No hearing protection', 'Dispatch, ' + S[0]",
+      "ppe: ['No hearing protection', 'Packing hall, ' + S[0]"
+    ]
+  ]
+}

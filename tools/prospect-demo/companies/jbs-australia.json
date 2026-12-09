@@ -1,0 +1,148 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Chiller and load-out",
+  "pageTitle": "JBS Australia, One System",
+  "company": "JBS Australia",
+  "short": "JBS",
+  "site": "Queensland, NSW, Victoria, South Australia and Tasmania",
+  "shape": "carton",
+  "productName": "Chilled beef striploin, export carton",
+  "productShort": "meat cartons",
+  "headline": "One system across your plants.",
+  "formProduct": "Boxed beef, lamb and pork, export and local cartons",
+  "labelTop": "CHILLED BEEF",
+  "labelMain": "STRIPLOIN",
+  "labelSize": "Vacuum packed",
+  "wrongTop": "CHILLED BEEF",
+  "wrongMain": "CUBE ROLL",
+  "code": "PACKED 26 NOV 26 L1130",
+  "codeWrong": "PACKED 26 NOV 25 L1130",
+  "lid": "#c9b48f",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#b89a6c",
+  "fill": "#9c3b33",
+  "lineType": "carton packing and load-out line",
+  "vatsLabel": "Boning room",
+  "visitLine": "Call and visit to one of your plants",
+  "heroLede": "With 19 meat processing plants across Australia, cartons of beef, lamb and pork leave your sites for export and local customers every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your plants: checks on every carton, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every carton is closed and taped flat before it reaches the chiller, with no flap lifted and no bag showing. A carton that opens in transit is a claim from the customer.",
+  "labelLede": "A striploin carton and a cube roll carton look the same from the outside. The camera checks every carton carries the right label for the cut being packed, straight and readable.",
+  "codeLede": "Export and local cartons carry a packed-on date and lot code that have to be right on every carton. The system reads the printed date and lot on every carton and compares them with what was set for the run.",
+  "objectLede": "Knife sheaths, glove pieces, tape and liner offcuts are all close at hand in a carton room. The camera over the belt spots anything that should not be there before cartons are palletised.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1": "Cartons closed",
+    "c1h": "Closed and taped flat",
+    "chips": [
+      "Open flaps",
+      "Lifted tape",
+      "Bag showing"
+    ],
+    "r1": [
+      "Flap lifted",
+      "Carton open",
+      "Tape missing"
+    ],
+    "ok": "Carton, label and date OK",
+    "lidder": "Carton taper",
+    "filler": "Carton packing",
+    "coder": "Carton labeller",
+    "alert": "Four lifted flaps in fifteen minutes on Line 1. Check the carton taper.",
+    "codes": "Packed-on dates",
+    "codesLong": "Packed-on dates and lot codes",
+    "code1": "Packed-on date",
+    "codeLower": "packed-on date",
+    "codeShort": "packed-on",
+    "smudge": "PACKED 2? N?V 2? L11??",
+    "tag3": "DATE",
+    "audits": "export and customer audits",
+    "retailer": "customer"
+  },
+  "est": {
+    "packs": 25000,
+    "days": 250,
+    "hours": 20,
+    "rate": 50,
+    "recall": 250000,
+    "recalls": 1,
+    "penalty": 30000,
+    "escape": 12
+  },
+  "slug": "jbs-australia",
+  "wholeOperation": true,
+  "wholeSites": "plants",
+  "fullRange": true,
+  "frSites": [
+    "Dinmore",
+    "Beef City",
+    "Brooklyn"
+  ],
+  "frDowntime": 20000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the carton labeller</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Carton former 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Carton taper 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Vacuum packer 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Rendering plant pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the carton taper: the line camera flagged 11 lifted flaps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, taper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the carton labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "24,600 cartons checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Carton taper 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and taper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Taper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Boning room', 'Running', 'ok']"
+    ]
+  ]
+}

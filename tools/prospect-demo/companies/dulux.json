@@ -1,0 +1,116 @@
+{
+  "slug": "dulux",
+  "pageTitle": "Dulux Production Floor",
+  "company": "DuluxGroup",
+  "short": "Dulux",
+  "headline": "A safer, steadier production floor, every shift.",
+  "heroLede": "DuluxGroup makes paint, coatings and adhesives across its sites, with mixers, filling lines, forklifts and people sharing the floor every shift. This page shows how your existing cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across your sites.",
+  "forkLede": "Cameras over aisles, crossings and the warehouse track forklifts and people together. When a forklift and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around palletisers, robot cells and solvent stores. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "In mixing, tinting and solvent areas the cameras check for safety glasses, gloves and respirators where needed, and flag a miss to the area leader.",
+  "machLede": "Sensors on mixers, dispersers, filling heads and compressors learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix.",
+  "machAlert": "Disperser 3: motor current rising for 5 days. Suggested check within the week.",
+  "machPill": "Motor current rising",
+  "machFeed": "Current rising, check this week",
+  "machines": [
+    {
+      "name": "Disperser 1",
+      "health": 92
+    },
+    {
+      "name": "Disperser 3",
+      "health": 61,
+      "warn": true
+    },
+    {
+      "name": "Can filler line 2",
+      "health": 89
+    },
+    {
+      "name": "Air compressor",
+      "health": 87
+    }
+  ],
+  "report": [
+    [
+      "Warehouse crossing",
+      9
+    ],
+    [
+      "Palletiser zone",
+      5
+    ],
+    [
+      "Mixing PPE",
+      11
+    ],
+    [
+      "Dispatch dock",
+      4
+    ]
+  ],
+  "stations": [
+    "Raw materials",
+    "Mixing and dispersion",
+    "Tinting and QC",
+    "Can filling",
+    "Palletising"
+  ],
+  "shop": [
+    {
+      "name": "Raw materials",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Disperser 3",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Mixing tanks",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Solvent store",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Mixing and dispersion",
+  "lineLabel": "Can filling line",
+  "yardLabel": "Warehouse and dispatch",
+  "nearWhere": "Warehouse crossing, forklift aisle",
+  "zoneWhere": "Palletiser cell",
+  "ppeWhere": "Mixing area",
+  "okWhere": "Filling hall",
+  "visit": "Call and visit to one of your sites",
+  "areas": [
+    "Mixing and dispersion",
+    "Filling and palletising",
+    "Forklift aisles and warehouse",
+    "Solvent and chemical stores",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Can and label checks",
+      "A camera at the end of each filling line checks lids are on, labels match the colour and base being filled, and batch codes are readable."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: can and label checks",
+  "zoneHead": "Exclusion zones around cells and machines",
+  "laterNav": "What comes next"
+}

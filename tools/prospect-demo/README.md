@@ -65,3 +65,11 @@ For prospects without a packing line (for example caravan makers), `build_safety
 python3 build_safety.py companies/jayco.json out/jayco.html          # preview
 python3 build_safety.py companies/jayco.json --publish jayco-<code>  # live page
 ```
+
+## Full-range pages (checks, safety, machine health, assistant)
+
+Add `"fullRange": true` to a line page's JSON (with `"wholeOperation": true`) to add three more stops after the shift report: safety on the floor (PPE, exclusion zones, forklift near misses from existing CCTV), machine health (warnings from machine and controller data) and a plant assistant (an example chat that answers from shift reports, procedures and machine logs). Each has its own interactive 3D scene away from the line (safety floor with forklift, robot zone and CCTV; machine hall with health rings and data links; control room with site screens), with buttons to trigger events. The estimate also gains downtime and injury inputs. Optional: `"frSites"` (three site names for the example dashboards) and `"frDowntime"` (example $ per hour of lost output). Code: `full_range.py`. Example: `companies/asahi-yatala.json`.
+
+## Work-standards opening (people first)
+
+For prospects whose main need is checking staff do the work to standard, add `"workStd": true` to a full-range page's JSON. `work_std.py` replaces the opening view with a processing room: staff at packing tables, a hand-wash station and room door, product left out of the chiller, a pallet staged at the dock and existing CCTV, with live labels that flag missed steps (prompts by area, not by person). The line checks then follow. Optional `"wsLabels"` overrides the label texts. Example: `companies/pfd-foods.json`.

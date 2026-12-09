@@ -119,7 +119,7 @@ $('tighten').addEventListener('submit', function(e){
 });
 
 /* ---------- shift report ---------- */
-var report = { checked: 14820, cats: { 'Cartons closed': 8, 'Labels': 6, 'Best-before dates': 4, 'Foreign objects': 1 } };
+var report = { checked: 1460, cats: { 'Cartons closed': 3, 'Labels': 2, 'Best-before dates': 2, 'Foreign objects': 1 } };
 function drawReport(){
   var total = 0; for (var k in report.cats) total += report.cats[k];
   $('rp-checked').textContent = num(report.checked);

@@ -202,5 +202,6 @@
       "retailer penalties a year",
       "customer credits a year"
     ]
-  ]
+  ],
+  "workStd": true
 }

@@ -554,6 +554,9 @@ if C.get('wholeOperation'):
 if C.get('fullRange'):
     import full_range
     s = full_range.apply(s, C)
+    if C.get('workStd'):
+        import work_std
+        s = work_std.apply(s, C)
 s = s.replace('{{LOGO}}', logo)
 open(sys.argv[2], 'w').write(s)
 print('ok', len(s))

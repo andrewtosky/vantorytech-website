@@ -541,7 +541,7 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
     </div>
 
     <div class="tabs" role="group" aria-label="Choose an industry">
-      <button type="button" class="tab" data-tab="food" aria-pressed="true">Food and beverage</button>
+      <button type="button" class="tab" data-tab="food" aria-pressed="true">Production lines</button>
       <button type="button" class="tab" data-tab="goods" aria-pressed="false">Robots, when you need them</button>
     </div>
 
@@ -549,24 +549,25 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <div class="scene-card">
         <p class="label">Quality checks on the line</p>
         <h3>Catch faults before a pallet ships</h3>
-        <p>AI cameras help a small team keep watch, without standing at the line all day.</p>
+        <p>AI cameras help a small team keep watch, without standing at the line all day. Food and drink, metal, plastics, packaging and more.</p>
         <ol class="scene-steps">
-          <li><button type="button" data-step="0" aria-pressed="true"><span class="num">1</span><span>Check fill and caps</span></button><p>Cameras check each item as it passes, at line speed.</p></li>
-          <li><button type="button" data-step="1" aria-pressed="false"><span class="num">2</span><span>Check seals and labels</span></button><p hidden>Your team can teach the AI new checks without code.</p></li>
-          <li><button type="button" data-step="2" aria-pressed="false"><span class="num">3</span><span>Stop faults before the pallet</span></button><p hidden>Start with one check on one line, or build the checks in while new lines are being planned.</p></li>
+          <li><button type="button" data-step="0" aria-pressed="true"><span class="num">1</span><span>Check every product</span></button><p>Cameras check each bottle, pack or part as it passes, at line speed.</p></li>
+          <li><button type="button" data-step="1" aria-pressed="false"><span class="num">2</span><span>Check each step is done</span></button><p hidden>An AI camera checks every step is done in order, counts output and shows where work slows down.</p></li>
+          <li><button type="button" data-step="2" aria-pressed="false"><span class="num">3</span><span>Warn before machines break</span></button><p hidden>AI learns from your machine data and warns before something fails.</p></li>
         </ol>
         <a class="text-link" href="#visit">Talk about your line</a>
       </div>
       <div class="map">
-        <img src="assets/map-food.webp" alt="Illustrated cutaway of a drinks plant with tanks, a filling line under inspection cameras and a palletising robot" width="1142" height="780" loading="lazy">
+        <img src="assets/map-lines.svg" alt="Illustrated cutaway of a factory with a bottling line from tanks, a parts line from machining centres, inspection cameras, assembly benches and packed pallets" width="1142" height="780" loading="lazy">
         <svg viewBox="0 0 1142 780" aria-hidden="true">
-          <path d="M432.5 313 L819.1 536.2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 24"><animate attributeName="stroke-dashoffset" from="25" to="0" dur="1s" repeatCount="indefinite"/></path>
-          <polygon points="538.6,354 516,392 561,392" fill="#FFC629" opacity="0.5"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="1.6s" repeatCount="indefinite"/></polygon>
-          <polygon points="688.9,441 666,479 712,479" fill="#FFC629" opacity="0.5"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></polygon>
+          <path d="M402.9 212.3 L788.2 430.1" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 22"><animate attributeName="stroke-dashoffset" from="23" to="0" dur="1s" repeatCount="indefinite"/></path>
+          <path d="M444.1 326.6 L802.4 529" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 22"><animate attributeName="stroke-dashoffset" from="23" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+          <polygon points="564.4,282 543,310 586,310" fill="#FFC629" opacity="0.5"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="1.6s" repeatCount="indefinite"/></polygon>
+          <polygon points="605.7,396 585,424 627,424" fill="#FFC629" opacity="0.5"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></polygon>
         </svg>
-        <button type="button" class="chip-pin" data-step="0" aria-pressed="true" aria-label="Check fill and caps" style="left: 47.2%; top: 42.2%"><span class="tag"><span>1</span><span class="chip-text">Fill and cap check</span></span><span class="stem"></span><span class="dot"></span></button>
-        <button type="button" class="chip-pin" data-step="1" aria-pressed="false" aria-label="Check seals and labels" style="left: 60.3%; top: 53.3%"><span class="tag"><span>2</span><span class="chip-text">Seal and label check</span></span><span class="stem"></span><span class="dot"></span></button>
-        <button type="button" class="chip-pin" data-step="2" aria-pressed="false" aria-label="Stop faults before the pallet" style="left: 58.7%; top: 73%"><span class="tag"><span>3</span><span class="chip-text">Before the pallet</span></span><span class="stem"></span><span class="dot"></span></button>
+        <button type="button" class="chip-pin" data-step="0" aria-pressed="true" aria-label="Check every product" style="left: 49.4%; top: 33.5%"><span class="tag"><span>1</span><span class="chip-text">Product check</span></span><span class="stem"></span><span class="dot"></span></button>
+        <button type="button" class="chip-pin" data-step="1" aria-pressed="false" aria-label="Check each step is done" style="left: 38.6%; top: 47.7%"><span class="tag"><span>2</span><span class="chip-text">Step check</span></span><span class="stem"></span><span class="dot"></span></button>
+        <button type="button" class="chip-pin" data-step="2" aria-pressed="false" aria-label="Warn before machines break" style="left: 75.5%; top: 42.6%"><span class="tag"><span>3</span><span class="chip-text">Machine health</span></span><span class="stem"></span><span class="dot"></span></button>
       </div>
     </div>
 

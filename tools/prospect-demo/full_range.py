@@ -485,8 +485,9 @@ def apply(s, C):
         <div class="field"><label for="c-injcost">Cost of one lost-time injury ($) %s</label><input id="c-injcost" type="number" min="0" step="1000" value="40000" inputmode="numeric"></div>
       </form>''' % (g('c-dthours'), g('c-dtcost'), dt, g('c-inj'), g('c-injcost')))
     s = s.replace('inputmode="numeric"></div>\n      </form>', 'inputmode="numeric"></div>\n' + extra, 1)
-    s = s.replace("      ['Faulty %ss', packs * esc * val('c-escape')]\n    ];" % unit,
-                  "      ['Faulty %ss', packs * esc * val('c-escape')],\n      ['Machine downtime', val('c-dthours') * 12 * val('c-dtcost') * dtk],\n      ['Safety incidents', val('c-inj') * val('c-injcost') * sk]\n    ];" % unit)
+    units = C.get('vocab', {}).get('units', unit + 's') if C.get('shape') != 'can' else 'cans'
+    s = s.replace("      ['Faulty %s', packs * esc * val('c-escape')]\n    ];" % units,
+                  "      ['Faulty %s', packs * esc * val('c-escape')],\n      ['Machine downtime', val('c-dthours') * 12 * val('c-dtcost') * dtk],\n      ['Safety incidents', val('c-inj') * val('c-injcost') * sk]\n    ];" % units)
     s = s.replace('function calc(qc, esc, rec, pen){', 'function calc(qc, esc, rec, pen, dtk, sk){')
     s = s.replace('var lo = calc(0.4, 0.0002, 0.5, 0.6), hi = calc(0.6, 0.0004, 1, 0.8);', 'var lo = calc(0.4, 0.0002, 0.5, 0.6, 0.15, 0.2), hi = calc(0.6, 0.0004, 1, 0.8, 0.3, 0.4);')
     s = s.replace("['c-packs','c-days','c-hours','c-rate','c-recall','c-recalls','c-penalty','c-escape'].forEach",

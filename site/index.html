@@ -531,6 +531,12 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
 .hs-talk .enquiry label { font-size: 17px; }
 .hs-talk .enquiry input, .hs-talk .enquiry textarea { font-size: 18px; }
 .hs-talk .enquiry .btn { font-size: 18px; padding: 18px 24px; }
+.hs-see-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.hs-video { display: block; border-radius: 16px; overflow: hidden; background: var(--midnight); box-shadow: 0 24px 60px rgba(14,21,48,.18); }
+.hs-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hs-link.dark { color: var(--cobalt); background: transparent; }
+.hs-see { padding-top: 0; }
+@media (max-width: 960px) { .hs-see-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 960px) {
   .hs-jobs, .hs-stats, .hs-steps, .hs-talk-grid { grid-template-columns: minmax(0, 1fr); }
   .hs-promises { flex-direction: column; }
@@ -578,6 +584,19 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <a class="hs-job" href="food-and-beverage.html"><span class="hs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Label and date code checks</h3><p>Reads the label, use by date and batch code on every pack, and catches wrong or faulty packs before they ship.</p><span class="hs-more">See it on a production line</span></a>
       <a class="hs-job" href="solutions.html#workstations"><span class="hs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg></span><h3>Every step done right</h3><p>Checks each step at a workstation is done in the right order, counts output and shows where work slows down.</p><span class="hs-more">How step checks work</span></a>
     </div>
+  </div>
+</section>
+
+<section class="hs-section hs-see" aria-labelledby="see-title">
+  <div class="wrap hs-see-grid">
+    <div>
+      <h2 id="see-title" class="hs-h2">See it on a production line.</h2>
+      <p class="hs-intro">A camera after the coder checks every bottle as it passes: the cap, the fill, the label and the date code. When something is wrong, your team knows straight away.</p>
+      <p style="margin-top:24px"><a class="hs-link dark" href="food-and-beverage.html">Walk through the bottling line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <a class="hs-video" href="food-and-beverage.html" aria-label="Walk through the bottling line">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/home-line.jpg" width="1280" height="720" aria-hidden="true"><source src="assets/home-line.mp4" type="video/mp4"></video>
+    </a>
   </div>
 </section>
 

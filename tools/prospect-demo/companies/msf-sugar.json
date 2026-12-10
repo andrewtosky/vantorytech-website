@@ -1,0 +1,115 @@
+{
+  "slug": "msf-sugar",
+  "pageTitle": "MSF Sugar Mills",
+  "company": "MSF Sugar",
+  "short": "MSF",
+  "headline": "One system across your three mills.",
+  "heroLede": "MSF runs three sugar mills in Far North Queensland, at Mulgrave, South Johnstone and the Tableland, with shredders, mill trains, boilers, centrifugals, loaders and people sharing the floor through every crushing season. This page shows how cameras and the data your machines already produce could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every mill in one system. It connects to the cameras, machines and automation you already have.",
+  "forkLede": "Cameras over the cane yard, bin tippler, sugar store and rail crossings track loaders, forklifts and people together. When a vehicle and a person come too close, or a loader moves through a pedestrian area, the area lead gets an alert straight away.",
+  "zoneLede": "Zones are drawn around the tippler, carriers, shredder and centrifugal stations. If someone steps inside while equipment is running, the system raises an alert and logs a clip.",
+  "ppeLede": "In the mill house, boiler station and sugar store the cameras check for hard hats, high-vis, hearing protection and safety glasses, and flag a miss to the area leader.",
+  "machLede": "Readings from mill drives, shredder and boiler fans, pumps and centrifugals show how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix around crushing instead of losing hours of cane.",
+  "machAlert": "Shredder turbine bearing: vibration rising for 5 days. Suggested check at the next planned stop.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check at next stop",
+  "machines": [
+    {
+      "name": "No. 1 mill drive",
+      "health": 92
+    },
+    {
+      "name": "Shredder turbine",
+      "health": 57,
+      "warn": true
+    },
+    {
+      "name": "Boiler ID fan",
+      "health": 87
+    },
+    {
+      "name": "Centrifugal 4",
+      "health": 89
+    }
+  ],
+  "report": [
+    [
+      "Cane yard and tippler",
+      9
+    ],
+    [
+      "Mill house zones",
+      5
+    ],
+    [
+      "Boiler station PPE",
+      7
+    ],
+    [
+      "Sugar store and loadout",
+      6
+    ]
+  ],
+  "stations": [
+    "Cane receival",
+    "Shredding and milling",
+    "Juice and boiling",
+    "Centrifugals",
+    "Sugar store and loadout"
+  ],
+  "shop": [
+    {
+      "name": "Tippler",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Shredder",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Mill train",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Boilers",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Pans",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Milling and boiling",
+  "lineLabel": "Centrifugals",
+  "yardLabel": "Cane yard and sugar store",
+  "nearWhere": "Cane yard, loader crossing",
+  "zoneWhere": "Tippler and carrier",
+  "ppeWhere": "Boiler station",
+  "okWhere": "Pan stage",
+  "visit": "Call and visit to one of your mills",
+  "areas": [
+    "Cane receival and yard",
+    "Milling and shredding",
+    "Boilers and pans",
+    "Centrifugals and sugar store",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Plant assistant",
+      "Supervisors ask in plain English and get answers from shift reports, procedures, maintenance logs and alerts across all three mills."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as shift reports, permits and compliance paperwork."
+    ]
+  ],
+  "laterTag": "Next step: assistant and admin",
+  "zoneHead": "Exclusion zones around the tippler, carriers and centrifugals",
+  "laterNav": "What comes next"
+}

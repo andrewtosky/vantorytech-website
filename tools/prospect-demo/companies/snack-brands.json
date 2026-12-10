@@ -1,0 +1,163 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Snackbrands Australia, One System",
+  "company": "Snackbrands Australia",
+  "short": "Snackbrands",
+  "site": "Orchard Hills, NSW",
+  "shape": "flatbag",
+  "productName": "Potato chips 175 g",
+  "productShort": "bags of chips",
+  "headline": "One system across your snack making.",
+  "formProduct": "Potato chips, corn chips and extruded snacks",
+  "labelTop": "POTATO CHIPS",
+  "labelMain": "SEA SALT",
+  "labelSize": "175 g",
+  "wrongTop": "POTATO CHIPS",
+  "wrongMain": "SALT AND VINEGAR",
+  "code": "BB 10 APR 27 L3 0815",
+  "codeWrong": "BB 10 APR 26 L3 0815",
+  "lid": "#d4a63a",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#e2b648",
+  "fill": "#d4a63a",
+  "lineType": "snack bagging line",
+  "vatsLabel": "Fryers and seasoning",
+  "visitLine": "Call and visit to Orchard Hills",
+  "heroLede": "With chips, corn chips and extruded snacks now made at Orchard Hills, every bag from the fryers, seasoning drums and baggers runs through one site, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bag is sealed across the top and bottom, with no leaking seal or product caught in the jaws. A bag that goes flat on the shelf is a complaint and a credit.",
+  "labelLede": "A sea salt and a salt and vinegar bag look much the same at line speed, and promotional packs change the artwork often. The camera checks every bag carries the right print for the run, straight and readable.",
+  "codeLede": "Every bag carries a best-before date and lot code that tie it back to its run. The system reads the printed code on every bag and compares it with the product and date set at changeover.",
+  "objectLede": "Film offcuts, carton scraps and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before bags are cased.",
+  "vocab": {
+    "unit": "bag",
+    "units": "bags",
+    "c1": "Bag seals",
+    "c1h": "Bags sealed and intact",
+    "chips": [
+      "Open seals",
+      "Leaking bags",
+      "Product in the seal"
+    ],
+    "r1": [
+      "Seal not closed",
+      "Bag leaking",
+      "Product in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, print and code OK",
+    "lidder": "Bag sealer",
+    "filler": "Bagger",
+    "coder": "Date coder",
+    "alert": "Four open seals in fifteen minutes. Check the bag sealer jaws.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? A?R 2? L3 08??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "extra": [
+    [
+      "Tubs a day on the busiest line",
+      "Bags a day on the busiest line"
+    ]
+  ],
+  "est": {
+    "packs": 150000,
+    "days": 300,
+    "hours": 30,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 20
+  },
+  "slug": "snack-brands",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Fryers",
+    "Bagging hall",
+    "Dispatch"
+  ],
+  "frDowntime": 15000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the bagger</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Bagger 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Fryer exhaust fan', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the fan bearings at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Slicer drive', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Extruder', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Seasoning drum', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the bagger: the line camera flagged 11 open seals"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn sealing jaw at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, packer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the bagger procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (film change)"
+    ],
+    [
+      "1.94 million cans checked",
+      "312,400 bags checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Fryer exhaust fan on watch for vibration. Open job: replace the sealing jaw at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and packer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Fryer fan warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Fryers', 'Running', 'ok']"
+    ],
+    [
+      "['Cold rooms', 'In range', 'ok']",
+      "['Seasoning', 'Running', 'ok']"
+    ]
+  ]
+}

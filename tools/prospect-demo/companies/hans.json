@@ -1,0 +1,198 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "pageTitle": "Hans Smallgoods, One System",
+  "company": "Hans Continental Smallgoods",
+  "short": "Hans",
+  "site": "Wacol, Queensland",
+  "shape": "tray",
+  "productName": "Sliced leg ham, 250 g pack",
+  "productShort": "packs of smallgoods",
+  "headline": "One system across your smallgoods operation.",
+  "formProduct": "Ham, bacon, salami, frankfurts and sliced smallgoods",
+  "labelTop": "SHAVED",
+  "labelMain": "LEG HAM",
+  "labelSize": "250 g",
+  "wrongTop": "SHAVED",
+  "wrongMain": "SMOKED HAM",
+  "code": "USE BY 04 JAN 27 L344",
+  "codeWrong": "USE BY 04 JAN 26 L344",
+  "lid": "#e9edf1",
+  "label": "#FFFFFF",
+  "labelInk": "#8B1E2D",
+  "wrongLabel": "#F4E6E8",
+  "body": "#d9dee4",
+  "fill": "#e7a3a0",
+  "lineType": "slicing and packing line",
+  "vatsLabel": "Smokehouse and cook",
+  "dispatchLabel": "Chiller and dispatch",
+  "visitLine": "Call and visit to Wacol",
+  "heroLede": "From the smokehouses and cookers to slicing, packing and the chillers at Wacol, ham, bacon, salami and frankfurts leave your site every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every pack, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every pack is sealed flat before it is cartoned, with no lifted corner and no product caught in the seal. A leaking pack of ham in the chiller is a claim from the retailer.",
+  "labelLede": "A leg ham and a smoked ham pack look almost the same on a fast line, and each retailer programme has its own label. The camera checks every pack carries the right label for the run, straight and readable.",
+  "codeLede": "Smallgoods carry a use-by date and lot code that have to be right on every pack. The system reads the printed date and lot on every pack and compares them with what was set for the run.",
+  "objectLede": "Glove pieces, film offcuts and casing scraps are all close at hand on a slicing line. The camera over the belt spots anything that should not be there before packs are sealed.",
+  "vocab": {
+    "unit": "pack",
+    "units": "packs",
+    "c1": "Packs sealed",
+    "c1h": "Sealed flat, no leaks",
+    "chips": [
+      "Lifted film",
+      "Leaking packs",
+      "Product in the seal"
+    ],
+    "r1": [
+      "Film lifted",
+      "Pack leaking",
+      "Product in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, label and date OK",
+    "lidder": "Pack sealer",
+    "filler": "Slicer and loader",
+    "coder": "Date coder",
+    "alert": "Four lifted films in fifteen minutes on Line 1. Check the pack sealer.",
+    "codes": "Use-by codes",
+    "codesLong": "Use-by dates and lot codes",
+    "code1": "Use-by code",
+    "codeLower": "use-by date",
+    "codeShort": "use-by",
+    "smudge": "USE BY 0? J?N 2? L3??",
+    "tag3": "DATE",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "est": {
+    "packs": 60000,
+    "days": 250,
+    "hours": 30,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 10
+  },
+  "slug": "hans",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Slicing hall",
+    "Smokehouses",
+    "Chillers"
+  ],
+  "frDowntime": 15000,
+  "extra": [],
+  "frReplace": [
+    [
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Foreign objects\">Foreign objects</label>",
+      "<label><input type=\"checkbox\" name=\"t-check\" value=\"Foreign objects in packs\" checked>Foreign objects in packs</label>"
+    ],
+    [
+      "<p class=\"eyebrow\"><span class=\"dot\"></span>Plant assistant</p>\n      <h2 id=\"h-ai\">Ask the plant, in plain English</h2>",
+      "<p class=\"eyebrow\"><span class=\"dot\"></span>Plant assistant</p>\n      <h2 id=\"h-ai\">Ask your plant, in plain English</h2>"
+    ],
+    [
+      "<span>Plant assistant</span>",
+      "<span>Plant assistant</span>"
+    ],
+    [
+      "value=\"Plant assistant\" checked>Plant assistant<",
+      "value=\"Plant assistant\" checked>Plant assistant<"
+    ],
+    [
+      "What stopped Line 3 last night?</button>",
+      "What stopped Line 3 in the slicing hall last night?</button>"
+    ],
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the pack labeller</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Slicer 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Pack sealer 2', s: S[0], h: 88, why: 'sealing temperature unsteady and motor current up 15% over 3 days. Check the heater plate and drive belt at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Chiller 2', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Palletiser', s: S[1], h: 89, why: '' }",
+      "{ n: 'Smokehouse 3', s: S[1], h: 89, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Bacon press', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "['Smokehouses', 'Running', 'ok']"
+    ],
+    [
+      "Line 3 stopped twice between 1:10 and 2:05am, 34 minutes in total.",
+      "Line 3 in the slicing hall stopped twice between 1:10 and 2:05am, 34 minutes in total."
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the pack sealer: the line camera flagged 11 packs with lifted film"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn heater plate at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, sealer data, maintenance log'"
+    ],
+    [
+      "4 were forklift and pedestrian at dispatch, mostly in the 5 to 7am shift change.",
+      "4 were forklift and pedestrian near the chiller doors, mostly in the 5 to 7am shift change."
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the pack labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "212,600 packs checked"
+    ],
+    [
+      "One near miss at dispatch, reviewed.",
+      "One near miss at the chiller doors, reviewed."
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Pack sealer 2 on watch. Open job: replace the heater plate at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and sealer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Sealer 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Smokehouses', 'Running', 'ok']"
+    ],
+    [
+      "fork: ['Forklift and pedestrian near miss', 'Dispatch, ' + S[0]",
+      "fork: ['Forklift and pedestrian near miss', 'Cool room doors, ' + S[0]"
+    ],
+    [
+      "ppe: ['No hearing protection', 'Dispatch, ' + S[0]",
+      "ppe: ['No hearing protection', 'Slicing hall, ' + S[0]"
+    ]
+  ]
+}

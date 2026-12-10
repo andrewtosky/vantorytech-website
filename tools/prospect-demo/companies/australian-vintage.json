@@ -1,0 +1,154 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Australian Vintage, One System",
+  "company": "Australian Vintage",
+  "short": "Australian Vintage",
+  "site": "Merbein and Buronga Hill, and wineries across Australia",
+  "shape": "bottle",
+  "productName": "Sauvignon blanc 750 mL",
+  "productShort": "bottles",
+  "headline": "One system across your wineries and bottling.",
+  "formProduct": "Wine in 750 mL bottles, still and sparkling, across McGuigan, Tempus Two and Nepenthe",
+  "labelTop": "HUNTER VALLEY",
+  "labelMain": "SEMILLON",
+  "labelSize": "750 mL",
+  "wrongTop": "HUNTER VALLEY",
+  "wrongMain": "CHARDONNAY",
+  "code": "LOT 26-1202",
+  "codeWrong": "LOT 25-1202",
+  "lid": "#d8c9a3",
+  "label": "#F7F2E6",
+  "labelInk": "#7A1F2A",
+  "wrongLabel": "#F1E3D0",
+  "body": "#2f4a2a",
+  "fill": "#2f4a2a",
+  "codeInk": "#F2F2F2",
+  "lineType": "wine bottling line",
+  "vatsLabel": "Tanks",
+  "visitLine": "Call and visit to Merbein",
+  "heroLede": "From Buronga Hill to the Merbein packaging centre, where still and sparkling lines run at up to 11,000 bottles an hour, one wrong label, crooked cap or worn machine becomes thousands of bottles before anyone sees it. Here's what one system could look like across your operation: checks on every bottle, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bottle has its closure on, straight and fully seated. A crooked screw cap lets air in, and the wine is spoiled by the time someone opens it.",
+  "labelLede": "A semillon and a chardonnay go into similar bottles and look much the same at line speed, and export markets each need their own label. The camera checks every bottle carries the right label for the run, straight and readable.",
+  "codeLede": "The lot code ties every bottle back to its tank and vintage. The system reads the printed code on every bottle and compares it with the wine and lot set at changeover.",
+  "objectLede": "Glass fragments, capsule offcuts and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before it reaches a carton.",
+  "vocab": {
+    "unit": "bottle",
+    "units": "bottles",
+    "c1": "Closures",
+    "c1h": "Closures on, straight and seated",
+    "chips": [
+      "Missing closures",
+      "Crooked closures",
+      "Closures not seated"
+    ],
+    "r1": [
+      "Closure crooked",
+      "Closure missing",
+      "Closure not seated"
+    ],
+    "tag1": "CLOSURE",
+    "ok": "Closure, label and lot OK",
+    "lidder": "Closer",
+    "filler": "Filler",
+    "coder": "Lot coder",
+    "alert": "Four crooked closures in fifteen minutes. Check the closer.",
+    "codes": "Lot codes",
+    "codesLong": "Lot codes",
+    "code1": "Lot code",
+    "codeLower": "lot number",
+    "codeShort": "lot",
+    "smudge": "LOT 2?-11??",
+    "wrongCode": "Wrong vintage: 25 printed, 26 expected"
+  },
+  "extra": [
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"500000\">$500,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a large winery: product destroyed, retrieval, customer fees and lost sales. Use your own figure below.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 60000,
+    "days": 250,
+    "hours": 40,
+    "rate": 45,
+    "recall": 500000,
+    "recalls": 1,
+    "penalty": 60000,
+    "escape": 4
+  },
+  "slug": "australian-vintage",
+  "wholeOperation": true,
+  "wholeSites": "wineries",
+  "fullRange": true,
+  "frSites": [
+    "Merbein",
+    "Buronga Hill",
+    "Dispatch"
+  ],
+  "frDowntime": 15000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the bottle filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Bottle filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Capper 2', s: S[0], h: 88, why: 'torque and motor current up 16% over 3 days. Check the capping heads at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Labeller 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Winery must pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the capper: the line camera flagged 11 crooked caps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn capping head at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, capper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the bottle filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (filler valve sanitise)"
+    ],
+    [
+      "1.94 million cans checked",
+      "168,000 bottles checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Capper 2 on watch for torque. Open job: replace the capping head at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and capper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Capper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Winery', 'Tanks settled', 'ok']"
+    ]
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Freezer store and dispatch",
+  "pageTitle": "Farm Frites Australia, One System",
+  "company": "Farm Frites Australia",
+  "short": "Farm Frites",
+  "site": "Dooen, near Horsham, Victoria",
+  "shape": "flatbag",
+  "productName": "Frozen fries 2.5 kg",
+  "productShort": "bags of frozen fries",
+  "headline": "One system for your new Dooen plant.",
+  "formProduct": "Frozen fries and potato specialties",
+  "labelTop": "FROZEN FRIES",
+  "labelMain": "STRAIGHT CUT",
+  "labelSize": "2.5 kg",
+  "wrongTop": "FROZEN FRIES",
+  "wrongMain": "STEAKHOUSE",
+  "code": "BB 10 JAN 28 L3 0815",
+  "codeWrong": "BB 10 JAN 27 L3 0815",
+  "lid": "#E8C35A",
+  "label": "#FFFFFF",
+  "labelInk": "#C0392B",
+  "wrongLabel": "#FBEAE6",
+  "body": "#F1D27A",
+  "fill": "#E8C35A",
+  "lineType": "fries packing line",
+  "vatsLabel": "Cutting, blanching and frying",
+  "visitLine": "Call and visit to Dooen",
+  "heroLede": "With the Dooen plant being commissioned for early 2027 and running 24/7, now is the time to build checks, safety and machine health in from the first day, before habits and workarounds set in. Here's what one system could look like across the plant: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bag is sealed across the top and bottom, with no open seal or product caught in the jaws. A bag that splits in the freezer chain is a claim from the customer.",
+  "labelLede": "A straight cut and a steakhouse bag look much the same at line speed, and each customer has its own pack. The camera checks every bag carries the right print for the run, straight and readable.",
+  "codeLede": "Every bag carries a best-before date and lot code that tie it back to its run and potato lot. The system reads the printed code on every bag and compares it with the product and date set at changeover.",
+  "objectLede": "Film offcuts, carton scraps and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before bags are cased.",
+  "vocab": {
+    "unit": "bag",
+    "units": "bags",
+    "c1": "Bag seals",
+    "c1h": "Bags sealed and intact",
+    "chips": [
+      "Open seals",
+      "Leaking bags",
+      "Product in the seal"
+    ],
+    "r1": [
+      "Seal not closed",
+      "Bag leaking",
+      "Product in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, print and code OK",
+    "lidder": "Bag sealer",
+    "filler": "Bagger",
+    "coder": "Date coder",
+    "alert": "Four open seals in fifteen minutes. Check the bag sealer jaws.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? A?R 2? L3 08??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "extra": [
+    [
+      "Tubs a day on the busiest line",
+      "Bags a day on the busiest line"
+    ]
+  ],
+  "est": {
+    "packs": 150000,
+    "days": 300,
+    "hours": 30,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 20
+  },
+  "slug": "farm-frites",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Processing",
+    "Packing",
+    "Freezer store"
+  ],
+  "frDowntime": 20000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the bagger</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Bagger 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Fryer exhaust fan', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the fan bearings at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Cutter drive', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Blancher', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Spiral freezer', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the bagger: the line camera flagged 11 open seals"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn sealing jaw at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, packer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the bagger procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (film change)"
+    ],
+    [
+      "1.94 million cans checked",
+      "312,400 bags checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Fryer exhaust fan on watch for vibration. Open job: replace the sealing jaw at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and packer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Fryer fan warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Fryers', 'Running', 'ok']"
+    ],
+    [
+      "['Cold rooms', 'In range', 'ok']",
+      "['Freezer', 'Running', 'ok']"
+    ]
+  ]
+}

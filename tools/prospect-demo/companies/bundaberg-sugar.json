@@ -1,0 +1,231 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Bundaberg Sugar, One System",
+  "company": "Bundaberg Sugar",
+  "short": "Bundaberg Sugar",
+  "site": "Millaquin, Bundaberg, and sites across Queensland",
+  "shape": "flatbag",
+  "productName": "White sugar 25 kg",
+  "productShort": "bags of sugar",
+  "headline": "One system across your mill, refinery and packing.",
+  "formProduct": "Raw, refined and packaged sugar, molasses",
+  "labelTop": "SUGAR",
+  "labelMain": "WHITE REFINED",
+  "labelSize": "25 kg",
+  "wrongTop": "SUGAR",
+  "wrongMain": "CASTER",
+  "code": "PKD 02 DEC 26 L2 0815",
+  "codeWrong": "PKD 02 DEC 25 L2 0815",
+  "lid": "#E6E2D8",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#F2F0EA",
+  "fill": "#E6E2D8",
+  "lineType": "sugar bagging line",
+  "vatsLabel": "Refinery",
+  "visitLine": "Call and visit to Millaquin",
+  "heroLede": "From crushing at Millaquin to the refinery and packing lines, sugar leaves your sites in bulk, bags and retail packs, and small faults, near misses and machine wear add up fast, especially in the crush. Here's what one system could look like across your operation: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bag is sewn closed and not split before it reaches the palletiser. A split bag of sugar on a pallet is a mess at the customer and a claim.",
+  "labelLede": "White refined and caster sugar in the same 25 kg bag look much the same at line speed. The camera checks every bag carries the right print for the run, straight and readable.",
+  "codeLede": "The packed-on date and lot code tie every bag back to its refinery run, which food manufacturers and audits rely on. The system reads the printed code on every bag and compares it with the product and date set at changeover.",
+  "objectLede": "Bag scraps, string and wrap offcuts can end up on the conveyor. The camera over the belt spots anything that should not be there before bags are palletised.",
+  "vocab": {
+    "unit": "bag",
+    "units": "bags",
+    "c1": "Bag seams",
+    "c1h": "Bags sewn closed and intact",
+    "chips": [
+      "Open seams",
+      "Split bags",
+      "Torn bags"
+    ],
+    "r1": [
+      "Seam not closed",
+      "Bag split",
+      "Bag torn"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, print and code OK",
+    "lidder": "Bag sewer",
+    "filler": "Bag filler",
+    "coder": "Date coder",
+    "alert": "Four open seams in fifteen minutes. Check the bag sewer.",
+    "codes": "Packed-on codes",
+    "codesLong": "Packed-on dates and lot codes",
+    "code1": "Packed-on code",
+    "codeLower": "packed-on date",
+    "codeShort": "packed-on",
+    "smudge": "PKD 0? D?C 2? L2 08??",
+    "wrongCode": "Wrong year: 25 printed, 26 expected",
+    "audits": "food safety and customer audits",
+    "retailer": "customer"
+  },
+  "extra": [
+    [
+      "<h2 id=\"h-label\">The right label for the run</h2>",
+      "<h2 id=\"h-label\">The right label for the product</h2>"
+    ],
+    [
+      "['Case packer', X_PACK + 0.9",
+      "['Palletiser', X_PACK + 0.9"
+    ],
+    [
+      "<p class=\"fact\">38% of Australian food recalls in 2025 were for undeclared allergens, with packaging errors among the main causes. <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ</a></p>",
+      "<p class=\"fact\">A bag with the wrong label is usually found by the customer, often after it has gone into their production. That is when it costs the most to fix.</p>"
+    ],
+    [
+      "<p class=\"fact\">Foreign matter was the most common incident reported by manufacturers in the AFGC recall survey. <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC</a></p>",
+      ""
+    ],
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"250000\">$250,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one product recall: stock destroyed, retrieval, customer credits and lost sales. Use your own figure below.</p>"
+    ],
+    [
+      "Cost of one recall or withdrawal",
+      "Cost of one product recall"
+    ],
+    [
+      "Recalls or withdrawals in the past 5 years",
+      "Recalls or withdrawals in the past 5 years"
+    ],
+    [
+      "['Recall risk',",
+      "['Recall risk',"
+    ],
+    [
+      "how often recalls happen",
+      "how often recalls happen"
+    ],
+    [
+      "manual label and code checks",
+      "manual label and code checks"
+    ],
+    [
+      "Staff hours a week on label and code checks",
+      "Staff hours a week on label and code checks"
+    ],
+    [
+      "How are labels and codes checked today?",
+      "How are bags checked today?"
+    ],
+    [
+      "Tubs a day on the busiest line",
+      "Bags a day on the busiest line"
+    ],
+    [
+      "the product labels are generic",
+      "the bag labels shown are generic"
+    ],
+    [
+      "Retailer penalties and rejected loads a year",
+      "Customer claims and credits a year"
+    ],
+    [
+      "['Retailer penalties',",
+      "['Customer claims',"
+    ],
+    [
+      "retailer penalties a year",
+      "customer claims a year"
+    ],
+    [
+      "<p>Sources: <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>.</p>",
+      "<p>Sources: <a href=\"https://bundysugar.com.au/our-company/\">Bundaberg Sugar website</a>; <a href=\"https://data.safeworkaustralia.gov.au/\">Safe Work Australia</a>. The safety floor, machine readings, site dashboards and assistant answers are examples, not your data.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 15000,
+    "days": 250,
+    "hours": 15,
+    "rate": 45,
+    "recall": 200000,
+    "recalls": 1,
+    "penalty": 30000,
+    "escape": 25
+  },
+  "slug": "bundaberg-sugar",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Millaquin mill",
+    "Refinery",
+    "Packaging"
+  ],
+  "frDowntime": 30000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the bag filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Bag filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Mill drive', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the drive bearings at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Centrifugal 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Cane shredder', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Cane carrier', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the bag filler: the line camera flagged 11 open seams"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn sewing head at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, filler data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the bag filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (spout and bag size change)"
+    ],
+    [
+      "1.94 million cans checked",
+      "18,400 bags checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Mill drive on watch for vibration. Open job: replace the sewing head at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and filler data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Mill drive warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Mill', 'Crushing', 'ok']"
+    ],
+    [
+      "['Cold rooms', 'In range', 'ok']",
+      "['Refinery', 'Running', 'ok']"
+    ]
+  ]
+}

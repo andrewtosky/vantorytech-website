@@ -1,0 +1,125 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Synlait, One System",
+  "company": "Synlait Milk",
+  "short": "Synlait",
+  "site": "Dunsandel, Canterbury, and Dairyworks, Christchurch",
+  "shape": "can",
+  "productName": "Infant formula 800 g",
+  "productShort": "cans of formula",
+  "headline": "One system across your sites.",
+  "formProduct": "Infant formula, nutritional powders and dairy ingredients in cans and bags",
+  "labelTop": "STAGE 1",
+  "labelMain": "INFANT FORMULA",
+  "labelSize": "800 g",
+  "wrongTop": "STAGE 2",
+  "wrongMain": "FOLLOW-ON FORMULA",
+  "code": "EXP 10 DEC 28 L3412",
+  "codeWrong": "EXP 10 DEC 27 L3412",
+  "lid": "#E8E4DA",
+  "label": "#FFFFFF",
+  "labelInk": "#1F4E79",
+  "wrongLabel": "#E3EEF5",
+  "body": "#E9EEF2",
+  "fill": "#DCE3EA",
+  "lineType": "powder canning line",
+  "vatsLabel": "Spray dryer",
+  "visitLine": "Call and visit to Dunsandel",
+  "heroLede": "Infant formula, nutritional powders, cream and Dairyworks cheese all run through your Canterbury sites, where a missed fault on a can or a dryer that drifts out of tune costs both product and time. Here's what one system could look like across your operation: checks on every can, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every can has its end on and seated, with no dents or visible damage around the seam. It looks at what can be seen from outside, so it adds to your seam and seal checks rather than replacing them.",
+  "labelLede": "A stage 1 and a stage 2 can of the same brand look almost the same at line speed, and export and domestic runs carry different labels. The camera checks every can carries the right label for the run, straight and intact.",
+  "codeLede": "Infant formula is traced by its expiry date and batch code, and regulators and customers expect both to be right on every can. The system reads the printed code and compares it with the product and date set at changeover.",
+  "objectLede": "Scoops, lid liners and shrink film offcuts are all close at hand on a canning line. The camera over the belt spots anything that should not be there before cans are packed.",
+  "vocab": {
+    "unit": "can",
+    "units": "cans",
+    "c1": "Can ends",
+    "c1h": "Ends on, seated and undamaged",
+    "chips": [
+      "Missing ends",
+      "Ends not seated",
+      "Visible seam damage"
+    ],
+    "r1": [
+      "End not seated",
+      "End missing",
+      "Visible seam damage"
+    ],
+    "tag1": "END",
+    "ok": "End, label and code OK",
+    "lidder": "Seamer",
+    "filler": "Powder filler",
+    "coder": "Date coder",
+    "alert": "Four ends not seated in fifteen minutes. Check the seamer.",
+    "codes": "Expiry codes",
+    "codesLong": "Expiry dates and batch codes",
+    "code1": "Expiry code",
+    "codeLower": "expiry date",
+    "codeShort": "expiry",
+    "smudge": "EXP 1? D?C 2? L34??",
+    "wrongCode": "Wrong year: 27 printed, 28 expected"
+  },
+  "extra": [
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"2000000\">$2,000,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one infant formula recall: stock destroyed, retrieval, customer fees and lost export sales. Use your own figure below.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 60000,
+    "days": 300,
+    "hours": 40,
+    "rate": 50,
+    "recall": 2000000,
+    "recalls": 1,
+    "penalty": 50000,
+    "escape": 20
+  },
+  "slug": "synlait",
+  "wholeOperation": true,
+  "wholeSites": "plants",
+  "fullRange": true,
+  "frSites": [
+    "Dunsandel",
+    "Dairyworks",
+    "Dispatch"
+  ],
+  "frDowntime": 30000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the powder filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Powder filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Spray dryer 1', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Evaporator CIP pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the powder filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (allergen and product clean)"
+    ],
+    [
+      "1.94 million cans checked",
+      "182,400 cans checked"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Dryer', 'Running', 'ok']"
+    ]
+  ]
+}

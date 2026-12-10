@@ -1,0 +1,148 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Haigh's Chocolates, One System",
+  "company": "Haigh's Chocolates",
+  "short": "Haigh's",
+  "site": "Salisbury South and Parkside, SA",
+  "shape": "carton",
+  "productName": "Assorted chocolates 200 g box",
+  "productShort": "chocolate boxes",
+  "headline": "One system across your chocolate making.",
+  "formProduct": "Boxed chocolates, blocks, bags and seasonal lines",
+  "labelTop": "MILK CHOCOLATE",
+  "labelMain": "ASSORTED",
+  "labelSize": "200 g",
+  "wrongTop": "DARK CHOCOLATE",
+  "wrongMain": "ASSORTED",
+  "code": "BB 10 JUN 27 L344",
+  "codeWrong": "BB 10 JUN 26 L344",
+  "lid": "#6B3E26",
+  "label": "#F6EFE4",
+  "labelInk": "#4A2A18",
+  "wrongLabel": "#2E1A10",
+  "body": "#7A4A2E",
+  "fill": "#6B3E26",
+  "lineType": "chocolate packing line",
+  "vatsLabel": "Moulding and enrobing",
+  "visitLine": "Call and visit to Salisbury South",
+  "heroLede": "With the new Salisbury South factory running alongside Parkside, boxes, blocks and seasonal lines leave your sites every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your chocolate making: checks on every box, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every box is closed, wrapped and square before it reaches the case packer, with no lifted lid or torn wrap. A damaged gift box is a return from the store.",
+  "labelLede": "A milk and a dark assorted box look much the same at line speed, and seasonal runs change the artwork often. The camera checks every box carries the right label for the run, straight and readable.",
+  "codeLede": "Chocolates carry a best-before date and batch code that have to be right on every box. The system reads the printed date and batch on every box and compares them with what was set for the run.",
+  "objectLede": "Foil scraps, wrap offcuts and loose pieces are all close at hand on a packing line. The camera over the belt spots anything that should not be there before boxes are packed.",
+  "vocab": {
+    "unit": "box",
+    "units": "boxes",
+    "c1": "Boxes closed",
+    "c1h": "Closed, wrapped and square",
+    "chips": [
+      "Lifted lids",
+      "Torn wrap",
+      "Crushed corners"
+    ],
+    "r1": [
+      "Lid lifted",
+      "Wrap torn",
+      "Corner crushed"
+    ],
+    "ok": "Box, label and date OK",
+    "lidder": "Box wrapper",
+    "filler": "Box packing",
+    "coder": "Date coder",
+    "alert": "Four lifted lids in fifteen minutes on Line 1. Check the box wrapper.",
+    "codes": "Best-before dates",
+    "codesLong": "Best-before dates and batch codes",
+    "code1": "Best-before date",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? J?N 2? L3??",
+    "tag3": "DATE",
+    "audits": "customer and food safety audits",
+    "retailer": "retailer"
+  },
+  "est": {
+    "packs": 40000,
+    "days": 250,
+    "hours": 20,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 30000,
+    "escape": 8
+  },
+  "slug": "haighs",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Salisbury South",
+    "Parkside",
+    "Dispatch"
+  ],
+  "frDowntime": 12000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the box wrapper</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Moulding line 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Box wrapper 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Enrober 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Tempering unit', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the box wrapper: the line camera flagged 11 lifted lids"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, wrapper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the box wrapper procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "38,600 boxes checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Box wrapper 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and wrapper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Wrapper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Moulding', 'Running', 'ok']"
+    ]
+  ]
+}

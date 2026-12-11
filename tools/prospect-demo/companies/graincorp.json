@@ -1,0 +1,116 @@
+{
+  "slug": "graincorp",
+  "pageTitle": "GrainCorp Sites",
+  "company": "GrainCorp",
+  "short": "GrainCorp",
+  "headline": "One system across your sites, ports and crush plants.",
+  "heroLede": "GrainCorp runs receival sites across Queensland, New South Wales and Victoria, six export ports and oilseed crush plants, with trucks, loaders, conveyors, elevators and people sharing the floor through every harvest. This page shows how cameras and the data your machines already produce could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across every site in one system. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them.",
+  "forkLede": "Cameras over the receival pads, weighbridges, bunkers and port load-out track trucks, loaders and people together. When a vehicle and a person come too close, or a loader moves through a pedestrian area, the site lead gets an alert straight away.",
+  "zoneLede": "Zones are drawn around grids, augers, elevators and conveyor transfer points. If someone steps inside while equipment is running, the system raises an alert and logs a clip.",
+  "ppeLede": "At receival, in the elevators and at the crush plant the cameras check for hard hats, high-vis, dust masks and hearing protection, and flag a miss to the site lead.",
+  "machLede": "Readings from elevator drives, conveyors, fans, ship loaders and crush plant presses show how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix around harvest instead of losing hours of receival.",
+  "machAlert": "Elevator 2 head drive: bearing vibration rising for 5 days. Suggested check at the next planned stop.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check at next stop",
+  "machines": [
+    {
+      "name": "Elevator 1 drive",
+      "health": 92
+    },
+    {
+      "name": "Elevator 2 head drive",
+      "health": 57,
+      "warn": true
+    },
+    {
+      "name": "Ship loader conveyor",
+      "health": 87
+    },
+    {
+      "name": "Seed press 3",
+      "health": 89
+    }
+  ],
+  "report": [
+    [
+      "Receival pads and weighbridges",
+      9
+    ],
+    [
+      "Elevator and conveyor zones",
+      5
+    ],
+    [
+      "Crush plant PPE",
+      7
+    ],
+    [
+      "Port load-out",
+      6
+    ]
+  ],
+  "stations": [
+    "Truck receival",
+    "Grids and elevators",
+    "Storage",
+    "Crush plant",
+    "Port load-out"
+  ],
+  "shop": [
+    {
+      "name": "Grid",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Elevator",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Silos",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Conveyor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Loader",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Receival and storage",
+  "lineLabel": "Crush plant",
+  "yardLabel": "Receival pads and bunkers",
+  "nearWhere": "Receival pad, truck crossing",
+  "zoneWhere": "Grid and auger",
+  "ppeWhere": "Crush plant",
+  "okWhere": "Silo bank",
+  "visit": "Call and visit to one of your sites",
+  "areas": [
+    "Receival and weighbridges",
+    "Elevators and conveyors",
+    "Storage and bunkers",
+    "Crush plants",
+    "Ports",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Site assistant",
+      "Supervisors ask in plain English and get answers from shift reports, procedures, maintenance logs and alerts across every site."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as shift reports, permits and compliance paperwork."
+    ]
+  ],
+  "laterTag": "Next step: assistant and admin",
+  "zoneHead": "Exclusion zones around grids, augers and elevators",
+  "laterNav": "What comes next"
+}

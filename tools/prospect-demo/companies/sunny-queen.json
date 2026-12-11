@@ -1,0 +1,148 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Cool room and dispatch",
+  "pageTitle": "Sunny Queen, One System",
+  "company": "Sunny Queen Australia",
+  "short": "Sunny Queen",
+  "site": "Carole Park, Queensland, and farms",
+  "shape": "carton",
+  "productName": "Free range eggs, 12 pack",
+  "productShort": "egg cartons and egg products",
+  "headline": "One system across your egg operation.",
+  "formProduct": "Shell eggs, liquid egg and ready-to-eat egg products",
+  "labelTop": "FREE RANGE",
+  "labelMain": "LARGE EGGS",
+  "labelSize": "12 pack",
+  "wrongTop": "CAGE FREE",
+  "wrongMain": "LARGE EGGS",
+  "code": "BB 08 JAN 27 L344",
+  "codeWrong": "BB 08 JAN 26 L344",
+  "lid": "#E9DCC0",
+  "label": "#FFFFFF",
+  "labelInk": "#B5651D",
+  "wrongLabel": "#FBEEDC",
+  "body": "#E3D3B0",
+  "fill": "#E9DCC0",
+  "lineType": "egg grading and packing line",
+  "vatsLabel": "Egg grading",
+  "visitLine": "Call and visit to Carole Park",
+  "heroLede": "From grading and packing shell eggs to liquid egg and ready-to-eat products at Carole Park, more than a billion eggs a year move through your operation, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every carton, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every carton is closed flat before it is cased, with no lid lifted and no egg caught in the latch. A carton that opens on the shelf is a credit to the retailer.",
+  "labelLede": "A free range and a cage free carton look much the same at line speed, and each retailer has its own label. The camera checks every carton carries the right label for the run, straight and readable.",
+  "codeLede": "Every carton carries a best-before date and lot code that trace it back to the farm and grading date. The system reads the printed code on every carton and compares it with what was set for the run.",
+  "objectLede": "Shell fragments, feathers and tray scraps can end up on the line. The camera over the belt spots anything that should not be there before cartons are cased.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1": "Cartons closed",
+    "c1h": "Closed flat, latch done",
+    "chips": [
+      "Lifted lids",
+      "Open latches",
+      "Egg in the latch"
+    ],
+    "r1": [
+      "Lid lifted",
+      "Latch open",
+      "Egg in the latch"
+    ],
+    "ok": "Carton, label and date OK",
+    "lidder": "Carton closer",
+    "filler": "Egg packer",
+    "coder": "Date coder",
+    "alert": "Four lifted lids in fifteen minutes on Line 1. Check the carton closer.",
+    "codes": "Best-before dates",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before date",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 0? J?N 2? L3??",
+    "tag3": "DATE",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "est": {
+    "packs": 80000,
+    "days": 300,
+    "hours": 30,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 10
+  },
+  "slug": "sunny-queen",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Carole Park",
+    "Pittsworth",
+    "Millmerran"
+  ],
+  "frDowntime": 12000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the egg packer</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Egg grader 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Carton closer 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Egg breaker 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Liquid egg pasteuriser', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the carton closer: the line camera flagged 11 lifted lids"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, closer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the egg packer procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "96,400 cartons checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Carton closer 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and closer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Closer 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Grading', 'Running', 'ok']"
+    ]
+  ]
+}

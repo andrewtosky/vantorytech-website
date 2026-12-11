@@ -1,0 +1,200 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Peerless Foods, One System",
+  "company": "Peerless Foods",
+  "short": "Peerless",
+  "site": "Braybrook, Victoria",
+  "shape": "tub",
+  "productName": "Margarine spread 2 kg tub",
+  "productShort": "tubs, oils and pastry",
+  "headline": "One system across your oils, spreads and pastry.",
+  "formProduct": "Frying and culinary oils, margarine and spreads, pastry",
+  "labelTop": "TABLE SPREAD",
+  "labelMain": "MARGARINE",
+  "labelSize": "2 kg",
+  "wrongTop": "BAKERS BLEND",
+  "wrongMain": "MARGARINE",
+  "code": "BEST BEFORE 10 JUN 27 L344",
+  "codeWrong": "BEST BEFORE 10 JUN 26 L344",
+  "lid": "#F2D46B",
+  "label": "#FFFFFF",
+  "labelInk": "#7A4A10",
+  "wrongLabel": "#FBF1D6",
+  "body": "#F7E7A8",
+  "fill": "#F2D46B",
+  "lineType": "tub filling line",
+  "vatsLabel": "Refinery and blending",
+  "visitLine": "Call and visit to Braybrook",
+  "heroLede": "From the refinery and blending tanks to the spreads, oil and pastry lines at Braybrook, products leave for foodservice, healthcare and bakery customers every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every pack, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every tub has its lid on, straight and fully sealed. A lid that lifts in the cool room means product returned by the customer.",
+  "labelLede": "A table spread and a bakers blend in the same 2 kg tub look almost the same at line speed. The camera checks every tub carries the right label for the run, straight and readable.",
+  "codeLede": "Spreads and oils carry a best-before date and batch code that customers and audits rely on. The system reads the printed code on every pack and compares it with the product and date set at changeover.",
+  "objectLede": "Lid offcuts, film and loose parts are all close at hand on a filling line. The camera over the belt spots anything that should not be there before packs are cased.",
+  "vocab": {
+    "unit": "pack",
+    "units": "packs",
+    "c1": "Lids",
+    "c1h": "Lids on, straight and sealed",
+    "chips": [
+      "Missing lids",
+      "Crooked lids",
+      "Lids not sealed"
+    ],
+    "r1": [
+      "Lid crooked",
+      "Lid missing",
+      "Lid not sealed"
+    ],
+    "tag1": "LID",
+    "ok": "Lid, label and code OK",
+    "lidder": "Capper",
+    "filler": "Filler",
+    "coder": "Best-before coder",
+    "alert": "Four crooked lids in fifteen minutes on Line 1. Check the capper.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before and batch codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BEST BEFORE 0? D?C 2? L3??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected",
+    "retailer": "customer"
+  },
+  "est": {
+    "packs": 30000,
+    "days": 250,
+    "hours": 25,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 10
+  },
+  "slug": "peerless-foods",
+  "fullRange": true,
+  "frSites": [
+    "Refinery",
+    "Tub filling",
+    "Pastry"
+  ],
+  "frDowntime": 12000,
+  "frReplace": [
+    [
+      "camera and safety data across Refinery, Tub filling and Pastry",
+      "camera and safety data across your refinery, filling lines and warehouse"
+    ],
+    [
+      "every line and site",
+      "every line and area"
+    ],
+    [
+      "Near misses across all sites this week?",
+      "Near misses across the plant this week?"
+    ],
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Capper 2', s: S[0], h: 88, why: 'torque and motor current up 16% over 3 days. Check the capping chucks at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Votator 1', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Palletiser', s: S[1], h: 89, why: '' }",
+      "{ n: 'Blending tank 3', s: S[1], h: 89, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Refinery CIP pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Refinery', 'Running', 'ok']"
+    ],
+    [
+      "'Warehouse aisle 3, ' + S[1]",
+      "'Aisle 3, ' + S[2]"
+    ],
+    [
+      "'Packaging hall, ' + S[0]",
+      "'Packing area, ' + S[0]"
+    ],
+    [
+      "fork: ['Forklift and pedestrian near miss', 'Dispatch, ' + S[0]",
+      "fork: ['Forklift and pedestrian near miss', 'Loading dock, ' + S[2]"
+    ],
+    [
+      "ppe: ['No hearing protection', 'Dispatch, ' + S[0]",
+      "ppe: ['No hearing protection', 'Capper area, ' + S[0]"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the capper: the line camera flagged 11 crooked lids"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn capping chuck at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, capper data, maintenance log'"
+    ],
+    [
+      "7 near misses this week across 3 sites, down from 12 last week. 4 were forklift and pedestrian at dispatch, mostly in the 5 to 7am shift change. ' + S[0] + ' had 3. I can",
+      "7 near misses this week across the plant, down from 12 last week. 4 were forklift and pedestrian at the loading dock, mostly in the 5 to 7am shift change. I can"
+    ],
+    [
+      "'Safety cameras at all 3 sites'",
+      "'Safety cameras across the plant'"
+    ],
+    [
+      "'Safety cameras, all 3 sites'",
+      "'Safety cameras, whole plant'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (nozzle clean for allergens)"
+    ],
+    [
+      "1.94 million cans checked",
+      "248,000 packs checked"
+    ],
+    [
+      "One near miss at dispatch, reviewed.",
+      "One near miss at the loading dock, reviewed."
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Capper 2 on watch for torque. Open job: replace the capping chuck at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and capper data, '"
+    ],
+    [
+      "Lost-time injuries a year, all sites",
+      "Lost-time injuries a year, whole plant"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Capper 2 warning'"
+    ]
+  ],
+  "wholeOperation": true,
+  "wholeSites": "sites"
+}

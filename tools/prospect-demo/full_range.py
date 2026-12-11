@@ -64,8 +64,8 @@ def sections(C, s0):
       <ul class="feed" id="sf-feed" aria-live="polite"></ul>
       <div class="save">
         <p class="save-h">Result elsewhere <em>Partner site overseas</em></p>
-        <p class="big"><span>0</span><span class="per">safety violations recorded</span></p>
-        <p class="calc">A rubber products maker overseas brought recorded safety violations down to zero with this system. Vehicles were involved in 42%% of Australian worker deaths in 2024 (<a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a>).</p>
+        <p class="big"><span>40+</span><span class="per">uses found for safety cameras</span></p>
+        <p class="calc">After seeing the system running in a working factory, a large consumer health plant overseas identified more than 40 places to use its safety cameras. Vehicles were involved in 42%% of Australian worker deaths in 2024 (<a href="https://data.safeworkaustralia.gov.au/">Safe Work Australia</a>).</p>
       </div>
     </div>
   </section>

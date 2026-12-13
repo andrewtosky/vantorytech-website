@@ -1,0 +1,154 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Nippy's, One System",
+  "company": "Nippy's",
+  "short": "Nippy's",
+  "site": "Waikerie, South Australia",
+  "shape": "bottle",
+  "productName": "Orange juice 500 mL",
+  "productShort": "bottles",
+  "headline": "One system across your juice making and bottling.",
+  "formProduct": "Fruit juices, flavoured milk and iced tea",
+  "labelTop": "FRUIT JUICE",
+  "labelMain": "ORANGE",
+  "labelSize": "500 mL",
+  "wrongTop": "FRUIT JUICE",
+  "wrongMain": "ORANGE MANGO",
+  "code": "BB 14 JUN 27 L2317",
+  "codeWrong": "BB 14 JUN 26 L2317",
+  "lid": "#E8902A",
+  "label": "#FFFFFF",
+  "labelInk": "#1F5A2A",
+  "wrongLabel": "#FFF1C2",
+  "body": "#F4B740",
+  "fill": "#F4B740",
+  "codeInk": "#1F2A1F",
+  "lineType": "juice bottling line",
+  "vatsLabel": "Pressing and blending",
+  "visitLine": "Call and visit to Waikerie",
+  "heroLede": "From the new fruit grading line to juicing, flavoured milk and bottling at Waikerie, product leaves for supermarkets and export every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every bottle, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every bottle has its cap on, straight and fully seated. A loose cap lets juice spoil before it reaches the shelf.",
+  "labelLede": "Two juice varieties in the same bottle look much the same at line speed. The camera checks every bottle carries the right label for what is inside, straight and readable.",
+  "codeLede": "The best-before and batch code ties every bottle back to its run. The system reads the printed code on every bottle and compares it with the product and date set at changeover.",
+  "objectLede": "Cap offcuts, label scraps and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before it reaches a carton.",
+  "vocab": {
+    "unit": "bottle",
+    "units": "bottles",
+    "c1": "Closures",
+    "c1h": "Closures on, straight and seated",
+    "chips": [
+      "Missing closures",
+      "Crooked closures",
+      "Closures not seated"
+    ],
+    "r1": [
+      "Closure crooked",
+      "Closure missing",
+      "Closure not seated"
+    ],
+    "tag1": "CLOSURE",
+    "ok": "Cap, label and code OK",
+    "lidder": "Closer",
+    "filler": "Filler",
+    "coder": "Lot coder",
+    "alert": "Four crooked closures in fifteen minutes. Check the closer.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before and batch codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? J?N 2? L23??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected"
+  },
+  "extra": [
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"300000\">$300,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a juice maker: product destroyed, retrieval, customer fees and lost sales. Use your own figure below.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 60000,
+    "days": 250,
+    "hours": 40,
+    "rate": 45,
+    "recall": 500000,
+    "recalls": 1,
+    "penalty": 60000,
+    "escape": 4
+  },
+  "slug": "nippys",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Fruit grading",
+    "Bottling",
+    "Dispatch"
+  ],
+  "frDowntime": 12000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the bottle filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Bottle filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Capper 2', s: S[0], h: 88, why: 'torque and motor current up 16% over 3 days. Check the capping heads at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Labeller 3', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Juice press pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the capper: the line camera flagged 11 crooked caps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn capping head at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, capper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the bottle filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (filler valve clean)"
+    ],
+    [
+      "1.94 million cans checked",
+      "96,000 bottles checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Capper 2 on watch for torque. Open job: replace the capping head at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and capper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Capper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Pressing', 'Running', 'ok']"
+    ]
+  ]
+}

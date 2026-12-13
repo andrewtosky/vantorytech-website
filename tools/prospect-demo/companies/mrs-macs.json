@@ -1,0 +1,153 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Mrs Mac's, One System",
+  "company": "Mrs Mac's",
+  "short": "Mrs Mac's",
+  "site": "Morley, Western Australia",
+  "shape": "carton",
+  "productName": "Beef pie",
+  "productShort": "pie packs",
+  "headline": "One system across your pie making.",
+  "formProduct": "Pies and wholesale bakery products",
+  "labelTop": "MRS MACS",
+  "labelMain": "BEEF PIE",
+  "labelSize": "4 pack",
+  "wrongTop": "MRS MACS",
+  "wrongMain": "BEEF & CHEESE",
+  "code": "BB 14 MAY 27 L2317",
+  "codeWrong": "BB 14 MAY 26 L2317",
+  "lid": "#e9edf2",
+  "label": "#FFFFFF",
+  "labelInk": "#B5121B",
+  "wrongLabel": "#FFF1C2",
+  "body": "#f2ece4",
+  "fill": "#c8945a",
+  "lineType": "pie packing line",
+  "vatsLabel": "Bakery ovens",
+  "visitLine": "Call and visit to Morley",
+  "heroLede": "From the ovens to the packing lines at Morley, pies, pasties and sausage rolls leave for supermarkets, service stations and stadiums every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every pack, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every pack is closed properly, flaps down and square. An open pack means damaged pies and a complaint from the customer.",
+  "labelLede": "A beef pack and a beef and cheese pack look much the same at line speed, and one of them carries milk. The camera checks every pack carries the right label for the pies inside, straight and intact.",
+  "codeLede": "The best-before and batch code has to be right and readable on every pack. The system reads the printed code and compares it with the product and date set at changeover.",
+  "objectLede": "Pastry offcuts, glove pieces and loose parts can end up close to the line. The camera over the belt spots anything that should not be there before it reaches a crate.",
+  "vocab": {
+    "unit": "pack",
+    "units": "packs",
+    "c1": "Packs closed",
+    "c1h": "Closed, flaps down and square",
+    "chips": [
+      "Open flaps",
+      "Flaps not closed",
+      "Crushed packs"
+    ],
+    "r1": [
+      "Flap not closed",
+      "Flap open",
+      "Pack crushed"
+    ],
+    "tag1": "PACK",
+    "ok": "Pack, label and code OK",
+    "lidder": "Pack closer",
+    "filler": "Pie loader",
+    "coder": "Date coder",
+    "alert": "Four open flaps in fifteen minutes. Check the closer.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before and batch codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? M?Y 2? L23??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected"
+  },
+  "extra": [
+    [
+      "<h2 id=\"h-label\">The right label for the run</h2>",
+      "<h2 id=\"h-label\">The right label for the pies</h2>"
+    ]
+  ],
+  "est": {
+    "packs": 3000,
+    "days": 300,
+    "hours": 10,
+    "rate": 40,
+    "recall": 80000,
+    "recalls": 1,
+    "penalty": 10000,
+    "escape": 10
+  },
+  "slug": "mrs-macs",
+  "fullRange": true,
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "frSites": [
+    "Bakery",
+    "Packing",
+    "Dispatch"
+  ],
+  "frDowntime": 10000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the pie packer</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Pie line 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Pie packer 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Tunnel oven 1', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Spiral freezer', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the pie packer: the line camera flagged 11 open flaps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, packer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the pie packer procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "58,400 packs checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Pie packer 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and packer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Packer 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Bakery', 'Running', 'ok']"
+    ]
+  ]
+}

@@ -6,7 +6,7 @@
   "pageTitle": "Laucke Flour Mills, One System",
   "company": "Laucke Flour Mills",
   "short": "Laucke",
-  "site": "Strathalbyn, South Australia, and Bendigo, Victoria",
+  "site": "Strathalbyn, South Australia, and Bridgewater on Loddon, Victoria",
   "shape": "flatbag",
   "productName": "Bakers flour 20 kg",
   "productShort": "bags of flour",
@@ -28,7 +28,7 @@
   "lineType": "flour bagging line",
   "vatsLabel": "Milling",
   "visitLine": "Call and visit to Strathalbyn",
-  "heroLede": "From milling at Strathalbyn and Bendigo to bagging bakers flour and packing bread mixes, product leaves your mills for bakeries and retail every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "heroLede": "From milling at Strathalbyn and Bridgewater to bagging bakers flour and packing bread mixes, product leaves your mills for bakeries and retail every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every bag, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
   "lidLede": "The camera checks every bag is sewn closed and not split before it reaches the palletiser. A split bag of flour on a pallet is a mess at the bakery and a claim.",
   "labelLede": "Bakers and wholemeal flour in the same 20 kg bag look much the same at line speed. The camera checks every bag carries the right print for the run, straight and readable.",
   "codeLede": "The packed-on date and lot code tie every bag back to its milling run, which bakeries and audits rely on. The system reads the printed code on every bag and compares it with the product and date set at changeover.",
@@ -154,7 +154,7 @@
   "fullRange": true,
   "frSites": [
     "Strathalbyn mill",
-    "Bendigo mill",
+    "Bridgewater mill",
     "Packing"
   ],
   "frDowntime": 15000,

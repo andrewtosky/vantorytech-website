@@ -1,0 +1,18 @@
+/* Easier reading on the 3D line pages: larger plain text, more solid cards, fewer small notes. */
+.fbx { --fb-muted: #C9D3E8; }
+.fbx .panel { width: min(480px, 100%); background: rgba(11,20,36,.94); }
+.fbx h2 { font-size: 28px; }
+.fbx .lede { font-size: 18px; line-height: 1.6; }
+.fbx .fact { font-size: 16px; line-height: 1.55; }
+.fbx .calc { display: none; }
+.fbx .fb-eyebrow { font-size: 13px; }
+.fbx .panel :is(p, li, span, dd, dt):not(.num):not(.big) { font-family: var(--font); }
+.fbx .panel li { font-size: 16px; line-height: 1.5; }
+.fbx .save-h, .fbx .fb-fine { font-size: 14px; }
+.fbx .per { font-size: 16px; }
+.fbx .fb-skip { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 17px; font-weight: 600; }
+.fbx .fb-skip a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .fbx h2 { font-size: 23px; }
+  .fbx .lede { font-size: 17px; }
+}

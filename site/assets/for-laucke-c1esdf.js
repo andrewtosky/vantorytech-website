@@ -247,7 +247,7 @@ function capture(it){
 
 
 /* ---------- full range: panels (work without WebGL too) ---------- */
-var FR = { sites: ["Strathalbyn mill", "Bendigo mill", "Packing"], hooks: {} };
+var FR = { sites: ["Strathalbyn mill", "Bridgewater mill", "Packing"], hooks: {} };
 (function(){
   var S = FR.sites;
   var feed = $('sf-feed'), mins = 14 * 60 + 2;

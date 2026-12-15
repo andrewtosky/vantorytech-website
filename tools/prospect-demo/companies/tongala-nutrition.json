@@ -1,0 +1,214 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Tongala Nutrition, One System",
+  "company": "Tongala Nutrition",
+  "short": "Tongala Nutrition",
+  "site": "Tongala, Victoria",
+  "shape": "pouch",
+  "productName": "Nutritional drink 1 L",
+  "productShort": "UHT cartons",
+  "headline": "One system across your UHT plant.",
+  "formProduct": "UHT nutritional beverages",
+  "labelTop": "UHT NUTRITION",
+  "labelMain": "VANILLA",
+  "labelSize": "1 L",
+  "wrongTop": "UHT NUTRITION",
+  "wrongMain": "CHOCOLATE",
+  "code": "BB 14 JUN 27 L2317",
+  "codeWrong": "BB 14 JUN 26 L2317",
+  "lid": "#2F6FB3",
+  "label": "#FFFFFF",
+  "labelInk": "#1E4E86",
+  "wrongLabel": "#F3E7D3",
+  "body": "#f2f2ee",
+  "fill": "#f2f2ee",
+  "lineType": "UHT carton filling line",
+  "vatsLabel": "Blending and UHT",
+  "visitLine": "Call and visit to Tongala",
+  "heroLede": "From blending and UHT treatment to carton filling at the Tongala plant, nutritional drinks leave for customers every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every carton, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every carton has its cap on, straight and fully closed, and the carton top is sealed. A loose cap or a weak top seal means a leak in transit and a claim from the retailer.",
+  "labelLede": "A vanilla and a chocolate carton look much the same at line speed, and nutritional drinks carry allergen and nutrition panels that must match what is inside. The camera checks every carton carries the right print for the run.",
+  "codeLede": "The best-before and batch code has to be right and readable on every carton. The system reads the printed code and compares it with the variety and date set at changeover.",
+  "objectLede": "Cap offcuts, straw wrappers and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before it reaches a tray.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1h": "Caps on and tops sealed",
+    "chips": [
+      "Missing caps",
+      "Crooked caps",
+      "Open top seals"
+    ],
+    "r1": [
+      "Cap crooked",
+      "Cap missing",
+      "Top seal open"
+    ],
+    "filler": "Carton filler",
+    "coder": "Date coder",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before and batch codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? M?Y 2? L23??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected",
+    "audits": "food safety audits",
+    "c1": "Caps and seals",
+    "tag1": "CAP",
+    "ok": "Cap, print and code OK",
+    "alert": "Four crooked caps in fifteen minutes on Line 1. Check the capper.",
+    "lidder": "Capper"
+  },
+  "extra": [
+    [
+      "<p class=\"fact\">Foreign matter was the most common incident reported by manufacturers in the AFGC recall survey. <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC</a></p>",
+      ""
+    ],
+    [
+      "<p class=\"big\"><span class=\"num\" data-to=\"200000\">$200,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one recall for a mid-size maker: product destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>",
+      "<p class=\"big\"><span class=\"num\" data-to=\"500000\">$500,000</span><span class=\"per\">per recall avoided</span></p>\n        <p class=\"calc\">Example cost of one national allergen recall: stock destroyed, retrieval, retailer fees and lost sales. Use your own figure below.</p>"
+    ],
+    [
+      "<p>Sources: <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ, 2025 food recall statistics</a>; <a href=\"https://afgc.org.au/wp-content/uploads/2024/10/AFGC-Victual-Food-Recall-Survey-Report.pdf\">AFGC Product Recall Survey Report</a>.</p>",
+      "<p>Sources: <a href=\"https://tongalanutrition.com.au/\">Tongala Nutrition</a>; <a href=\"https://www.foodstandards.gov.au/news/2025-food-recall-statistics-released\">FSANZ 2025 recall statistics</a>.</p>"
+    ]
+  ],
+  "est": {
+    "packs": 250000,
+    "days": 300,
+    "hours": 20,
+    "rate": 50,
+    "recall": 500000,
+    "recalls": 1,
+    "penalty": 60000,
+    "escape": 4
+  },
+  "slug": "tongala-nutrition",
+  "fullRange": true,
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "frSites": [
+    "Blending and UHT",
+    "Carton filling",
+    "Warehouse"
+  ],
+  "frDowntime": 12000,
+  "frReplace": [
+    [
+      "camera and safety data across Blending and UHT, Carton filling and Warehouse",
+      "camera and safety data across your blending, UHT, filling lines and warehouse"
+    ],
+    [
+      "every line and site",
+      "every line and area"
+    ],
+    [
+      "Near misses across all sites this week?",
+      "Near misses across the plant this week?"
+    ],
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the filler</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Filler 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Capper 2', s: S[0], h: 88, why: 'torque and motor current up 16% over 3 days. Check the capping chucks at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'UHT steriliser', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Palletiser', s: S[1], h: 89, why: '' }",
+      "{ n: 'Homogeniser', s: S[1], h: 89, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'CIP supply pump', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Blending', 'Running', 'ok']"
+    ],
+    [
+      "'Warehouse aisle 3, ' + S[1]",
+      "'Aisle 3, ' + S[2]"
+    ],
+    [
+      "'Packaging hall, ' + S[0]",
+      "'Packing area, ' + S[0]"
+    ],
+    [
+      "fork: ['Forklift and pedestrian near miss', 'Dispatch, ' + S[0]",
+      "fork: ['Forklift and pedestrian near miss', 'Loading dock, ' + S[2]"
+    ],
+    [
+      "ppe: ['No hearing protection', 'Dispatch, ' + S[0]",
+      "ppe: ['No hearing protection', 'Capper area, ' + S[0]"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the capper: the line camera flagged 11 crooked caps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn capping chuck at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, capper data, maintenance log'"
+    ],
+    [
+      "7 near misses this week across 3 sites, down from 12 last week. 4 were forklift and pedestrian at dispatch, mostly in the 5 to 7am shift change. ' + S[0] + ' had 3. I can",
+      "7 near misses this week across the plant, down from 12 last week. 4 were forklift and pedestrian at the loading dock, mostly in the 5 to 7am shift change. I can"
+    ],
+    [
+      "'Safety cameras at all 3 sites'",
+      "'Safety cameras across the plant'"
+    ],
+    [
+      "'Safety cameras, all 3 sites'",
+      "'Safety cameras, whole plant'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the filler procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (sterile zone clean)"
+    ],
+    [
+      "1.94 million cans checked",
+      "186,000 cartons checked"
+    ],
+    [
+      "One near miss at dispatch, reviewed.",
+      "One near miss at the loading dock, reviewed."
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Capper 2 on watch for torque. Open job: replace the capping chuck at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and capper data, '"
+    ],
+    [
+      "Lost-time injuries a year, all sites",
+      "Lost-time injuries a year, whole plant"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Capper 2 warning'"
+    ]
+  ]
+}

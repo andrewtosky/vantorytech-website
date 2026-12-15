@@ -1,0 +1,115 @@
+{
+  "slug": "multinail",
+  "pageTitle": "Multinail Manufacturing",
+  "company": "Multinail",
+  "short": "Multinail",
+  "headline": "Safer, steadier manufacturing, every shift.",
+  "heroLede": "Multinail makes nail plates, connectors and truss machinery at its technology and manufacturing centre in Stapylton, Queensland, with presses, coil lines, forklifts and people sharing the floor every shift. This page shows how cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, in one system.",
+  "forkLede": "Cameras over the coil store, press hall and dispatch track forklifts and people together. When a forklift and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around presses, coil uncoilers and the machinery build bays. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "In the press hall and fabrication bays the cameras check for safety glasses, hearing protection, gloves and high-vis, and flag a miss to the area leader.",
+  "machLede": "Sensors on presses, coil lines, compressors and welders learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix around orders.",
+  "machAlert": "Press 4 flywheel bearing: vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Coil line 1",
+      "health": 91
+    },
+    {
+      "name": "Press 4",
+      "health": 58,
+      "warn": true
+    },
+    {
+      "name": "Plate stacker",
+      "health": 88
+    },
+    {
+      "name": "Air compressor",
+      "health": 86
+    }
+  ],
+  "report": [
+    [
+      "Dispatch crossing",
+      8
+    ],
+    [
+      "Press zone",
+      5
+    ],
+    [
+      "Press hall PPE",
+      10
+    ],
+    [
+      "Coil store",
+      6
+    ]
+  ],
+  "stations": [
+    "Coil store",
+    "Press hall",
+    "Fabrication bays",
+    "Packing",
+    "Dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Coil store",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Press 4",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Press hall",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Compressor",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Welding bay",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Press hall",
+  "lineLabel": "Packing",
+  "yardLabel": "Dispatch",
+  "nearWhere": "Dispatch, forklift crossing",
+  "zoneWhere": "Press 4 cell",
+  "ppeWhere": "Press hall",
+  "okWhere": "Fabrication bays",
+  "visit": "Call and visit to Stapylton",
+  "areas": [
+    "Coil store and press hall",
+    "Fabrication bays",
+    "Packing and dispatch",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Product and pack checks",
+      "A camera on the packing line checks plate counts, cartons and labels match the order."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: pack and label checks",
+  "zoneHead": "Exclusion zones around presses",
+  "laterNav": "What comes next"
+}

@@ -1,0 +1,117 @@
+{
+  "slug": "ash",
+  "pageTitle": "ASH Heyfield",
+  "company": "Australian Sustainable Hardwoods",
+  "short": "ASH",
+  "headline": "Safer, steadier sawmills, every shift.",
+  "heroLede": "ASH runs its hardwood mill at Heyfield in Gippsland, from log yard and saw lines to kilns, MASSLAM and the finishing plant, with forklifts, loaders and people sharing the floor every shift. This page shows how cameras and a few sensors could flag near misses, people in exclusion zones, missing PPE and machine faults as they happen, across the whole site in one system.",
+  "forkLede": "Cameras over the log yard, green chain and pack yard track forklifts, loaders and people together. When a vehicle and a person come too close, or a forklift speeds through a pedestrian area, the supervisor gets an alert straight away.",
+  "zoneLede": "Zones are drawn around saws, edgers, stackers and kiln car transfers. If someone steps inside while a machine is running, the system raises an alert and logs a clip.",
+  "ppeLede": "On the saw line, in the planer mill and at the stacker the cameras check for hard hats, high-vis, hearing protection and safety glasses, and flag a miss to the area leader.",
+  "machLede": "Sensors on saws, chippers, kiln fans and hydraulic packs learn how each machine normally runs. A rise in vibration, heat or current is flagged days before a breakdown, so maintenance can plan the fix around production.",
+  "machAlert": "Kiln fan 3: vibration rising for 6 days. Suggested check within the week.",
+  "machPill": "Vibration rising",
+  "machFeed": "Vibration rising, check this week",
+  "machines": [
+    {
+      "name": "Head rig saw",
+      "health": 91
+    },
+    {
+      "name": "Kiln fan 3",
+      "health": 58,
+      "warn": true
+    },
+    {
+      "name": "Planer",
+      "health": 88
+    },
+    {
+      "name": "Stacker",
+      "health": 86
+    }
+  ],
+  "report": [
+    [
+      "Pack yard crossing",
+      8
+    ],
+    [
+      "Saw line zone",
+      5
+    ],
+    [
+      "Planer mill PPE",
+      10
+    ],
+    [
+      "Log yard",
+      6
+    ]
+  ],
+  "stations": [
+    "Log yard",
+    "Saw line",
+    "Kilns",
+    "Planer mill",
+    "Pack yard and dispatch"
+  ],
+  "shop": [
+    {
+      "name": "Log deck",
+      "x": 260,
+      "w": 200
+    },
+    {
+      "name": "Kiln fan 3",
+      "x": 520,
+      "w": 220,
+      "warn": true
+    },
+    {
+      "name": "Saw line",
+      "x": 800,
+      "w": 240
+    },
+    {
+      "name": "Planer",
+      "x": 1100,
+      "w": 160
+    },
+    {
+      "name": "Stacker",
+      "x": 1320,
+      "w": 160
+    }
+  ],
+  "shopLabel": "Saw line and kilns",
+  "lineLabel": "Planer and stacker",
+  "yardLabel": "Pack yard and dispatch",
+  "nearWhere": "Pack yard, forklift crossing",
+  "zoneWhere": "Edger and stacker cell",
+  "ppeWhere": "Planer mill",
+  "okWhere": "Kiln area",
+  "visit": "Call and visit to Heyfield",
+  "areas": [
+    "Log yard",
+    "Saw line and kilns",
+    "Planer mill and stacker",
+    "Pack yard and dispatch",
+    "Not sure yet"
+  ],
+  "later": [
+    [
+      "Timber grading and pack checks",
+      "A camera on the planer outfeed checks for defects and that each pack is strapped, wrapped and labelled to match the order."
+    ],
+    [
+      "Paperwork and admin",
+      "Take repetitive, time-consuming office tasks off your team's plate, such as order and compliance paperwork."
+    ]
+  ],
+  "item": "crate",
+  "laterTag": "Next step: grading and pack checks",
+  "zoneHead": "Exclusion zones around saws and stackers",
+  "laterNav": "What comes next",
+  "preparedOn": "December 2026"
+}

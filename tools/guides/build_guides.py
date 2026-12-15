@@ -38,7 +38,7 @@ def build(g):
     head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description"|name="description") content=")[^"]*"', lambda m: m.group(1) + esc(d) + '"', head)
     article = {"@context": "https://schema.org", "@type": "Article", "headline": g['h1'], "description": d,
                "mainEntityOfPage": url, "inLanguage": "en-AU", "image": BASE + "assets/og-image.jpg",
-               "datePublished": TODAY, "dateModified": TODAY,
+               "datePublished": g.get("date", TODAY), "dateModified": g.get("date", TODAY),
                "author": {"@type": "Organization", "name": "Vantory Technologies", "url": BASE},
                "publisher": {"@type": "Organization", "name": "Vantory Technologies", "url": BASE}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -59,7 +59,7 @@ def build(g):
     <p class="eyebrow">Guide · %s</p>
     <h1 id="page-title">%s</h1>
     <p class="lead">%s</p>
-    <p class="crumbs">Updated 9 December 2026</p>
+    <p class="crumbs">Updated %s</p>
   </div>
 </section>
 
@@ -78,12 +78,16 @@ def build(g):
     </article>
   </div>
 </section>
-</main>''' % (g['topic'], esc(g['h1']), g['lead'], toc, g['body'], faq_html, g['cta'])
+</main>''' % (g['topic'], esc(g['h1']), g['lead'], g.get('date_text', '9 December 2026'), toc, g['body'], faq_html, g['cta'])
     page = head + ld + styles + main + tpl[main_end:]
     open(os.path.join(SITE, g['file']), 'w').write(page)
     return len(page)
 
 
 if __name__ == '__main__':
+    # Build only the guide files named on the command line, or all of them if none are named.
+    wanted = set(sys.argv[1:])
     for g in GUIDES:
+        if wanted and g['file'] not in wanted:
+            continue
         print(g['file'], build(g))

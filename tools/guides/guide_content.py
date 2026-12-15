@@ -275,3 +275,233 @@ LABELLING = {
 }
 
 GUIDES = [RECALLS, LABELLING]
+
+
+TRAFFIC = {
+    'file': 'traffic-management-plan.html',
+    'crumb': 'Traffic management plan',
+    'topic': 'Safety',
+    'date': '2026-12-15', 'date_text': '15 December 2026',
+    'title_tag': 'Traffic Management Plan for Warehouses and Factories (with Template)',
+    'h1': 'Traffic management plan for warehouses and factories, with a template',
+    'description': 'How to write a workplace traffic management plan for forklifts and pedestrians in an Australian warehouse or factory: what it must cover, the controls regulators expect, and a template you can copy.',
+    'lead': 'What a traffic management plan needs to cover, the controls Australian regulators expect for forklifts and people, and a simple template you can copy for your site.',
+    'toc': [('why', 'Why it matters'), ('law', 'What the law expects'), ('steps', 'How to write one'), ('controls', 'Controls, best first'),
+            ('template', 'Template to copy'), ('review', 'Keeping it current'), ('cameras', 'Where cameras help')],
+    'body': '''      <div class="guide-summary">
+        <h2>In short</h2>
+        <ul>
+          <li>A traffic management plan sets out how forklifts, trucks and people move around your site without colliding.</li>
+          <li>Australian work health and safety laws require you to eliminate, or if that is not reasonably practicable, minimise the risk of vehicles hitting people. A written plan is how most sites show they have done that.</li>
+          <li>The best controls separate people and vehicles physically. Signs, hi-vis and training help, but they are the last line of defence.</li>
+          <li>Review the plan whenever work, layout or equipment changes, and after any incident or near miss.</li>
+        </ul>
+      </div>
+
+      <h2 id="why">Why it matters</h2>
+      <p>Forklifts are one of the most common causes of serious injury in Australian warehouses and factories. In Victoria alone, WorkSafe reports that eight people have been killed in forklift incidents since 2019, three of them pedestrians working nearby, and that on average more than one worker a week is seriously injured after being struck by a forklift or a falling load.</p>
+      <p>Regulators are acting on it. WorkSafe Victoria began a state-wide forklift inspection program in 2024 focused on manufacturing, postal and warehousing, and reported more than $2.4 million in fines and undertakings across 16 forklift prosecutions in the 12 months before.</p>
+
+      <h2 id="law">What the law expects</h2>
+      <p>Under work health and safety laws, a person conducting a business or undertaking must first try to remove traffic hazards altogether. Where that is not reasonably practicable, the risk must be minimised so far as is reasonably practicable, including the risk of vehicles colliding with people or objects. In Victoria, the Occupational Health and Safety Regulations 2017 set out how employers must identify forklift hazards and control the risks.</p>
+      <p>You must also consult the people doing the work, including forklift operators, contractors and health and safety representatives, when identifying hazards and deciding on controls.</p>
+      <p>Regulators publish their own guidance and templates, including Safe Work Australia's <a href="https://www.safeworkaustralia.gov.au/sites/default/files/2021-04/Traffic-Management-Information-Sheet.PDF" {EXT}>workplace traffic management information sheet</a>, WorkSafe Victoria's guide to <a href="https://www.worksafe.vic.gov.au/developing-forklift-traffic-management-plan" {EXT}>developing a forklift traffic management plan</a> and SafeWork NSW's <a href="https://www.safework.nsw.gov.au/__data/assets/pdf_file/0003/1416261/Traffic_management_plan_template.pdf" {EXT}>traffic management plan template</a>.</p>
+
+      <h2 id="steps">How to write a traffic management plan</h2>
+      <ol>
+        <li><strong>Draw a site map.</strong> Mark every door, dock, aisle, racking run, walkway, crossing, parking area and blind corner.</li>
+        <li><strong>Map how things move.</strong> Show where forklifts, trucks and pedestrians go, and when. Shift changes, deliveries and breaks are usually the busiest times.</li>
+        <li><strong>Find the collision points.</strong> Anywhere people and vehicles share space or cross paths, plus reversing areas and loading docks. Use past incidents and near misses, and ask your operators.</li>
+        <li><strong>Choose controls for each point,</strong> starting with the strongest. See the next section.</li>
+        <li><strong>Write down the rules.</strong> Speed limits, right of way, one-way routes, who may enter each zone and what they must wear.</li>
+        <li><strong>Train and tell everyone,</strong> including visitors, drivers and contractors, before they enter the floor.</li>
+        <li><strong>Set review dates</strong> and the events that trigger an earlier review.</li>
+      </ol>
+
+      <h2 id="controls">Controls, best first</h2>
+      <p>Regulators expect you to use the most effective controls you reasonably can, usually several together.</p>
+      <h3>Remove or reduce vehicle use</h3>
+      <ul>
+        <li>Replace forklifts with lower-risk equipment such as pallet jacks or conveyors where you can.</li>
+        <li>Plan routes so forklifts work near people less often, and use one-way routes that avoid reversing.</li>
+      </ul>
+      <h3>Separate people and vehicles</h3>
+      <ul>
+        <li>Physical barriers, rails, bollards and fenced walkways between pedestrian and vehicle areas.</li>
+        <li>Pedestrian crossings with barrier gates where walkways cross forklift routes.</li>
+        <li>Exclusion zones around loading, racking work and reversing areas, and a safety zone for truck drivers during loading.</li>
+        <li>Delivery and parking areas placed away from where people walk.</li>
+      </ul>
+      <h3>Make vehicles easier to see and slower</h3>
+      <ul>
+        <li>Speed limits backed by speed-limiting devices, not just signs.</li>
+        <li>Warning lights, reversing cameras and alarms, and pedestrian proximity devices on forklifts.</li>
+        <li>Fixed mirrors at blind corners, good lighting and clear floor markings.</li>
+      </ul>
+      <h3>Rules, training and protective equipment</h3>
+      <ul>
+        <li>Signs for speed limits, crossings and exclusion zones.</li>
+        <li>High-visibility clothing for everyone on the floor.</li>
+        <li>Licensed operators, inductions for visitors and contractors, and clear communication such as radios or agreed hand signals at docks.</li>
+      </ul>
+
+      <h2 id="template">Traffic management plan template</h2>
+      <p>Copy this structure into your own document and fill it in for each area of your site.</p>
+      <div style="overflow-x:auto">
+      <table class="guide-table">
+        <thead><tr><th scope="col">Section</th><th scope="col">What to write</th></tr></thead>
+        <tbody>
+          <tr><td>1. Site and scope</td><td>Site address, areas covered, date, version and who owns the plan.</td></tr>
+          <tr><td>2. Site map</td><td>A marked-up plan showing vehicle routes, walkways, crossings, exclusion zones, docks and parking.</td></tr>
+          <tr><td>3. Vehicles and people</td><td>Types and number of forklifts and trucks, who operates them, and who else works or visits each area.</td></tr>
+          <tr><td>4. Hazards and collision points</td><td>Each point where people and vehicles meet, how often, and past incidents or near misses there.</td></tr>
+          <tr><td>5. Controls</td><td>For each hazard: the controls in place, starting with separation, and who maintains them.</td></tr>
+          <tr><td>6. Site rules</td><td>Speed limits, right of way, one-way routes, zone entry rules, hi-vis and phone rules.</td></tr>
+          <tr><td>7. Loading and unloading</td><td>Dock procedures, driver safety zone, communication method and who may be in the area.</td></tr>
+          <tr><td>8. Visitors and contractors</td><td>Sign-in, induction, escort and where they may walk.</td></tr>
+          <tr><td>9. Training and licences</td><td>Operator licences, induction records and refresher dates.</td></tr>
+          <tr><td>10. Monitoring and review</td><td>How you check the plan is followed, review dates, review triggers and who signs off.</td></tr>
+          <tr><td>11. Consultation</td><td>Who was consulted, including operators and health and safety representatives, and when.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="review">Keeping the plan current</h2>
+      <p>WorkSafe Victoria says the plan should be reviewed regularly and revised whenever forklift or pedestrian work practices change. Good triggers for an early review:</p>
+      <ul class="checklist">
+        <li>An incident or near miss involving a vehicle</li>
+        <li>New racking, a new door, dock or layout change</li>
+        <li>New forklifts, trucks or other mobile plant</li>
+        <li>A change in shifts, delivery times or staffing</li>
+        <li>A health and safety representative or worker raises a concern</li>
+        <li>Walk-arounds show people are not following the rules</li>
+      </ul>
+
+      <h2 id="cameras">Where AI cameras help</h2>
+      <p>A plan only works if it is followed on every shift. Most sites already have CCTV covering their aisles and docks, but nobody can watch every screen. AI added to those cameras can:</p>
+      <ul>
+        <li><strong>Warn in seconds</strong> when a person walks into an exclusion zone or too close to a moving forklift.</li>
+        <li><strong>Spot missing hi-vis</strong> and people taking short cuts across vehicle routes.</li>
+        <li><strong>Record near misses</strong> with the time, place and a snapshot, so your reviews are based on what actually happens, not just reported incidents.</li>
+        <li><strong>Show patterns,</strong> such as the crossing or time of day where most close calls happen, so you know where a barrier or route change would help most.</li>
+      </ul>
+      <p>It does not replace barriers and separation, but it shows whether your plan is working and where to fix it. Read more in our <a href="forklift-pedestrian-safety.html">forklift and pedestrian safety guide</a>.</p>
+
+      <p class="guide-note">This guide is general information to help you think about your site. It is not legal or safety advice. Figures are from WorkSafe Victoria. Requirements differ between states and every site is different, so check the current guidance from your state regulator and consult your workers and a qualified safety professional.</p>
+'''.replace('{EXT}', EXT),
+    'faq': [
+        ('Is a traffic management plan a legal requirement in Australia?', 'Work health and safety laws require you to eliminate or minimise the risk of vehicles hitting people, so far as is reasonably practicable. Regulators expect a documented traffic management plan wherever forklifts or other vehicles work near people, and inspectors will ask to see it.'),
+        ('What should a forklift traffic management plan include?', 'A site map with vehicle routes and walkways, the collision points between people and vehicles, the controls for each point, site rules such as speed limits and right of way, loading procedures, rules for visitors and contractors, training records and review dates.'),
+        ('What is the most effective way to protect pedestrians from forklifts?', 'Physical separation: barriers, fenced walkways, gated crossings and exclusion zones. Signs, hi-vis clothing and training help, but they rely on people doing the right thing every time.'),
+        ('How often should a traffic management plan be reviewed?', 'Regularly, and whenever forklift or pedestrian work practices change. Review it early after an incident or near miss, a layout change, new vehicles or a change in shifts.'),
+        ('Who should be involved in writing the plan?', 'The person responsible for the site, together with forklift operators, other workers in the area, contractors and health and safety representatives. Consultation with workers is a legal requirement when identifying hazards and deciding on controls.'),
+        ('Can CCTV help with forklift safety?', 'Yes. AI added to existing cameras can warn when a person enters an exclusion zone or comes too close to a forklift, and record near misses so you can see where your plan needs to change.'),
+    ],
+    'cta': '''      <div class="guide-cta">
+        <h2>See whether your plan is working on every shift</h2>
+        <p>Vantory adds AI to the CCTV you already have, to warn your team when people and forklifts get too close and to record near misses automatically.</p>
+        <a class="btn btn-primary" href="plan.html">Get a free solution plan</a>
+        <p>Or read our <a href="forklift-pedestrian-safety.html" style="color:#fff">forklift and pedestrian safety guide</a>.</p>
+      </div>''',
+}
+
+AI_MFG = {
+    'file': 'ai-in-manufacturing.html',
+    'crumb': 'AI in manufacturing',
+    'topic': 'Getting started',
+    'date': '2026-12-15', 'date_text': '15 December 2026',
+    'title_tag': 'AI in Manufacturing: Practical Uses for Australian Factories',
+    'h1': 'AI in manufacturing: practical uses for Australian factories',
+    'description': 'Where AI actually helps in an Australian factory today, from safety and quality checks to maintenance and energy, what it costs to start, and how to run a low-risk first trial.',
+    'lead': 'Where AI earns its keep on a real factory floor, what it takes to get started, and how to test it on one job before you commit.',
+    'toc': [('now', 'Where Australia is now'), ('uses', 'Practical uses'), ('start', 'Where to start'), ('needs', 'What you need'),
+            ('cost', 'What it costs'), ('trial', 'Running a first trial'), ('risks', 'Data, trust and control')],
+    'body': '''      <div class="guide-summary">
+        <h2>In short</h2>
+        <ul>
+          <li>In factories, the most useful AI today is practical: cameras and sensors that watch for faults, risks and wear that people miss on a busy shift.</li>
+          <li>Good first jobs are ones that are repetitive, checked by sampling, and costly when missed: label and date code checks, safety near forklifts, step checks at workstations and machine wear.</li>
+          <li>You usually do not need new cameras, a data team or a cloud connection. The AI can run on a unit at your site.</li>
+          <li>Start with one job on one line, alerts only, and measure the result before going further.</li>
+        </ul>
+      </div>
+
+      <h2 id="now">Where Australian businesses are now</h2>
+      <p>The federal government's AI Adoption Tracker found that 43% of Australian small and medium businesses reported some use of AI between December 2025 and February 2026. Most of that use is office work such as writing and data analysis. Earlier research by the Australian Industry Group found industrial businesses, including manufacturing, were behind services in adopting AI (38% against 56% in 2024).</p>
+      <p>The reasons given for holding back are familiar on the factory floor: not trusting AI to make decisions, not seeing how it applies, and not knowing where to start. The rest of this guide deals with each.</p>
+
+      <h2 id="uses">Practical uses on the factory floor</h2>
+      <div style="overflow-x:auto">
+      <table class="guide-table">
+        <thead><tr><th scope="col">Job</th><th scope="col">What the AI does</th><th scope="col">What it replaces</th></tr></thead>
+        <tbody>
+          <tr><td>Label and date code checks</td><td>A camera reads the label, use by or best before date and batch code on every pack.</td><td>Sample checks every 30 minutes, and recalls from wrong labels</td></tr>
+          <tr><td>Visual quality inspection</td><td>Spots missing caps, low fills, damaged packs and surface defects at line speed.</td><td>Manual inspection and scrapped good product</td></tr>
+          <tr><td>Site safety</td><td>Uses existing CCTV to warn when people get too close to forklifts or enter exclusion zones, or when hi-vis is missing.</td><td>Relying on people to notice in time</td></tr>
+          <tr><td>Process and step checks</td><td>Checks each step at a workstation is done in order and counts output.</td><td>Rework, complaints and supervisor time</td></tr>
+          <tr><td>Machine maintenance</td><td>Sensors track vibration and temperature and warn when a machine drifts from normal.</td><td>Breakdowns mid-run and fixed-interval servicing</td></tr>
+          <tr><td>Energy use</td><td>Shows power use by machine and area and flags jumps against a normal day.</td><td>One number on a monthly bill</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>For more detail, see our guides to <a href="date-code-checks.html">date code checks</a>, <a href="forklift-pedestrian-safety.html">forklift and pedestrian safety</a> and <a href="predictive-maintenance.html">predictive maintenance</a>.</p>
+
+      <h2 id="start">Where to start</h2>
+      <p>The best first job usually has four things in common:</p>
+      <ul class="checklist">
+        <li>It happens many times a shift, so a person can only check a sample.</li>
+        <li>A miss is expensive: a recall, an injury, a customer penalty or a stopped line.</li>
+        <li>You can see it, so a camera or sensor can measure it.</li>
+        <li>You can count the result before and after, such as faults caught, near misses or downtime.</li>
+      </ul>
+      <p>For most food and drink makers that points to label and date code checks. For warehouses and sites with forklifts, it is often safety monitoring on existing cameras.</p>
+
+      <h2 id="needs">What you need</h2>
+      <ul>
+        <li><strong>Cameras or sensors.</strong> Existing CCTV often works for safety. Quality checks usually need an industrial camera and lighting on the line, which can clamp on and plug in.</li>
+        <li><strong>An on-site AI unit.</strong> A computer beside the line or in a comms room runs the checks, so video and data stay on your site and it keeps working without the internet.</li>
+        <li><strong>Examples of good and bad.</strong> Sample products, photos of known faults, or footage of the area, so the system learns what to look for.</li>
+        <li><strong>A few hours of your team's time</strong> to agree the goal, review alerts during the trial and decide what happens next. You do not need a data team.</li>
+      </ul>
+
+      <h2 id="cost">What it costs to start</h2>
+      <p>Costs depend on the job, the number of cameras and how much connects to your existing machines. Australian industry guides put a traditional, fully integrated vision inspection point at tens of thousands of dollars or more. A plug-in trial on one job, using equipment that clamps on and plugs into existing power, can cost far less, and should come with a clear price before you commit.</p>
+      <p>Our <a href="example/plan.html">example full plan</a> shows an itemised breakdown for a juice line, with a free feasibility check, a short trial on loaned equipment, and a purchase price only if the trial works.</p>
+
+      <h2 id="trial">How to run a first trial</h2>
+      <ol>
+        <li><strong>Agree the goal.</strong> Pick one measure, such as wrong labels caught or near misses recorded, and note where you are starting from.</li>
+        <li><strong>Test on your own samples first.</strong> Before anything goes on the line, check the system can catch your real faults.</li>
+        <li><strong>Run it alerts only.</strong> For the first weeks the AI flags problems to a person and connects to nothing, so it cannot stop or change your line.</li>
+        <li><strong>Review weekly.</strong> Look at what was caught, what was missed and any false alarms, and tune.</li>
+        <li><strong>Decide on the numbers.</strong> Roll out, adjust or stop, based on the result against the goal you set.</li>
+      </ol>
+
+      <h2 id="risks">Data, trust and control</h2>
+      <p>Trust is the main reason Australian businesses give for not using AI. On a factory floor, a few rules go a long way:</p>
+      <ul>
+        <li><strong>People stay in charge.</strong> The AI alerts, and your team decides. Automatic actions such as rejecting a pack come later, only once you trust the results.</li>
+        <li><strong>Keep data on site.</strong> Ask where video and data are processed and stored, and who can access them remotely.</li>
+        <li><strong>No face recognition.</strong> Safety and quality systems do not need to identify people. Tell your workers what the cameras do, and consult them before installing.</li>
+        <li><strong>Measure, do not assume.</strong> Ask for results on your own line before you pay for a full rollout.</li>
+      </ul>
+
+      <p class="guide-note">This guide is general information. Adoption figures are from the Australian Government AI Adoption Tracker and the Australian Industry Group. Every site is different, so test any system on your own products and processes before relying on it.</p>
+'''.replace('{EXT}', EXT),
+    'faq': [
+        ('How is AI used in manufacturing?', 'Mostly to watch things people cannot watch all the time: cameras that check every label, date code or pack, cameras that warn about people near forklifts, and sensors that warn before a machine breaks down. AI also helps with energy monitoring and checking workstation steps.'),
+        ('Do I need new cameras to use AI in my factory?', 'Not always. Safety monitoring can often use the CCTV you already have. Quality checks on a fast line usually need an industrial camera and lighting, which can clamp on and plug in.'),
+        ('Does factory AI need the internet or the cloud?', 'No. The AI can run on a unit at your site, so video and data stay with you and it keeps working if the internet drops.'),
+        ('How much does AI for a factory cost?', 'It depends on the job and number of cameras. A small plug-in trial on one job can cost far less than a fully integrated system. Ask for an itemised price and a trial before you commit.'),
+        ('Will AI replace my workers?', 'In most factories it takes over the repetitive watching and checking, so your team can deal with the problems it finds. People stay in charge of decisions.'),
+        ('What is a good first AI project for a factory?', 'A job that happens many times a shift, is costly when missed, can be seen by a camera or sensor, and can be measured before and after. Label and date code checks and forklift safety are common starting points.'),
+    ],
+    'cta': '''      <div class="guide-cta">
+        <h2>Find out what AI could do on your line</h2>
+        <p>Tell us about one job that is slow, unsafe or easy to get wrong. We will send you a free plan: where the cameras go, what they check, how a trial would run and what it would cost.</p>
+        <a class="btn btn-primary" href="plan.html">Get a free solution plan</a>
+        <p>Or <a href="solutions.html" style="color:#fff">see our solutions</a>.</p>
+      </div>''',
+}
+
+GUIDES += [TRAFFIC, AI_MFG]

@@ -1,0 +1,148 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Chiller and dispatch",
+  "pageTitle": "Petuna, One System",
+  "company": "Petuna",
+  "short": "Petuna",
+  "site": "Devonport, Tasmania",
+  "shape": "carton",
+  "productName": "Fresh ocean trout, export carton",
+  "productShort": "cartons of ocean trout and salmon",
+  "headline": "One system across your processing and packing.",
+  "formProduct": "Fresh and frozen ocean trout and salmon, whole fish, fillets and portions",
+  "labelTop": "FRESH OCEAN TROUT",
+  "labelMain": "FILLETS",
+  "labelSize": "Chilled",
+  "wrongTop": "FRESH OCEAN TROUT",
+  "wrongMain": "PORTIONS",
+  "code": "PACKED 14 DEC 26 L1130",
+  "codeWrong": "PACKED 14 DEC 25 L1130",
+  "lid": "#c9b48f",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#b89a6c",
+  "fill": "#e07a5f",
+  "lineType": "fish packing and dispatch line",
+  "vatsLabel": "Processing room",
+  "visitLine": "Call and visit to Devonport",
+  "heroLede": "From the Devonport processing and packing site to chilled and frozen cartons for Australian and export customers, ocean trout and salmon leave every day, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every carton, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every carton is closed and taped flat before it reaches the chiller, with no flap lifted and no liner showing. A carton that opens in transit is chilled fish at risk.",
+  "labelLede": "A fillet carton and a portion carton look the same from the outside, and export markets each need their own label. The camera checks every carton carries the right label for what is inside, straight and readable.",
+  "codeLede": "Fresh fish has a short life, so the packed-on date and lot code on every carton have to be right. The system reads the printed date and lot on every carton and compares them with the run.",
+  "objectLede": "Glove pieces, tape, liner offcuts and ice-machine parts are all close at hand in a packing room. The camera over the belt spots anything that should not be there before cartons are closed.",
+  "vocab": {
+    "unit": "carton",
+    "units": "cartons",
+    "c1": "Cartons closed",
+    "c1h": "Closed and taped flat",
+    "chips": [
+      "Open flaps",
+      "Lifted tape",
+      "Bag showing"
+    ],
+    "r1": [
+      "Flap lifted",
+      "Carton open",
+      "Tape missing"
+    ],
+    "ok": "Carton, label and date OK",
+    "lidder": "Carton taper",
+    "filler": "Carton packing",
+    "coder": "Carton labeller",
+    "alert": "Four lifted flaps in fifteen minutes on Line 1. Check the carton taper.",
+    "codes": "Packed-on dates",
+    "codesLong": "Packed-on dates and lot codes",
+    "code1": "Packed-on date",
+    "codeLower": "packed-on date",
+    "codeShort": "packed-on",
+    "smudge": "PACKED 2? N?V 2? L11??",
+    "tag3": "DATE",
+    "audits": "export and customer audits",
+    "retailer": "customer"
+  },
+  "est": {
+    "packs": 25000,
+    "days": 250,
+    "hours": 20,
+    "rate": 50,
+    "recall": 250000,
+    "recalls": 1,
+    "penalty": 30000,
+    "escape": 12
+  },
+  "slug": "petuna",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Processing",
+    "Packing",
+    "Dispatch"
+  ],
+  "frDowntime": 10000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the carton labeller</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Filleting machine 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Carton taper 2', s: S[0], h: 88, why: 'motor current up 15% over 3 days. Check the drive belt and rollers at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Vacuum packer 2', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Ice machine compressor', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the carton taper: the line camera flagged 11 lifted flaps"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn drive belt at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, taper data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the carton labeller procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (label and date check)"
+    ],
+    [
+      "1.94 million cans checked",
+      "18,300 cartons checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Carton taper 2 on watch for motor current. Open job: replace the drive belt at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and taper data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Taper 2 warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Processing', 'Running', 'ok']"
+    ]
+  ]
+}

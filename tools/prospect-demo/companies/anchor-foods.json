@@ -1,0 +1,163 @@
+{
+  "preparedOn": "December 2026",
+  "preparedBy": "Andrew Tosky",
+  "contact": "enquiries@vantorytech.com",
+  "dispatchLabel": "Dispatch",
+  "pageTitle": "Anchor Foods, One System",
+  "company": "Anchor Foods",
+  "short": "Anchor",
+  "site": "Fremantle, Western Australia",
+  "shape": "flatbag",
+  "productName": "Plain flour 1 kg",
+  "productShort": "packs",
+  "headline": "One system across your packing lines.",
+  "formProduct": "Flours, breadcrumbs, oats, vinegar, baking mixes, herbs and spices",
+  "labelTop": "PLAIN FLOUR",
+  "labelMain": "ANCHOR",
+  "labelSize": "1 kg",
+  "wrongTop": "SELF RAISING",
+  "wrongMain": "ANCHOR",
+  "code": "BB 10 APR 27 L3 0815",
+  "codeWrong": "BB 10 APR 26 L3 0815",
+  "lid": "#EDE6D6",
+  "label": "#FFFFFF",
+  "labelInk": "#1F3B5C",
+  "wrongLabel": "#E3EAF2",
+  "body": "#F5F1E6",
+  "fill": "#EDE6D6",
+  "lineType": "flour and spice packing line",
+  "vatsLabel": "Blending and filling",
+  "visitLine": "Call and visit to Fremantle",
+  "heroLede": "From flours and breadcrumbs to vinegar, baking mixes, herbs and spices, hundreds of products leave your Fremantle site for supermarkets, food service and manufacturers, and small faults, near misses and machine wear add up fast. Here's what one system could look like across your operation: checks on every pack, safety on the floor, warnings before machines fail, and an assistant your team can ask in plain English. It connects to the cameras, machines and automation you already have, and adds new AI processes where you need them. Scroll through, then try the estimate at the end with your own numbers.",
+  "lidLede": "The camera checks every pack is sealed across the top and bottom, with no split and no product caught in the seal. A split pack of flour on the shelf is a mess and a complaint.",
+  "labelLede": "A plain and a self raising flour pack look much the same at line speed, and with hundreds of products the artwork changes often. The camera checks every pack carries the right label for the run, straight and readable.",
+  "codeLede": "Every pack carries a best-before date and lot code that tie it back to its run. The system reads the printed code on every pack and compares it with the product and date it should be.",
+  "objectLede": "Film offcuts, carton scraps and loose parts can end up on the conveyor. The camera over the belt spots anything that should not be there before packs are cased.",
+  "vocab": {
+    "unit": "pack",
+    "units": "packs",
+    "c1": "Bag seals",
+    "c1h": "Bags sealed and intact",
+    "chips": [
+      "Open seals",
+      "Leaking bags",
+      "Product in the seal"
+    ],
+    "r1": [
+      "Seal not closed",
+      "Bag leaking",
+      "Product in the seal"
+    ],
+    "tag1": "SEAL",
+    "ok": "Seal, print and code OK",
+    "lidder": "Bag sealer",
+    "filler": "Bagger",
+    "coder": "Date coder",
+    "alert": "Four open seals in fifteen minutes. Check the bag sealer jaws.",
+    "codes": "Best-before codes",
+    "codesLong": "Best-before dates and lot codes",
+    "code1": "Best-before code",
+    "codeLower": "best-before date",
+    "codeShort": "best-before",
+    "smudge": "BB 1? A?R 2? L3 08??",
+    "wrongCode": "Wrong year: 26 printed, 27 expected",
+    "audits": "retailer and food safety audits",
+    "retailer": "retailer"
+  },
+  "extra": [
+    [
+      "Tubs a day on the busiest line",
+      "Packs a day on the busiest line"
+    ]
+  ],
+  "est": {
+    "packs": 150000,
+    "days": 300,
+    "hours": 30,
+    "rate": 45,
+    "recall": 300000,
+    "recalls": 1,
+    "penalty": 40000,
+    "escape": 20
+  },
+  "slug": "anchor-foods",
+  "wholeOperation": true,
+  "wholeSites": "sites",
+  "fullRange": true,
+  "frSites": [
+    "Blending",
+    "Packing",
+    "Dispatch"
+  ],
+  "frDowntime": 8000,
+  "frReplace": [
+    [
+      "Changeover steps for the can filler</button>",
+      "Changeover steps for the packer</button>"
+    ],
+    [
+      "{ n: 'Can filler 1', s: S[0], h: 95, why: '' }",
+      "{ n: 'Packer 1', s: S[0], h: 95, why: '' }"
+    ],
+    [
+      "{ n: 'Seamer 2', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the seaming rolls at the next planned stop.' }",
+      "{ n: 'Dust extraction fan', s: S[0], h: 88, why: 'vibration up 18% over 3 days. Check the fan bearings at the next planned stop.' }"
+    ],
+    [
+      "{ n: 'Tunnel pasteuriser', s: S[0], h: 91, why: '' }",
+      "{ n: 'Sifter drive', s: S[0], h: 91, why: '' }"
+    ],
+    [
+      "{ n: 'Refrigeration compressor', s: S[2], h: 93, why: '' }",
+      "{ n: 'Spice mill', s: S[2], h: 93, why: '' }"
+    ],
+    [
+      "{ n: 'Brewhouse CIP pump', s: S[1], h: 90, why: '' }",
+      "{ n: 'Flour blender', s: S[1], h: 90, why: '' }"
+    ],
+    [
+      "Both stops were at the seamer: the line camera flagged 11 ends not seated",
+      "Both stops were at the packer: the line camera flagged 11 open seals"
+    ],
+    [
+      "Maintenance logged a worn seaming roll at 2:20am",
+      "Maintenance logged a worn sealing jaw at 2:20am"
+    ],
+    [
+      "'Line 3 camera, seamer data, maintenance log'",
+      "'Line 3 camera, packer data, maintenance log'"
+    ],
+    [
+      "from the can filler procedure (revision 4)",
+      "from the packer procedure (revision 4)"
+    ],
+    [
+      "mostly at step 6 (valve clean)",
+      "mostly at step 6 (film change)"
+    ],
+    [
+      "1.94 million cans checked",
+      "96,500 packs checked"
+    ],
+    [
+      "Seamer 2 on watch for vibration. Open job: replace the seaming roll at the 6am stop.",
+      "Dust extraction fan on watch for vibration. Open job: replace the sealing jaw at the 6am stop."
+    ],
+    [
+      "'Line 3 camera and seamer data, '",
+      "'Line 3 camera and packer data, '"
+    ],
+    [
+      "'Seamer 2 warning'",
+      "'Extraction fan warning'"
+    ],
+    [
+      "['Brewhouse', 'CIP running', 'ok']",
+      "['Blending', 'Running', 'ok']"
+    ],
+    [
+      "['Cold rooms', 'In range', 'ok']",
+      "['Spices', 'Running', 'ok']"
+    ]
+  ]
+}

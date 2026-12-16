@@ -166,8 +166,7 @@ page = '''<!DOCTYPE html>
 <title>Example Full Plan · Vantory Technologies</title>
 <meta name="description" content="An example of the free full solution plan from Vantory Technologies: 3D preview, line layout with camera stations, trial timeline, indicative costs and savings.">
 <link rel="icon" href="/assets/vantory-favicon.svg" type="image/svg+xml">
-<script src="/assets/plausible-init.js"></script>
-<script async src="https://plausible.io/js/pa-cBmSDXMl1zdkkjd0z-Frh.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e5821477-9a76-4464-8fbf-b033e2463517"></script>
 <style>
 ''' + fonts + '\n' + css + '''</style>
 </head>

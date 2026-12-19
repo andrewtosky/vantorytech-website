@@ -84,3 +84,17 @@
   .s3d-word.s3d-long { font-size: 17vw; }
 }
 .s3d-static .s3d-report, .s3d-reduced .s3d-report { display: none; }
+/* starter-job badge */
+.s3d-step .s3d-badge { display: inline-flex; align-items: center; gap: 8px; max-width: none; margin: 0 0 16px; padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: #2350F5; background: rgba(255,255,255,.94); border: 1px solid rgba(35,80,245,.28); box-shadow: 0 4px 14px rgba(16,24,40,.08); }
+.s3d-step .s3d-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(35,80,245,.18); }
+/* soft glow behind the copy so the scene never fights the text */
+.s3d-stage::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .8s ease; background: radial-gradient(ellipse 52vw 72vh at 16% 76%, rgba(238,240,244,.95) 0, rgba(238,240,244,.86) 44%, rgba(238,240,244,0) 78%); }
+.s3d-dark .s3d-stage::before { opacity: 0; }
+@media (max-width: 760px) { .s3d-stage::before { background: linear-gradient(0deg, rgba(238,240,244,.97) 0, rgba(238,240,244,.85) 36%, rgba(238,240,244,0) 60%); } }
+.s3d-static .s3d-stage::before, .s3d-reduced .s3d-stage::before { display: none; }
+/* AI detection boxes */
+.s3d-box { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 2px solid #4D73FF; border-radius: 6px; opacity: 0; transition: opacity .25s ease; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 18px rgba(77,115,255,.35); pointer-events: none; }
+.s3d-box.on { opacity: 1; }
+.s3d-box.bad { border-color: #E2553A; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 20px rgba(226,85,58,.45); }
+/* phones: fewer labels at once so they never stack */
+@media (max-width: 760px) { .s3d-pin[data-pin="label"], .s3d-pin[data-pin="ppe"] { display: none; } }

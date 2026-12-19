@@ -90,20 +90,32 @@ function start() {
   const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2));
   const cyl = (rt, rb, h, s = 32) => new THREE.CylinderGeometry(rt, rb, h, s);
 
-  // ---------- main conveyor ----------
+  // ---------- conveyors: the bottle line and a parts line behind it ----------
   const BELT_Y = 0.9, CX0 = -10, CX1 = 13.6;
-  (function conveyor() {
-    const len = CX1 - CX0, cx = (CX0 + CX1) / 2;
-    mesh(rbox(len, 0.06, 0.52, 0.02), M.belt, cx, BELT_Y - 0.03, 0);
-    mesh(rbox(len, 0.14, 0.05, 0.02), M.steel, cx, BELT_Y - 0.02, 0.29);
-    mesh(rbox(len, 0.14, 0.05, 0.02), M.steel, cx, BELT_Y - 0.02, -0.29);
-    for (let x = CX0 + 0.6; x < CX1; x += 2.2) {
-      mesh(rbox(0.06, BELT_Y - 0.08, 0.06, 0.01), M.steel, x, (BELT_Y - 0.08) / 2, 0.27);
-      mesh(rbox(0.06, BELT_Y - 0.08, 0.06, 0.01), M.steel, x, (BELT_Y - 0.08) / 2, -0.27);
-      mesh(rbox(0.06, 0.04, 0.6, 0.01), M.steel, x, 0.25, 0);
-      mesh(cyl(0.05, 0.05, 0.03, 16), M.rubber, x, 0.015, 0.27);
-      mesh(cyl(0.05, 0.05, 0.03, 16), M.rubber, x, 0.015, -0.27);
+  const PZ = -1.3, PX0 = -10, PX1 = 7.4;
+  function conveyor(x0, x1, z) {
+    const len = x1 - x0, cx = (x0 + x1) / 2;
+    mesh(rbox(len, 0.06, 0.52, 0.02), M.belt, cx, BELT_Y - 0.03, z);
+    mesh(rbox(len, 0.14, 0.05, 0.02), M.steel, cx, BELT_Y - 0.02, z + 0.29);
+    mesh(rbox(len, 0.14, 0.05, 0.02), M.steel, cx, BELT_Y - 0.02, z - 0.29);
+    for (let x = x0 + 0.6; x < x1; x += 2.2) {
+      mesh(rbox(0.06, BELT_Y - 0.08, 0.06, 0.01), M.steel, x, (BELT_Y - 0.08) / 2, z + 0.27);
+      mesh(rbox(0.06, BELT_Y - 0.08, 0.06, 0.01), M.steel, x, (BELT_Y - 0.08) / 2, z - 0.27);
+      mesh(rbox(0.06, 0.04, 0.6, 0.01), M.steel, x, 0.25, z);
+      mesh(cyl(0.05, 0.05, 0.03, 16), M.rubber, x, 0.015, z + 0.27);
+      mesh(cyl(0.05, 0.05, 0.03, 16), M.rubber, x, 0.015, z - 0.27);
     }
+  }
+  conveyor(CX0, CX1, 0);
+  conveyor(PX0, PX1, PZ);
+
+  // soft round texture for smoke and glows
+  const softTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.45, 'rgba(255,255,255,0.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
 
   // ---------- bottles ----------
@@ -126,11 +138,14 @@ function start() {
 
   // ---------- inspection gantry ----------
   const gantry = new THREE.Group(); gantry.position.set(GANTRY_X, 0, 0); scene.add(gantry);
-  mesh(rbox(0.12, 2.2, 0.12, 0.03), M.paint, 0, 1.1, -0.55, gantry);
+  // one gantry spans both lines, with a camera over each
+  mesh(rbox(0.12, 2.2, 0.12, 0.03), M.paint, 0, 1.1, PZ - 0.55, gantry);
   mesh(rbox(0.12, 2.2, 0.12, 0.03), M.paint, 0, 1.1, 0.55, gantry);
-  mesh(rbox(0.16, 0.14, 1.3, 0.04), M.paint, 0, 2.2, 0, gantry);
+  mesh(rbox(0.16, 0.14, 0.55 - PZ + 0.68, 0.04), M.paint, 0, 2.2, (0.55 + PZ - 0.55) / 2, gantry);
   mesh(rbox(0.13, 0.03, 0.13, 0.01), M.blue, 0, 2.13, 0.55, gantry);
-  mesh(rbox(0.13, 0.03, 0.13, 0.01), M.blue, 0, 2.13, -0.55, gantry);
+  mesh(rbox(0.13, 0.03, 0.13, 0.01), M.blue, 0, 2.13, PZ - 0.55, gantry);
+  mesh(rbox(0.3, 0.22, 0.26, 0.04), M.graphite, 0, 1.98, PZ, gantry);
+  mesh(cyl(0.07, 0.08, 0.08, 32), M.glass, 0, 1.84, PZ, gantry);
   const camBody = mesh(rbox(0.3, 0.22, 0.26, 0.04), M.graphite, 0, 1.98, 0, gantry);
   mesh(cyl(0.07, 0.08, 0.08, 32), M.glass, 0, 1.84, 0, gantry);
   const camLed = mesh(cyl(0.02, 0.02, 0.01, 16), M.blueGlow, 0.12, 2.06, 0.131, gantry); camLed.rotation.x = Math.PI / 2;
@@ -140,6 +155,9 @@ function start() {
   const beam = new THREE.Mesh(beamGeo, beamMat); beam.position.set(0, 1.33, 0); gantry.add(beam);
   const scanLineMat = new THREE.MeshBasicMaterial({ color: 0x6F8CFF, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
   const scanLine = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 0.6), scanLineMat); scanLine.rotation.x = -Math.PI / 2; scanLine.position.set(0, BELT_Y + 0.005, 0); gantry.add(scanLine);
+  const beamMat2 = beamMat.clone(), scanLineMat2 = scanLineMat.clone();
+  const beam2 = new THREE.Mesh(beamGeo, beamMat2); beam2.position.set(0, 1.33, PZ); gantry.add(beam2);
+  const scanLine2 = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 0.6), scanLineMat2); scanLine2.rotation.x = -Math.PI / 2; scanLine2.position.set(0, BELT_Y + 0.005, PZ); gantry.add(scanLine2);
   // pusher and reject tote
   const pusher = new THREE.Group(); pusher.position.set(GANTRY_X + 1.0, BELT_Y + 0.12, -0.55); scene.add(pusher);
   mesh(rbox(0.2, 0.16, 0.3, 0.03), M.graphite, 0, 0, -0.1, pusher);
@@ -152,6 +170,34 @@ function start() {
   mesh(rbox(0.03, 0.36, 0.5, 0.01), M.tote, 0.29, 0.2, 0, tote);
   mesh(rbox(0.03, 0.36, 0.5, 0.01), M.tote, -0.29, 0.2, 0, tote);
   mesh(rbox(0.62, 0.05, 0.03, 0.01), M.capBad, 0, 0.36, 0.255, tote);
+
+  // ---------- metal parts on the second line, one with a surface defect ----------
+  const defectMat = new THREE.MeshStandardMaterial({ color: 0xE2553A, emissive: 0x8A1E0A, emissiveIntensity: 0.7, roughness: 0.5 });
+  const plateGeo = rbox(0.34, 0.045, 0.24, 0.012), uprightGeo = rbox(0.045, 0.2, 0.24, 0.012), holeGeo = cyl(0.024, 0.024, 0.006, 16);
+  const N_PARTS = 23, PGAP = 0.76, PSPAN = N_PARTS * PGAP, PF = 16;
+  const parts = [];
+  for (let i = 0; i < N_PARTS; i++) {
+    const g = new THREE.Group();
+    mesh(plateGeo, M.steel, 0.02, 0.0225, 0, g);
+    mesh(uprightGeo, M.steel, -0.13, 0.1, 0, g);
+    [0.06, -0.06].forEach(z => { const h = mesh(holeGeo, M.darkSteel, 0.1, 0.046, z, g); h.castShadow = false; });
+    if (i === PF) { const s = mesh(new THREE.BoxGeometry(0.17, 0.008, 0.035), defectMat, 0.02, 0.047, 0, g); s.rotation.y = 0.45; s.castShadow = false; }
+    scene.add(g); parts.push(g);
+  }
+  // end of the parts line: a tote for good parts and a hold tote for flagged ones
+  function makeTote(x, z, rim) {
+    const t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t);
+    mesh(rbox(0.6, 0.04, 0.5, 0.02), M.tote, 0, 0.02, 0, t);
+    mesh(rbox(0.6, 0.36, 0.03, 0.01), M.tote, 0, 0.2, 0.24, t);
+    mesh(rbox(0.6, 0.36, 0.03, 0.01), M.tote, 0, 0.2, -0.24, t);
+    mesh(rbox(0.03, 0.36, 0.5, 0.01), M.tote, 0.29, 0.2, 0, t);
+    mesh(rbox(0.03, 0.36, 0.5, 0.01), M.tote, -0.29, 0.2, 0, t);
+    mesh(rbox(0.62, 0.05, 0.03, 0.01), rim, 0, 0.36, 0.255, t);
+    return t;
+  }
+  makeTote(PX1 + 0.4, PZ, M.blue);
+  const HOLD = V(PX1 + 0.4, 0, PZ - 0.6);
+  makeTote(HOLD.x, HOLD.z, M.capBad);
 
   // ---------- case packer ----------
   const packer = new THREE.Group(); packer.position.set(14.6, 0, 0); scene.add(packer);
@@ -213,6 +259,11 @@ function start() {
   mesh(cyl(0.06, 0.06, 0.16, 24), M.steel, 0, -0.1, 0, wrist);
   mesh(rbox(0.34, 0.04, 0.3, 0.015), M.graphite, 0, -TOOL + 0.02, 0, wrist);
   [[-0.1, -0.09], [0.1, -0.09], [-0.1, 0.09], [0.1, 0.09]].forEach(c => mesh(cyl(0.035, 0.03, 0.03, 16), M.rubber, c[0], -TOOL - 0.005, c[1], wrist));
+  // camera on the wrist checks each carton as it is picked
+  mesh(rbox(0.1, 0.07, 0.12, 0.02), M.graphite, 0.21, -0.13, 0, wrist);
+  mesh(cyl(0.028, 0.028, 0.02, 16), M.glass, 0.21, -0.17, 0, wrist);
+  const armScanMat = beamMat.clone(); armScanMat.opacity = 0;
+  const armScan = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.5, 4, 1, true).rotateY(Math.PI / 4), armScanMat); armScan.position.set(0.21, -0.43, 0); wrist.add(armScan);
 
   function solveArm(target) {
     const d = target.clone().sub(RB);
@@ -230,6 +281,47 @@ function start() {
   // safety zone ring around the robot
   const ringMat = new THREE.MeshBasicMaterial({ color: 0x4D73FF, transparent: true, opacity: 0, depthWrite: false });
   const robotRing = new THREE.Mesh(new THREE.RingGeometry(2.25, 2.3, 96), ringMat); robotRing.rotation.x = -Math.PI / 2; robotRing.position.set(RB.x, 0.01, RB.z); scene.add(robotRing);
+
+  // ---------- two-armed robot at an assembly bench ----------
+  const TA = V(21.7, 0, -1.7), AL1 = 0.34, AL2 = 0.36;
+  const twin = new THREE.Group(); twin.position.copy(TA); scene.add(twin);
+  mesh(rbox(1.5, 0.06, 0.72, 0.02), M.paint, 0, 0.9, 0.55, twin);
+  [[-0.68, 0.24], [0.68, 0.24], [-0.68, 0.86], [0.68, 0.86]].forEach(c => mesh(rbox(0.06, 0.88, 0.06, 0.01), M.steel, c[0], 0.44, c[1], twin));
+  mesh(rbox(1.4, 0.04, 0.6, 0.01), M.steel, 0, 0.3, 0.55, twin);
+  mesh(cyl(0.2, 0.26, 0.86, 32), M.graphite, 0, 0.43, -0.05, twin);
+  mesh(rbox(0.46, 0.5, 0.32, 0.12), M.paint, 0, 1.12, -0.05, twin);
+  mesh(rbox(0.47, 0.05, 0.33, 0.02), M.blue, 0, 0.9, -0.05, twin);
+  mesh(cyl(0.05, 0.06, 0.1, 16), M.graphite, 0, 1.41, -0.04, twin);
+  mesh(rbox(0.3, 0.22, 0.24, 0.08), M.paint, 0, 1.56, -0.03, twin);
+  mesh(rbox(0.24, 0.07, 0.02, 0.02), M.glass, 0, 1.58, 0.095, twin);
+  [-0.06, 0.06].forEach(x => mesh(rbox(0.035, 0.02, 0.01, 0.005), M.blueGlow, x, 1.585, 0.107, twin));
+  function twinArm(side) {
+    const sh = new THREE.Group(); sh.position.set(side * 0.29, 1.3, -0.05); twin.add(sh);
+    mesh(new THREE.SphereGeometry(0.085, 20, 14), M.graphite, 0, 0, 0, sh);
+    const up = new THREE.Group(); sh.add(up);
+    mesh(rbox(0.1, AL1, 0.1, 0.045), M.paint, 0, -AL1 / 2, 0, up);
+    const el = new THREE.Group(); el.position.y = -AL1; up.add(el);
+    mesh(new THREE.SphereGeometry(0.06, 16, 12), M.graphite, 0, 0, 0, el);
+    mesh(rbox(0.085, AL2 - 0.05, 0.085, 0.04), M.paint, 0, -(AL2 - 0.05) / 2, 0, el);
+    const hand = new THREE.Group(); hand.position.y = -AL2; el.add(hand);
+    mesh(cyl(0.045, 0.05, 0.06, 16), M.graphite, 0, 0.02, 0, hand);
+    return { sh, up, el, hand };
+  }
+  const twinL = twinArm(-1), twinR = twinArm(1);
+  [-1, 1].forEach(s => mesh(rbox(0.02, 0.08, 0.04, 0.008), M.darkSteel, s * 0.035, -0.04, 0, twinL.hand));
+  const driverBit = new THREE.Group(); twinR.hand.add(driverBit);
+  mesh(cyl(0.032, 0.032, 0.08, 12), M.blue, 0, -0.03, 0, driverBit);
+  mesh(cyl(0.009, 0.009, 0.07, 8), M.steel, 0, -0.105, 0, driverBit);
+  mesh(rbox(0.5, 0.1, 0.26, 0.02), M.steel, 0, 0.98, 0.5, twin);
+  mesh(rbox(0.46, 0.012, 0.22, 0.005), M.darkSteel, 0, 1.036, 0.5, twin);
+  const TW_A = V(0.17, 1.18, 0.43), TW_B = V(0.17, 1.18, 0.57), TW_HOLD = V(-0.2, 1.11, 0.5);
+  function solveTwin(a, t) {
+    const dz = t.z - a.sh.position.z, dy = t.y - a.sh.position.y;
+    const D = clamp(Math.hypot(dz, dy), 0.1, AL1 + AL2 - 0.005);
+    const q2 = Math.acos(clamp((D * D - AL1 * AL1 - AL2 * AL2) / (2 * AL1 * AL2), -1, 1));
+    const phi1 = Math.atan2(dz, -dy) - Math.atan2(AL2 * Math.sin(q2), AL1 + AL2 * Math.cos(q2));
+    a.up.rotation.x = -phi1; a.el.rotation.x = -q2; a.hand.rotation.x = phi1 + q2;
+  }
 
   // ---------- AMR (mobile robot) ----------
   const amr = new THREE.Group(); scene.add(amr);
@@ -306,8 +398,8 @@ function start() {
     return g;
   }
   const worker1 = person(8.8, -3.6, -Math.PI / 2, true);
-  const worker2 = person(16.9, -2.5, 0.9, true);
-  const personRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.74, 64), ringMat.clone()); personRing.rotation.x = -Math.PI / 2; personRing.position.set(15.9, 0.01, 1.9); scene.add(personRing);
+  const worker2 = person(12.9, -1.75, -Math.PI / 2, true);
+  const personRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 0.74, 64), ringMat.clone()); personRing.rotation.x = -Math.PI / 2; personRing.position.set(14.9, 0.01, 1.55); scene.add(personRing);
 
   // ---------- energy cabinet and AI hub ----------
   const cabinet = new THREE.Group(); cabinet.position.set(11.4, 0, -3.1); scene.add(cabinet);
@@ -377,6 +469,58 @@ function start() {
   const waveMat = new THREE.MeshBasicMaterial({ color: 0x4D73FF, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
   const waves = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.225, 64), waveMat.clone()); r.rotation.x = -Math.PI / 2; r.position.set(MOTOR.x - 0.05, 0.8, MOTOR.z); scene.add(r); return r; });
 
+  // ---------- pump with a pressure gauge ----------
+  const GAUGE = V(12.6, 0, 1.15);
+  const pump = new THREE.Group(); pump.position.copy(GAUGE); scene.add(pump);
+  mesh(rbox(0.66, 0.1, 0.44, 0.03), M.darkSteel, 0, 0.05, 0, pump);
+  const pBody = mesh(cyl(0.15, 0.15, 0.4, 32), M.blue, -0.1, 0.3, 0, pump); pBody.rotation.z = Math.PI / 2;
+  const volute = mesh(cyl(0.21, 0.21, 0.16, 36), M.blue, 0.2, 0.32, 0, pump); volute.rotation.z = Math.PI / 2;
+  mesh(cyl(0.05, 0.05, 0.98, 20), M.steel, 0.2, 0.92, 0, pump);
+  [0.6, 1.2].forEach(y => mesh(cyl(0.075, 0.075, 0.04, 20), M.steel, 0.2, y, 0, pump));
+  const dial = document.createElement('canvas'); dial.width = dial.height = 256;
+  (() => {
+    const g = dial.getContext('2d');
+    g.fillStyle = '#F7F8FB'; g.beginPath(); g.arc(128, 128, 126, 0, Math.PI * 2); g.fill();
+    const band = (a0, a1, col) => { g.strokeStyle = col; g.lineWidth = 18; g.beginPath(); g.arc(128, 128, 94, a0, a1); g.stroke(); };
+    band(0.75 * Math.PI, 1.8 * Math.PI, '#5BD69A'); band(1.8 * Math.PI, 2.05 * Math.PI, '#F2A43A'); band(2.05 * Math.PI, 2.25 * Math.PI, '#E2553A');
+    g.strokeStyle = '#1E2230'; g.lineWidth = 5;
+    for (let i = 0; i <= 10; i++) { const a = 0.75 * Math.PI + i * 0.15 * Math.PI; g.beginPath(); g.moveTo(128 + Math.cos(a) * 108, 128 + Math.sin(a) * 108); g.lineTo(128 + Math.cos(a) * 122, 128 + Math.sin(a) * 122); g.stroke(); }
+  })();
+  const dialTex = new THREE.CanvasTexture(dial); dialTex.colorSpace = THREE.SRGBColorSpace;
+  const gaugeG = new THREE.Group(); gaugeG.position.set(0.2, 1.5, 0.02); pump.add(gaugeG);
+  const gCase = mesh(cyl(0.15, 0.15, 0.07, 40), M.steel, 0, 0, 0, gaugeG); gCase.rotation.x = Math.PI / 2;
+  const dialFace = new THREE.Mesh(new THREE.CircleGeometry(0.128, 48), new THREE.MeshBasicMaterial({ map: dialTex, toneMapped: false })); dialFace.position.z = 0.037; gaugeG.add(dialFace);
+  const gaugeNeedle = new THREE.Group(); gaugeNeedle.position.z = 0.042; gaugeG.add(gaugeNeedle);
+  mesh(new THREE.BoxGeometry(0.012, 0.1, 0.004), M.capBad, 0, 0.045, 0, gaugeNeedle).castShadow = false;
+  mesh(cyl(0.014, 0.014, 0.01, 16), M.graphite, 0, 0, 0.003, gaugeNeedle).rotation.x = Math.PI / 2;
+  const GAUGE_W = V(GAUGE.x + 0.2, 1.5, GAUGE.z + 0.04);
+
+  // ---------- patrol robot dog that reads gauges ----------
+  const DOG0 = V(9.6, 0, 2.3), DOG_STOP = GAUGE.x + 0.2;
+  const dog = new THREE.Group(); dog.position.copy(DOG0); scene.add(dog);
+  const dogBody = new THREE.Group(); dogBody.position.y = 0.54; dog.add(dogBody);
+  mesh(rbox(0.74, 0.2, 0.3, 0.07), M.paint, 0, 0, 0, dogBody);
+  mesh(rbox(0.58, 0.07, 0.31, 0.02), M.graphite, -0.02, -0.07, 0, dogBody);
+  mesh(rbox(0.5, 0.02, 0.12, 0.01), M.blueGlow, -0.04, 0.1, 0, dogBody);
+  const dogHead = new THREE.Group(); dogHead.position.set(0.41, 0, 0); dogBody.add(dogHead);
+  mesh(rbox(0.14, 0.14, 0.24, 0.05), M.graphite, 0, 0, 0, dogHead);
+  [0.055, -0.055].forEach(z => { mesh(cyl(0.032, 0.032, 0.02, 20), M.glass, 0.072, 0.01, z, dogHead).rotation.z = Math.PI / 2; });
+  mesh(rbox(0.02, 0.03, 0.16, 0.01), M.blueGlow, 0.071, -0.045, 0, dogHead);
+  const dogLegs = [];
+  [[0.27, 0.175], [-0.27, -0.175], [0.27, -0.175], [-0.27, 0.175]].forEach((c, i) => {
+    const hip = new THREE.Group(); hip.position.set(c[0], -0.07, c[1]); dogBody.add(hip);
+    mesh(cyl(0.055, 0.055, 0.07, 20), M.graphite, 0, 0, 0, hip).rotation.x = Math.PI / 2;
+    mesh(rbox(0.075, 0.25, 0.065, 0.03), M.paint, 0, -0.12, 0, hip);
+    const knee = new THREE.Group(); knee.position.y = -0.24; hip.add(knee);
+    mesh(cyl(0.038, 0.038, 0.07, 16), M.graphite, 0, 0, 0, knee).rotation.x = Math.PI / 2;
+    mesh(rbox(0.045, 0.24, 0.045, 0.02), M.graphite, 0, -0.12, 0, knee);
+    mesh(new THREE.SphereGeometry(0.036, 14, 10), M.rubber, 0, -0.24, 0, knee);
+    dogLegs.push({ hip, knee, ph: i < 2 ? 0 : Math.PI });
+  });
+  const dogBeamMat = beamMat.clone(); dogBeamMat.opacity = 0;
+  const dogBeam = new THREE.Mesh(new THREE.ConeGeometry(0.15, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, -0.5, 0).rotateX(-Math.PI / 2), dogBeamMat);
+  dogBeam.visible = false; scene.add(dogBeam);
+
   // ---------- live energy bars ----------
   const barSpots = [V(GANTRY_X, 2.4, 0), V(WS.x, 2.5, WS.z), V(14.6, 2.25, 0), V(11.4, 2.1, -3.1), V(RB.x + 0.9, 0.05, RB.z - 1.0)];
   const bars = barSpots.map((b, i) => {
@@ -416,7 +560,70 @@ function start() {
   const zoneMat = new THREE.MeshBasicMaterial({ color: 0x4D73FF, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
   const zone = new THREE.Mesh(new THREE.RingGeometry(1.75, 1.82, 96), zoneMat); zone.rotation.x = -Math.PI / 2; zone.position.y = 0.012; forklift.add(zone);
   const zoneFill = new THREE.Mesh(new THREE.CircleGeometry(1.75, 96), new THREE.MeshBasicMaterial({ color: 0xE2553A, transparent: true, opacity: 0, depthWrite: false })); zoneFill.rotation.x = -Math.PI / 2; zoneFill.position.y = 0.01; forklift.add(zoneFill);
-  const worker3 = person(15.9, 6.2, Math.PI / 2, true);
+  // the zone stretches ahead of the forklift, in the direction it drives
+  zone.scale.set(1.5, 1, 1); zone.position.x = 1.0; zoneFill.scale.set(1.5, 1, 1); zoneFill.position.x = 1.0;
+  const beaconHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xFF4A2A, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  beaconHalo.position.set(-0.4, 2.24, 0); beaconHalo.scale.setScalar(0.9); forklift.add(beaconHalo);
+  // the driver, who gets the alert and stops
+  const driver = new THREE.Group(); driver.position.set(-0.12, 0, 0); forklift.add(driver);
+  mesh(rbox(0.3, 0.44, 0.4, 0.1), M.hivis, 0, 1.42, 0, driver);
+  mesh(new THREE.SphereGeometry(0.11, 24, 18), M.skin, 0.02, 1.77, 0, driver);
+  mesh(new THREE.SphereGeometry(0.122, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.paint, 0.02, 1.8, 0, driver);
+  mesh(cyl(0.15, 0.15, 0.012, 24), M.paint, 0.05, 1.8, 0, driver);
+  [-0.17, 0.17].forEach(z => { mesh(new THREE.CapsuleGeometry(0.05, 0.3, 6, 12), M.hivis, 0.17, 1.44, z, driver).rotation.z = -1.15; });
+  mesh(rbox(0.22, 0.36, 0.5, 0.04), M.graphite, 0.42, 1.0, 0, driver);
+  mesh(new THREE.TorusGeometry(0.13, 0.018, 10, 28), M.graphite, 0.36, 1.34, 0, driver).rotation.y = Math.PI / 2;
+  const worker3 = person(14.9, 6.2, Math.PI / 2, true);
+
+  // ---------- safety: a blocked exit and smoke, both seen by a CCTV camera ----------
+  const EXIT = V(20.3, 0, 4.9), DXL = -0.55, SWX = 0.8;
+  const exitG = new THREE.Group(); exitG.position.copy(EXIT); exitG.rotation.y = -0.5; scene.add(exitG);
+  const exitInner = new THREE.Group(); exitG.add(exitInner);
+  mesh(rbox(3.0, 2.7, 0.14, 0.03), M.white, 0, 1.35, 0, exitInner);
+  mesh(rbox(3.02, 0.12, 0.16, 0.02), M.graphite, 0, 0.06, 0, exitInner);
+  mesh(rbox(1.1, 2.22, 0.06, 0.02), M.graphite, DXL, 1.11, 0.08, exitInner);
+  const doorMat = new THREE.MeshPhysicalMaterial({ color: 0xDDE3EE, roughness: 0.4, clearcoat: 0.5 });
+  mesh(rbox(0.96, 2.1, 0.05, 0.02), doorMat, DXL, 1.07, 0.11, exitInner);
+  mesh(rbox(0.72, 0.05, 0.06, 0.02), M.steel, DXL, 1.0, 0.16, exitInner);
+  const signCan = document.createElement('canvas'); signCan.width = 256; signCan.height = 112;
+  (() => {
+    const g = signCan.getContext('2d');
+    g.fillStyle = '#0B8A4C'; g.fillRect(0, 0, 256, 112);
+    g.strokeStyle = '#FFFFFF'; g.fillStyle = '#FFFFFF'; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.lineWidth = 6; g.strokeRect(152, 18, 62, 78);
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(96, 26, 11, 0, Math.PI * 2); g.fill();
+    [[[88, 42], [76, 68]], [[88, 45], [106, 54], [122, 46]], [[86, 47], [68, 52], [56, 66]], [[76, 68], [94, 80], [92, 98]], [[76, 68], [62, 84], [42, 86]]].forEach(l => {
+      g.beginPath(); g.moveTo(l[0][0], l[0][1]); l.slice(1).forEach(q => g.lineTo(q[0], q[1])); g.stroke();
+    });
+  })();
+  const signTex = new THREE.CanvasTexture(signCan); signTex.colorSpace = THREE.SRGBColorSpace;
+  mesh(rbox(0.62, 0.29, 0.06, 0.02), M.graphite, DXL, 2.44, 0.1, exitInner);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.254), new THREE.MeshBasicMaterial({ map: signTex, toneMapped: false })); sign.position.set(DXL, 2.44, 0.132); exitInner.add(sign);
+  // a pallet of cartons left in front of the door
+  const block = new THREE.Group(); block.position.set(DXL, 0, 0.72); exitInner.add(block);
+  for (let i = -1; i <= 1; i++) mesh(rbox(1.0, 0.1, 0.12, 0.005), M.pallet, 0, 0.05, i * 0.33, block);
+  mesh(rbox(1.0, 0.025, 0.8, 0.005), M.pallet, 0, 0.112, 0, block);
+  for (let k = 0; k < 8; k++) mesh(cartonGeo, M.carton, (k % 2 ? 0.21 : -0.21), 0.125 + CH / 2 + Math.floor(k / 4) * CH, (Math.floor(k / 2) % 2 ? 0.2 : -0.2), block);
+  // switchboard with smoke coming out of it
+  mesh(rbox(0.64, 0.86, 0.2, 0.03), M.tote, SWX, 1.3, 0.16, exitInner);
+  for (let i = 0; i < 4; i++) mesh(rbox(0.44, 0.02, 0.02, 0.005), M.graphite, SWX, 1.42 - i * 0.07, 0.27, exitInner);
+  const ventMat = new THREE.MeshStandardMaterial({ color: 0x3A1E10, emissive: 0xFF6A2A, emissiveIntensity: 0 });
+  mesh(rbox(0.44, 0.09, 0.02, 0.01), ventMat, SWX, 1.6, 0.27, exitInner);
+  // CCTV on the wall
+  mesh(rbox(0.08, 0.08, 0.22, 0.02), M.paint, 1.3, 2.52, 0.16, exitInner);
+  const wallCam = new THREE.Group(); wallCam.position.set(1.3, 2.46, 0.3); exitInner.add(wallCam);
+  exitG.updateMatrixWorld(true);
+  wallCam.lookAt(exitInner.localToWorld(V(0.1, 0.9, 0.9)));
+  mesh(rbox(0.14, 0.14, 0.32, 0.04), M.paint, 0, 0, 0, wallCam);
+  mesh(cyl(0.045, 0.045, 0.02, 20), M.glass, 0, 0, 0.165, wallCam).rotation.x = Math.PI / 2;
+  const wallBeamMat = beamMat.clone(); wallBeamMat.opacity = 0; wallBeamMat.blending = THREE.NormalBlending;
+  const wallBeam = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, -0.5, 0).rotateX(-Math.PI / 2), wallBeamMat);
+  wallBeam.position.z = 0.17; wallBeam.scale.z = 2.3; wallCam.add(wallBeam);
+  const smoke = [];
+  for (let i = 0; i < 18; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0x5C6374, transparent: true, opacity: 0, depthWrite: false })); s.visible = false; scene.add(s); smoke.push(s); }
+  const SMOKE0 = exitInner.localToWorld(V(SWX, 1.66, 0.3));
+  const BLOCK_W = exitInner.localToWorld(V(DXL, 0.45, 0.72));
 
   // ---------- drone ----------
   const drone = new THREE.Group(); scene.add(drone);
@@ -462,19 +669,21 @@ function start() {
   // [progress, camera position, look target]
   const KEYS = [
     [0.00, V(-1.2, 1.5, 6.2), V(2.4, 1.0, 0)],
-    [0.05, V(2.4, 1.7, 5.4), V(4.8, 1.1, 0)],
-    [0.11, V(4.6, 2.2, 5.0), V(6.9, 1.15, 0.2)],
-    [0.15, V(4.9, 2.3, 5.2), V(7.1, 1.15, 0.2)],
-    [0.21, V(9.7, 2.7, 1.6), V(8.6, 1.35, -2.9)],
-    [0.25, V(9.9, 2.8, 1.8), V(8.6, 1.35, -2.9)],
-    [0.30, V(11.2, 2.3, 5.6), V(14.0, 0.9, 0.8)],
-    [0.33, V(11.4, 2.4, 5.8), V(14.1, 0.9, 0.8)],
+    [0.05, V(2.4, 2.4, 5.6), V(4.8, 0.95, -0.6)],
+    [0.11, V(4.4, 3.45, 5.2), V(6.8, 0.9, -0.75)],
+    [0.15, V(4.7, 3.55, 5.4), V(7.0, 0.9, -0.75)],
+    [0.21, V(10.4, 3.3, 1.2), V(8.7, 1.35, -2.9)],
+    [0.25, V(10.6, 3.4, 1.4), V(8.7, 1.35, -2.9)],
+    [0.30, V(10.5, 2.95, 7.3), V(13.1, 0.95, 1.2)],
+    [0.33, V(10.7, 3.05, 7.5), V(13.2, 0.95, 1.2)],
     [0.38, V(6.5, 7.8, 13.5), V(11.6, 1.2, -1.0)],
     [0.41, V(7.0, 8.1, 13.9), V(11.9, 1.2, -1.0)],
-    [0.46, V(9.6, 3.8, 11.6), V(14.4, 0.9, 3.4)],
-    [0.50, V(10.0, 3.9, 12.0), V(14.7, 0.9, 3.3)],
-    [0.555, V(16.0, 2.9, 5.6), V(18.8, 1.1, 0.4)],
-    [0.60, V(17.2, 2.2, 6.2), V(19.6, 0.9, 0.8)],
+    [0.45, V(8.4, 4.2, 12.4), V(13.5, 0.9, 3.2)],
+    [0.48, V(8.7, 4.3, 12.7), V(13.7, 0.9, 3.2)],
+    [0.505, V(14.9, 3.9, 14.4), V(20.4, 1.75, 4.9)],
+    [0.53, V(15.2, 4.0, 14.7), V(20.6, 1.75, 4.9)],
+    [0.565, V(16.0, 2.9, 5.6), V(19.2, 1.1, 0.0)],
+    [0.60, V(17.2, 2.2, 6.2), V(19.8, 0.95, 0.5)],
     [0.64, V(17.4, 2.5, 9.2), V(21.6, 1.0, 0.9)],
     [0.67, V(19.8, 2.6, 10.5), V(24.6, 1.2, 0.8)],
     [0.72, V(25.5, 3.0, 17.5), V(30.8, 1.7, 0.8)],
@@ -503,11 +712,13 @@ function start() {
   // ---------- scene state for a given progress ----------
   const tmp = V(0, 0, 0);
   const bgLight = new THREE.Color(0xEEF0F4), bgDark = new THREE.Color(0x060B1C), bgNow = new THREE.Color();
-  let faultOn = false;
+  let faultOn = false, defectOn = false, dangerOn = false;
+  const boxes = {};
+  const box = (c, hx, hy, hz, bad) => ({ c, h: V(hx, hy, hz), bad });
   function update(p, time) {
     // bottles
     const run = p * 46;
-    faultOn = false; let scanning = false;
+    faultOn = false; let scanning = false, bottleUnder = -1;
     bottles.forEach((b, i) => {
       const u = i * GAP + run;
       let x = CX0 + (u % SPAN), y = BELT_Y, z = 0, rx = 0, rz = 0, show = true;
@@ -521,9 +732,35 @@ function start() {
           rx = t * 1.4; rz = t * 0.5;
         }
       } else if (x > CX1 - 0.2) show = false;
-      if (Math.abs(x - GANTRY_X) < 0.35 && z === 0) scanning = true;
+      if (Math.abs(x - GANTRY_X) < 0.35 && z === 0) { scanning = true; if (show) bottleUnder = i; }
       b.visible = show; b.position.set(x, y, z); b.rotation.set(rx, 0, rz);
     });
+    const early = p < 0.17;
+    boxes.bottle = early && bottleUnder >= 0 && bottleUnder !== FAULT ? box(bottles[bottleUnder].position.clone().add(V(0, 0.2, 0)), 0.12, 0.21, 0.12, false) : null;
+    boxes.fault = early && faultOn ? box(bottles[FAULT].position.clone().add(V(0, 0.2, 0)), 0.14, 0.22, 0.14, true) : null;
+
+    // parts line: a part with a surface defect is flagged and moved to the hold tote
+    defectOn = false; let partUnder = -1;
+    parts.forEach((g, i) => {
+      const u = i * PGAP + run;
+      let x = PX0 + (u % PSPAN), y = BELT_Y, z = PZ, show = true;
+      if (i === PF) {
+        x = PX0 + u;
+        if (x > GANTRY_X - 0.3) defectOn = true;
+        if (x >= PX1 - 0.05) {
+          const t = ease(clamp((x - (PX1 - 0.05)) / 0.6, 0, 1));
+          x = lerp(PX1 - 0.05, HOLD.x, t); z = lerp(PZ, HOLD.z, t); y = t < 0.4 ? BELT_Y : lerp(BELT_Y, 0.06, (t - 0.4) / 0.6);
+        }
+      } else if (x > PX1 - 0.12) show = false;
+      if (show && z === PZ && Math.abs(x - GANTRY_X) < 0.3) partUnder = i;
+      g.visible = show; g.position.set(x, y, z);
+    });
+    const defUnder = partUnder === PF;
+    beamMat2.color.setHex(defUnder ? 0xE2553A : 0x4D73FF); scanLineMat2.color.setHex(defUnder ? 0xFF7A5E : 0x6F8CFF);
+    beamMat2.opacity = defUnder ? 0.32 : partUnder >= 0 ? 0.26 : 0.12;
+    scanLine2.position.x = Math.sin(time * 4 + 1.3) * 0.18;
+    boxes.part = early && partUnder >= 0 && !defUnder ? box(parts[partUnder].position.clone().add(V(0, 0.1, 0)), 0.2, 0.12, 0.15, false) : null;
+    boxes.defect = defectOn && p < 0.122 ? box(parts[PF].position.clone().add(V(0, 0.1, 0)), 0.21, 0.13, 0.16, true) : null;
     // pusher
     const fu = CX0 + FAULT * GAP + run;
     const push = clamp((fu - (GANTRY_X + 0.9)) / 0.35, 0, 1) * (1 - clamp((fu - (GANTRY_X + 1.5)) / 0.4, 0, 1));
@@ -552,6 +789,30 @@ function start() {
       w.material.color.setHex(warn ? 0xFF8A3D : 0x4D73FF);
     });
     mBody.rotation.x = time * (warn ? 6 : 10);
+    // patrol robot walks to the pump, turns and reads the gauge
+    const dWalk = seg(p, 0.266, 0.298), dTurn = seg(p, 0.298, 0.307);
+    const dX = lerp(DOG0.x, DOG_STOP, dWalk * dWalk * (3 - 2 * dWalk));
+    dog.position.set(dX, 0, DOG0.z);
+    dog.rotation.y = ease(dTurn) * Math.PI / 2;
+    const gait = (dX - DOG0.x) * 15 + dTurn * 9;
+    const wAmt = clamp(Math.min((p - 0.266) / 0.003, (0.307 - p) / 0.003), 0, 1);
+    dogLegs.forEach(L => {
+      const s = Math.sin(gait + L.ph), c = Math.cos(gait + L.ph);
+      L.hip.rotation.z = -0.42 + 0.3 * s * wAmt;
+      L.knee.rotation.z = 0.84 + 0.35 * Math.max(0, c) * wAmt;
+    });
+    dogBody.position.y = 0.54 + 0.012 * Math.abs(Math.sin(gait)) * wAmt;
+    dogHead.rotation.z = 0.34 * ease(seg(p, 0.305, 0.313));
+    const reading = p > 0.31 && p < 0.338;
+    dogBeam.visible = reading;
+    if (reading) {
+      dog.updateMatrixWorld(true);
+      dogBeam.position.copy(dogHead.localToWorld(V(0.085, 0.01, 0)));
+      dogBeam.lookAt(GAUGE_W); dogBeam.scale.set(1, 1, dogBeam.position.distanceTo(GAUGE_W));
+      dogBeamMat.opacity = 0.16 + 0.1 * (0.5 + 0.5 * Math.sin(time * 6));
+    }
+    gaugeNeedle.rotation.z = 0.55 + Math.sin(time * 2.3) * 0.035;
+    boxes.gauge = reading ? box(GAUGE_W, 0.17, 0.17, 0.06, false) : null;
 
     // energy: live use by machine
     const en = seg(p, 0.345, 0.37) * (1 - seg(p, 0.425, 0.44));
@@ -565,23 +826,50 @@ function start() {
       b.mat.color.setHex(i === 2 && jump > 0.5 ? 0xFF8A3D : 0x4D73FF);
     });
 
-    // safety: forklift slows and stops when a person comes too close
-    const sf = p > 0.415 && p < 0.53;
+    // safety: CCTV spots a person too close to a forklift. The AI alerts the driver and
+    // supervisor, and the driver stops. The AI does not drive the forklift.
+    const sf = p > 0.415 && p < 0.56;
     forklift.visible = sf; worker3.visible = p > 0.415 && p < 0.56; cctv.visible = true; camHead.visible = true;
-    const fdrive = ease(seg(p, 0.43, 0.47)), fgo = ease(seg(p, 0.5, 0.53));
-    forklift.position.set(lerp(9.0, 13.0, fdrive) + fgo * 9, 0, 3.55);
-    const walk = seg(p, 0.44, 0.51);
-    worker3.position.set(15.9, Math.abs(Math.sin(walk * 40)) * 0.03, lerp(6.2, 1.9, walk));
-    const danger = p > 0.458 && p < 0.5;
+    let fxp;
+    if (p <= 0.42) fxp = 8.2;
+    else if (p <= 0.452) fxp = 8.2 + (p - 0.42) * 130;
+    else { const t = seg(p, 0.452, 0.462); fxp = 8.2 + 0.032 * 130 + 0.65 * (1 - (1 - t) * (1 - t)); }
+    forklift.position.set(fxp, 0, 3.55);
+    const walk = seg(p, 0.435, 0.49);
+    worker3.position.set(14.9, walk > 0 && walk < 1 ? Math.abs(Math.sin(walk * 40)) * 0.03 : 0, lerp(6.2, 1.55, walk));
+    const ezx = (worker3.position.x - (fxp + 1.0)) / 2.68, ezz = (worker3.position.z - 3.55) / 1.79;
+    const danger = sf && p < 0.5 && ezx * ezx + ezz * ezz < 1;
+    dangerOn = danger;
     zoneMat.opacity = sf ? 0.9 : 0; zoneMat.color.setHex(danger ? 0xE2553A : 0x4D73FF);
     zoneFill.material.opacity = danger ? 0.14 + 0.06 * Math.sin(time * 8) : 0;
+    const flash = danger && Math.sin(time * 16) > 0;
     flLight.material.emissive.setHex(danger ? 0xFF4A2A : 0x3D6BFF);
-    const cctvOn = seg(p, 0.42, 0.44) * (1 - seg(p, 0.51, 0.53));
+    flLight.material.emissiveIntensity = danger ? (flash ? 5 : 0.6) : 2;
+    beaconHalo.material.opacity = danger ? (flash ? 0.9 : 0.12) : 0;
+    const cctvOn = seg(p, 0.42, 0.44) * (1 - seg(p, 0.49, 0.505));
     cctvBeam.material.opacity = cctvOn * (danger ? 0.2 : 0.1); cctvBeam.material.color.setHex(danger ? 0xE2553A : 0x4D73FF);
     cctvBeam.visible = cctvOn > 0;
 
-    // packing and stacking
-    const stackT = seg(p, 0.515, 0.6);
+    // safety, part two: a blocked exit and smoke at a switchboard
+    const exUp = ease(seg(p, 0.482, 0.498)) * (1 - ease(seg(p, 0.545, 0.56)));
+    exitG.visible = exUp > 0.002; exitInner.scale.y = Math.max(0.002, exUp);
+    const exAlert = p > 0.5 && p < 0.537;
+    wallBeamMat.opacity = exUp > 0.98 ? (exAlert ? 0.13 : 0.08) : 0; wallBeamMat.color.setHex(exAlert ? 0xE2553A : 0x4D73FF);
+    const smokeAmt = seg(p, 0.5, 0.508) * (1 - seg(p, 0.537, 0.547));
+    ventMat.emissiveIntensity = smokeAmt * (1.4 + Math.sin(time * 23) * 0.5 + Math.sin(time * 9) * 0.4);
+    smoke.forEach((s, i) => {
+      const t = (time * 0.32 + i / smoke.length) % 1;
+      s.visible = smokeAmt > 0;
+      if (!s.visible) return;
+      s.position.set(SMOKE0.x + Math.sin(i * 1.7 + time * 0.7) * 0.12 * t + t * 0.25, SMOKE0.y + t * 1.9, SMOKE0.z + Math.cos(i * 2.3) * 0.08 * t);
+      s.scale.setScalar(0.22 + t * 1.05);
+      s.material.opacity = smokeAmt * 0.5 * (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88);
+    });
+    boxes.exit = exAlert && exUp > 0.98 ? box(BLOCK_W, 0.62, 0.52, 0.62, true) : null;
+    boxes.smoke = p > 0.505 && p < 0.537 ? box(SMOKE0.clone().add(V(0.1, 0.55, 0)), 0.45, 0.85, 0.3, true) : null;
+
+    // workstation robot: picks each carton, checks it with its wrist camera, places it
+    const stackT = seg(p, 0.528, 0.6);
     const flow = stackT * N_CART;
     const placed = Math.min(N_CART, Math.floor(flow + 1e-6));
     const phase = flow - Math.floor(flow);
@@ -606,6 +894,24 @@ function start() {
     if (stackT > 0 && placed < N_CART) solveArm(gripPoint(phase, pick, slot(placed).add(palletG.position)));
     else solveArm(stackT >= 1 ? V(RB.x + 0.5, 1.9, RB.z + 0.6) : V(pick.x, pick.y + CH / 2 + 0.6, pick.z));
     wrapMat.opacity = seg(p, 0.598, 0.612) * 0.35;
+    const checking = stackT > 0 && placed < N_CART && phase > 0.02 && phase < 0.3;
+    armScanMat.opacity = checking && phase < 0.2 ? 0.22 + 0.1 * Math.sin(time * 10) : 0;
+    boxes.carton = checking && p > 0.54 ? box(cartons[placed].position.clone(), 0.21, 0.17, 0.21, false) : null;
+
+    // two-armed robot: one hand holds the part, the other drives screws (a steady loop)
+    {
+      const k = time * 0.42, n = Math.floor(k), c = k - n;
+      const cur = n % 2 ? TW_B : TW_A, prev = n % 2 ? TW_A : TW_B, hv = 0.14;
+      let pt;
+      if (c < 0.2) pt = prev.clone().lerp(cur, ease(c / 0.2)).add(V(0, hv, 0));
+      else if (c < 0.35) pt = cur.clone().add(V(0, hv * (1 - ease((c - 0.2) / 0.15)), 0));
+      else if (c < 0.7) pt = cur.clone();
+      else if (c < 0.85) pt = cur.clone().add(V(0, hv * ease((c - 0.7) / 0.15), 0));
+      else pt = cur.clone().add(V(0, hv, 0));
+      solveTwin(twinR, pt);
+      driverBit.rotation.y = c >= 0.35 && c < 0.7 ? time * 16 : 0;
+      solveTwin(twinL, TW_HOLD.clone().add(V(0, Math.sin(time * 0.9) * 0.004, 0)));
+    }
 
     // AMR takes the pallet to the truck
     const go = ease(seg(p, 0.615, 0.69));
@@ -658,7 +964,7 @@ function start() {
     bld.visible = bldMat.opacity > 0;
     ringMat.opacity = fin * 0.9; personRing.material.opacity = fin * 0.9;
     worker3.visible = worker3.visible || fin > 0;
-    if (fin > 0) worker3.position.set(15.9, 0, 1.9);
+    if (fin > 0) worker3.position.set(14.9, 0, 1.55);
     const pulse = 1 + Math.sin(time * 3) * 0.03; robotRing.scale.setScalar(pulse); personRing.scale.setScalar(pulse);
     status.material.emissiveIntensity = 1.2 + Math.sin(time * 5) * 0.5;
     meterScreen.material.color.setHSL(0.63, 0.9, 0.5 + Math.sin(time * 2) * 0.08);
@@ -677,26 +983,56 @@ function start() {
   // ---------- HTML overlay: steps, words, labels ----------
   const steps = [...root.querySelectorAll('.s3d-step')];
   const words = [...root.querySelectorAll('.s3d-word')];
-  const STAGES = [0, 0.075, 0.165, 0.26, 0.34, 0.415, 0.51, 0.605, 0.79, 0.88];
+  const STAGES = [0, 0.075, 0.165, 0.26, 0.34, 0.415, 0.535, 0.605, 0.79, 0.88];
   const report = root.querySelector('.s3d-report');
   const num = root.querySelector('.s3d-num'), bar = root.querySelector('.s3d-bar i');
   const pins = [...root.querySelectorAll('.s3d-pin')];
   const FIN = p => p > 0.935;
+  const EXIT_PIN = exitInner.localToWorld(V(DXL, 2.75, 0.3)), SMOKE_PIN = SMOKE0.clone().add(V(0.25, 1.55, 0));
   const PINS = {
-    fault: [V(GANTRY_X + 1.0, 0.8, 1.0), p => faultOn && p < 0.17],
-    label: [V(GANTRY_X, 2.5, 0), p => p > 0.085 && p < 0.16],
+    fault: [null, p => faultOn && p < 0.17, () => bottles[FAULT].position.clone().add(V(0, 0.78, 0))],
+    label: [V(GANTRY_X + 0.95, 1.95, 0.55), p => p > 0.082 && p < 0.112],
+    defect: [null, p => defectOn && p < 0.122, () => parts[PF].position.clone().add(V(0, 0.42, 0))],
     steps: [V(WS.x + 0.2, 1.75, WS.z + 0.2), p => p > 0.18 && p < 0.255],
     guide: [V(WS.x - 1.05, 2.0, WS.z + 0.3), p => p > 0.19 && p < 0.255],
-    wear: [V(MOTOR.x, 1.05, MOTOR.z), p => p > 0.3 && p < 0.34],
+    wear: [V(MOTOR.x, 1.05, MOTOR.z), p => p > 0.3 && p < 0.338],
+    gauge: [V(GAUGE_W.x, GAUGE_W.y + 0.3, GAUGE_W.z), p => p > 0.312 && p < 0.338],
     elec: [V(14.6, 3.6, 0), p => p > 0.39 && p < 0.42],
-    cctv: [V(11.6, 3.65, 1.95), p => p > 0.43 && p < 0.505],
-    close: [V(13.3, 2.5, 3.55), p => p > 0.462 && p < 0.5],
-    ppe: [V(15.9, 1.95, 3.6), p => p > 0.47 && p < 0.505],
+    cctv: [V(11.6, 3.65, 1.95), p => p > 0.425 && p < 0.47],
+    close: [null, p => dangerOn, () => V(forklift.position.x + 1.55, 1.15, 3.55)],
+    alert: [null, p => p > 0.453 && p < 0.488, () => forklift.position.clone().add(V(-0.1, 2.75, 0))],
+    ppe: [null, p => p > 0.466 && p < 0.492, () => worker3.position.clone().add(V(0, 1.98, 0))],
+    exit: [EXIT_PIN, p => p > 0.5 && p < 0.535],
+    smoke: [SMOKE_PIN, p => p > 0.507 && p < 0.537],
+    pick: [null, p => p > 0.545 && p < 0.6, () => wrist.getWorldPosition(V(0, 0, 0)).add(V(0, 0.55, 0))],
+    twin: [V(TA.x, 2.05, TA.z), p => p > 0.552 && p < 0.6],
     drone: [V(0, 0, 0), p => p > 0.64 && p < 0.77, () => drone.position.clone().add(V(0, 0.4, 0))],
     quality: [V(GANTRY_X, 2.45, 0), FIN], work: [V(WS.x, 2.5, WS.z), FIN], safety: [V(11.6, 3.65, 1.95), FIN],
     health: [V(MOTOR.x, 1.0, MOTOR.z), FIN], energy: [V(11.4, 2.2, -3.1), FIN], robots: [V(RB.x, 2.4, RB.z), FIN],
-    building: [V(23.5, 4.5, 7.1), p => p > 0.93],
   };
+  // AI detection boxes, drawn crisp in HTML over the 3D scene
+  const labelLayer = root.querySelector('.s3d-labels');
+  const BOX_NAMES = ['bottle', 'fault', 'part', 'defect', 'gauge', 'exit', 'smoke', 'carton'];
+  const boxEls = {};
+  BOX_NAMES.forEach(n => { const d = document.createElement('div'); d.className = 's3d-box'; d.dataset.box = n; if (labelLayer) labelLayer.prepend(d); boxEls[n] = d; });
+  const corner = V(0, 0, 0);
+  function drawBoxes(w, h) {
+    BOX_NAMES.forEach(n => {
+      const el = boxEls[n], b = boxes[n];
+      if (!b) { el.classList.remove('on'); return; }
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
+      for (let i = 0; i < 8; i++) {
+        corner.set(b.c.x + (i & 1 ? b.h.x : -b.h.x), b.c.y + (i & 2 ? b.h.y : -b.h.y), b.c.z + (i & 4 ? b.h.z : -b.h.z)).project(camera);
+        if (corner.z > 1) behind = true;
+        const sx = (corner.x * 0.5 + 0.5) * w, sy = (-corner.y * 0.5 + 0.5) * h;
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      }
+      if (behind) { el.classList.remove('on'); return; }
+      el.classList.add('on'); el.classList.toggle('bad', b.bad);
+      el.style.transform = 'translate(' + (x0 - 3).toFixed(1) + 'px,' + (y0 - 3).toFixed(1) + 'px)';
+      el.style.width = (x1 - x0 + 6).toFixed(1) + 'px'; el.style.height = (y1 - y0 + 6).toFixed(1) + 'px';
+    });
+  }
   let stage = -1;
   function overlay(p) {
     let s = 0; STAGES.forEach((v, i) => { if (p >= v) s = i; });
@@ -711,14 +1047,25 @@ function start() {
     const a = STAGES[s], b = STAGES[s + 1] || 1, local = (p - a) / (b - a);
     if (words[s]) words[s].style.setProperty('--drift', (8 - local * 16).toFixed(2) + 'vw');
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    const hdr = document.querySelector('.site-header');
+    const topSafe = Math.max(0, (hdr ? hdr.getBoundingClientRect().bottom : 64) - canvas.getBoundingClientRect().top) + 46;
     pins.forEach(el => {
       const d = PINS[el.dataset.pin]; if (!d) return;
       const show = d[1](p);
       el.classList.toggle('on', show);
       if (!show) return;
       tmp.copy(d[2] ? d[2]() : d[0]).project(camera);
-      el.style.transform = 'translate(' + ((tmp.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+      const sx = (tmp.x * 0.5 + 0.5) * w;
+      el.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + Math.max(topSafe, (-tmp.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+      // keep the label pill on screen near the edges
+      const sp = el.firstElementChild;
+      if (sp) {
+        const half = sp.offsetWidth / 2;
+        const dx = Math.min(0, w - 8 - (sx + half)) + Math.max(0, 8 - (sx - half));
+        sp.style.transform = 'translateX(calc(-50% + ' + dx.toFixed(1) + 'px))';
+      }
     });
+    drawBoxes(w, h);
     if (report) report.classList.toggle('on', p > 0.81 && p < 0.885);
     const hint = root.querySelector('.s3d-hint'); if (hint) hint.style.opacity = p > 0.02 ? 0 : 1;
   }
@@ -728,7 +1075,10 @@ function start() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w / h < 1 ? 42 : 32;
-    if (w / h > 1.15) camera.setViewOffset(w, h, -w * 0.15, 0, w, h); else camera.clearViewOffset();
+    const copyEl = root.querySelector('.s3d-copy');
+    const copyRight = copyEl && w > 0 ? copyEl.getBoundingClientRect().right / w : 0.46;
+    const shift = Math.min(0.26, 0.15 + Math.max(0, copyRight - 0.47) * 0.65);
+    if (w / h > 1.15) camera.setViewOffset(w, h, -w * shift, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
   function scrollProgress() {

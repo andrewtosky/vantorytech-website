@@ -35,6 +35,8 @@
 .s3d-pin { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .4s ease; }
 .s3d-pin.on { opacity: 1; }
 .s3d-pin span { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(35,80,245,.92); box-shadow: 0 8px 30px rgba(35,80,245,.35); backdrop-filter: blur(6px); }
+/* a thin line back to the dot when a label is lifted clear of another label */
+.s3d-pin span::after { content: ""; position: absolute; left: calc(50% + var(--ldx, 0px)); top: 100%; width: 2px; margin-left: -1px; height: var(--lead, 0px); background: rgba(143,166,255,.8); }
 .s3d-pin::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(35,80,245,.5); }
 .s3d-pin[data-pin="fault"] span { background: rgba(226,85,58,.95); box-shadow: 0 8px 30px rgba(226,85,58,.35); }
 .s3d-pin[data-pin="fault"]::after { box-shadow: 0 0 0 4px rgba(226,85,58,.5); }
@@ -58,6 +60,8 @@
 /* keep the copy readable over the scene */
 .s3d-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .8s ease; background: linear-gradient(90deg, rgba(6,11,28,.92) 0, rgba(6,11,28,.6) 30%, rgba(6,11,28,0) 55%); }
 .s3d-dark .s3d-stage::after { opacity: 1; }
+/* in the dark chapters, labels sit above the shading so they stay crisp */
+.s3d-dark .s3d-labels { z-index: 4; }
 @media (max-width: 760px) { .s3d-stage::after { background: linear-gradient(0deg, rgba(6,11,28,.95) 0, rgba(6,11,28,.6) 35%, rgba(6,11,28,0) 60%); } }
 .s3d-static .s3d-stage::after, .s3d-reduced .s3d-stage::after { display: none; }
 /* more chapters */

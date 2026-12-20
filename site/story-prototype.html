@@ -512,9 +512,9 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
 <section class="s3d" aria-label="How one product moves through a site run on one AI system">
   <div class="s3d-stage">
     <div class="s3d-words" aria-hidden="true">
-      <span class="s3d-word on">THE LINE</span><span class="s3d-word">QUALITY</span><span class="s3d-word s3d-long">WORKSTATIONS</span><span class="s3d-word">MACHINES</span><span class="s3d-word">ENERGY</span><span class="s3d-word">SAFETY</span><span class="s3d-word">ROBOTICS</span><span class="s3d-word">DISPATCH</span><span class="s3d-word">REPORTS</span><span class="s3d-word s3d-long">ONE SYSTEM</span>
+      <span class="s3d-word on">THE LINE</span><span class="s3d-word">QUALITY</span><span class="s3d-word s3d-long">WORKSTATIONS</span><span class="s3d-word">MACHINES</span><span class="s3d-word">ENERGY</span><span class="s3d-word">SAFETY</span><span class="s3d-word">ROBOTS</span><span class="s3d-word">REPORTS</span><span class="s3d-word">3D MODEL</span><span class="s3d-word s3d-long">ONE SYSTEM</span>
     </div>
-    <canvas class="s3d-canvas" role="img" aria-label="3D factory tour: AI cameras check bottles and metal parts, removing a faulty bottle and flagging a part with a surface defect; a camera checks each step at a workstation; a sensor warns of motor wear while a patrol robot reads a gauge; live energy bars rise over machines; CCTV spots a person too close to a forklift and alerts the driver and supervisor, then spots a blocked exit and smoke; a workstation robot picks, checks and places cartons while a two-armed robot assembles parts; a mobile robot loads a truck while a drone surveys the site; and the whole site is linked to one AI system"></canvas>
+    <canvas class="s3d-canvas" role="img" aria-label="3D factory tour: AI cameras check bottles and metal parts, removing a faulty bottle and flagging a part with a surface defect; a camera checks each step at a workstation; sensors on a motor and a pump warn of wear; live energy bars rise over machines; CCTV spots a person too close to a forklift and alerts the driver and supervisor, then spots a blocked exit and smoke; a robot stacks cartons and a mobile robot loads the truck; a daily report is written; the building's flat plan rises into a 3D model that tracks energy, water and air-conditioning; and the whole site is linked to one AI system"></canvas>
     <div class="s3d-labels" aria-hidden="true">
       <div class="s3d-pin" data-pin="fault"><span>Wrong cap. Pack removed.</span></div>
       <div class="s3d-pin" data-pin="label"><span>Label, date code, cap and fill checked</span></div>
@@ -522,7 +522,7 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <div class="s3d-pin" data-pin="steps"><span>Every step checked in order</span></div>
       <div class="s3d-pin" data-pin="guide"><span>Step-by-step guidance</span></div>
       <div class="s3d-pin s3d-warn" data-pin="wear"><span>Motor wear found early</span></div>
-      <div class="s3d-pin" data-pin="gauge"><span>Gauge read by patrol robot</span></div>
+      <div class="s3d-pin" data-pin="pump"><span>Pump running normally</span></div>
       <div class="s3d-pin s3d-warn" data-pin="elec"><span>Use jumped at the packer</span></div>
       <div class="s3d-pin" data-pin="cctv"><span>Your existing CCTV</span></div>
       <div class="s3d-pin s3d-alert" data-pin="close"><span>Person too close to forklift</span></div>
@@ -530,9 +530,11 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <div class="s3d-pin" data-pin="ppe"><span>Hi-vis and hard hat on</span></div>
       <div class="s3d-pin s3d-alert" data-pin="exit"><span>Exit blocked</span></div>
       <div class="s3d-pin s3d-alert" data-pin="smoke"><span>Smoke spotted</span></div>
-      <div class="s3d-pin" data-pin="pick"><span>Pick, place and check</span></div>
-      <div class="s3d-pin" data-pin="twin"><span>Two-armed robot assembling</span></div>
-      <div class="s3d-pin" data-pin="drone"><span>Drone site survey</span></div>
+      <div class="s3d-pin" data-pin="plan"><span>Flat plan</span></div>
+      <div class="s3d-pin" data-pin="model"><span>3D model</span></div>
+      <div class="s3d-pin" data-pin="water"><span>Water</span></div>
+      <div class="s3d-pin" data-pin="aircon"><span>Air-conditioning</span></div>
+      <div class="s3d-pin" data-pin="power"><span>Energy</span></div>
       <div class="s3d-pin" data-pin="quality"><span>Quality</span></div>
       <div class="s3d-pin" data-pin="work"><span>Workstations</span></div>
       <div class="s3d-pin" data-pin="safety"><span>Safety</span></div>
@@ -546,7 +548,7 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <ul>
         <li><b>Quality</b> Wrong cap removed, surface defect flagged</li>
         <li><b>Workstations</b> Every step done in order</li>
-        <li><b>Machines</b> Motor wear found, plant room gauges read</li>
+        <li><b>Machines</b> Motor wear found early</li>
         <li><b>Energy</b> Use jumped at the packer</li>
         <li><b>Safety</b> Forklift, blocked exit and smoke alerts sent</li>
         <li><b>Dispatch</b> Pallet loaded and sent</li>
@@ -556,13 +558,13 @@ form.enquiry .btn { grid-column: 1 / -1; width: 100%; min-height: 54px; font-siz
       <article class="s3d-step on"><p class="s3d-kicker">How it works</p><h2>From the line to the loading dock.</h2><p>Follow one product through a site run on one AI system. It works with the cameras and machines you already have.</p></article>
       <article class="s3d-step" aria-hidden="true"><p class="s3d-badge">One of the three jobs we start with</p><p class="s3d-kicker">Label and date code checks</p><h2>Every pack and part checked at line speed.</h2><p>A camera checks the label, use by date, batch code, cap and fill of every pack. Cameras also spot damage and surface defects on parts. Faulty items are removed or flagged before they leave your site.</p></article>
       <article class="s3d-step" aria-hidden="true"><p class="s3d-badge">One of the three jobs we start with</p><p class="s3d-kicker">Workstation checks and training</p><h2>Every step done in the right order.</h2><p>A camera at each station checks every step, counts output and shows where work slows down. New starters get step-by-step guidance at the workstation.</p></article>
-      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Machine maintenance</p><h2>Warned before machines break.</h2><p>Sensors on motors and pumps warn you about wear before a stoppage, so repairs happen on your schedule. Patrol robots can check plant rooms and read gauges and meters.</p></article>
+      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Machine maintenance</p><h2>Warned before machines break.</h2><p>Sensors on motors and pumps warn you about wear before a stoppage. The AI learns from your machine data, so repairs happen on your schedule.</p></article>
       <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Energy use</p><h2>See where your power goes.</h2><p>Live energy use by machine and area, with alerts when use jumps.</p></article>
       <article class="s3d-step" aria-hidden="true"><p class="s3d-badge">One of the three jobs we start with</p><p class="s3d-kicker">Site safety monitoring</p><h2>Safety alerts in seconds.</h2><p>Works with the CCTV you already have. The AI watches for people too close to forklifts, missing hi-vis and hard hats, blocked exits, smoke and fire, and alerts the right person in seconds.</p></article>
-      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Robots</p><h2>Robots for slow, unsafe or repetitive jobs.</h2><p>Workstation robots pick, place and check items on the line, and two-armed robots assemble and screw parts together. Plus robot dogs, ceiling rail robots, cleaning and service robots, and humanoid robots that greet guests and draw a crowd at venues and events.</p></article>
-      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Lifting, moving and drones</p><h2>Loaded and on its way.</h2><p>Robots that carry, lift and load goods alongside your people, and drones for site surveys, crop checks and spraying.</p></article>
+      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">Robots</p><h2>Robots, when you need them.</h2><p>Robots that carry, lift and load goods alongside your people, for jobs that are slow, unsafe or repetitive.</p></article>
       <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">AI assistants</p><h2>Your day, written up for you.</h2><p>AI assistants turn shift notes, checks and data into daily reports, so nothing gets lost between shifts.</p></article>
-      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">One system</p><h2>One AI system for your whole site.</h2><p>It can even turn flat plans into a 3D model of your building to track energy, water and air-conditioning. Your video and data stay on your site, and your team always stays in control.</p><a href="plan.html" class="btn btn-primary">Get a free solution plan</a><p class="s3d-small">Need something else? If the AI you need does not exist yet, we can build it with you.</p></article>
+      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">3D building models</p><h2>From flat plans to a 3D model.</h2><p>Turn flat plans into a 3D model of your building and track energy, water and air-conditioning.</p></article>
+      <article class="s3d-step" aria-hidden="true"><p class="s3d-kicker">One system</p><h2>One AI system for your whole site.</h2><p>Checks, alerts, reports and your 3D model, all in one place. Your video and data stay on your site, and your team always stays in control.</p><a href="plan.html" class="btn btn-primary">Get a free solution plan</a><p class="s3d-small">Need something else? If the AI you need does not exist yet, we can build it with you.</p></article>
     </div>
     <div class="s3d-meter" aria-hidden="true"><span class="s3d-num">01</span><span class="s3d-bar"><i></i></span><span>10</span></div>
     <p class="s3d-hint" aria-hidden="true">Scroll</p>

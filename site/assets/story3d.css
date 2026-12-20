@@ -108,3 +108,12 @@
   .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child::before { content: ""; position: absolute; z-index: -1; top: 0; right: -22px; bottom: -28px; left: -22px; background: linear-gradient(180deg, rgba(238,240,244,.9) 0, rgba(238,240,244,.9) 72%, rgba(238,240,244,0) 100%); pointer-events: none; }
   .s3d-live:not(.s3d-reduced) .s3d-words > .s3d-word:first-child { visibility: hidden; }
 }
+/* Last chapter: plan button, with the results link beside or under it; the link is blue on the light no-3D list and white on the dark finale */
+.s3d-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+.s3d-step .s3d-actions .btn { margin-top: 0; }
+.s3d-actions .text-link { color: var(--cobalt, #2350F5); }
+.s3d-dark .s3d-actions .text-link { color: #fff; }
+.s3d-actions .text-link { display: inline-block; font-size: 16px; }
+.s3d-actions .text-link svg { display: inline-block; vertical-align: -4px; margin-left: 6px; }
+/* Phones: the six 'one system' labels sit where the last chapter's text goes, so they are hidden on phones */
+@media (max-width: 760px) { .s3d-pin[data-pin="quality"], .s3d-pin[data-pin="work"], .s3d-pin[data-pin="safety"], .s3d-pin[data-pin="health"], .s3d-pin[data-pin="energy"], .s3d-pin[data-pin="robots"] { display: none; } }

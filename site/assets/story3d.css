@@ -102,3 +102,9 @@
 .s3d-box.bad { border-color: #E2553A; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 20px rgba(226,85,58,.45); }
 /* phones: fewer labels at once so they never stack */
 @media (max-width: 760px) { .s3d-pin[data-pin="label"], .s3d-pin[data-pin="ppe"] { display: none; } }
+/* Phones: the opening chapter sits at the top of the stage, so the headline is fully visible on the first screen of the homepage */
+@media (max-width: 760px) {
+  .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child { bottom: auto; top: calc(104px - 91vh); top: calc(104px - 100svh + 9vh); }
+  .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child::before { content: ""; position: absolute; z-index: -1; top: 0; right: -22px; bottom: -28px; left: -22px; background: linear-gradient(180deg, rgba(238,240,244,.9) 0, rgba(238,240,244,.9) 72%, rgba(238,240,244,0) 100%); pointer-events: none; }
+  .s3d-live:not(.s3d-reduced) .s3d-words > .s3d-word:first-child { visibility: hidden; }
+}

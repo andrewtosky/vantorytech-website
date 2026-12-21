@@ -849,7 +849,7 @@ function start() {
     truck.visible = rt < 0.84; ramp.visible = rt < 0.84;
 
     // assistant, build your own AI and finale: the scene goes dark
-    const fin = seg(p, 0.65, 0.715);
+    const fin = seg(p, 0.645, 0.68);
     bgNow.copy(bgLight).lerp(bgDark, fin);
     root.style.setProperty('--s3d-bg', '#' + bgNow.getHexString());
     root.classList.toggle('s3d-dark', fin > 0.5);

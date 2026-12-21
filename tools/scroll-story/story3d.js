@@ -2,7 +2,7 @@
 // site/assets/story3d.min.js (see README.md), and site/assets/story3d-loader.js loads that file
 // only when a visitor scrolls near the story.
 // One product's trip through a site: AI checks on the line, machines, energy and safety, a short robot step,
-// the daily report, the 3D building model, then the whole system.
+// the plant assistant, building your own AI, then the whole system.
 import * as THREE from './three/three.module.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
 import { RoundedBoxGeometry } from './three/RoundedBoxGeometry.js';
@@ -560,7 +560,7 @@ function start() {
   const SMOKE0 = exitInner.localToWorld(V(SWX, 1.66, 0.3));
   const BLOCK_W = exitInner.localToWorld(V(DXL, 0.45, 0.72));
 
-  // ---------- 3D building model: a flat plan that rises into a 3D model ----------
+  // ---------- building outline for the last chapter ----------
   const BX0 = -10.6, BX1 = 24.6, BZ0 = -5.9, BZ1 = 7.1, WALL_H = 5.2;
   // wall runs as [x0, z0, x1, z1]; the gaps are doors, with the dock door on the right
   const WALLS = [
@@ -588,18 +588,6 @@ function start() {
     const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, WALL_H, 0.07).translate(0, WALL_H / 2, 0), bldLineMat);
     post.position.set(x, 0, z); walls.add(post);
   });
-  // areas on the plan, each showing what it tracks: production, office, plant room, packing and dispatch
-  const zones = [
-    [-5.6, BZ0, 10.4, BZ1, 0x3D6BFF, 0.18], [BX0, BZ0, -5.6, 3.6, 0x3D6BFF, 0.18],
-    [BX0, 3.6, -5.6, BZ1, 0x3FC1E8, 0.28],
-    [10.4, BZ0, 14.9, -2.5, 0x7D8CFF, 0.26],
-    [10.4, -2.5, BX1, BZ1, 0xFF8A3D, 0.11], [14.9, BZ0, BX1, -2.5, 0xFF8A3D, 0.11],
-  ].map(d => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(d[2] - d[0], d[3] - d[1]), new THREE.MeshBasicMaterial({ color: d[4], transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
-    m.rotation.x = -Math.PI / 2; m.position.set((d[0] + d[2]) / 2, 0.025, (d[1] + d[3]) / 2);
-    m.visible = false; m.userData.base = d[5]; scene.add(m); return m;
-  });
-
   // network lines for the finale
   const netMat = new THREE.MeshBasicMaterial({ color: 0x5B7FFF, transparent: true, opacity: 0.95 });
   const netEnds = [V(GANTRY_X, 2.3, 0), V(WS.x, 2.3, WS.z), V(MOTOR.x, 0.8, MOTOR.z), V(11.4, 2.05, -3.1), V(RB.x, 2.1, RB.z), V(11.6, 3.4, 1.95)];
@@ -644,8 +632,9 @@ function start() {
     [0.646, V(37.0, 3.0, 19.0), V(45.0, 1.8, 0.8)],
     [0.705, V(12.0, 18.0, 18.0), V(12.0, 0.0, -0.6)],
     [0.74, V(12.3, 20.0, 18.5), V(12.3, 0.0, -0.6)],
-    [0.79, V(36.0, 25.5, 32.0), V(8.6, 0.0, 1.0)],
-    [0.865, V(37.0, 27.0, 34.0), V(8.3, 0.0, 1.0)],
+    [0.79, V(3.2, 5.2, 9.2), V(6.2, 0.1, -0.6)],
+    [0.85, V(4.2, 5.4, 9.6), V(6.8, 0.1, -0.6)],
+    [0.882, V(8.8, 17.0, 20.0), V(9.8, 0.4, -0.3)],
     [0.93, V(10.5, 22.0, 24.0), V(10.5, 0.5, -0.2)],
     [1.00, V(8.5, 26.0, 30.0), V(9.5, 1.0, 0.2)],
   ];
@@ -859,7 +848,7 @@ function start() {
     wheels.forEach(w => w.rotation.z = -dx / 0.5);
     truck.visible = rt < 0.84; ramp.visible = rt < 0.84;
 
-    // reports, 3D model and finale: the scene goes dark
+    // assistant, build your own AI and finale: the scene goes dark
     const fin = seg(p, 0.65, 0.715);
     bgNow.copy(bgLight).lerp(bgDark, fin);
     root.style.setProperty('--s3d-bg', '#' + bgNow.getHexString());
@@ -877,18 +866,16 @@ function start() {
       const s = pulses[i]; s.visible = g >= 1;
       if (s.visible) s.position.copy(n.curve.getPoint(((time * 0.35 + i * 0.17) % 1)));
     });
-    // 3D building model: the flat plan draws itself, the walls rise, then each area shows what it tracks
-    const plan = seg(p, 0.75, 0.785), rise = ease(seg(p, 0.785, 0.815));
-    const dim = 1 - 0.65 * seg(p, 0.875, 0.9);
-    bldLineMat.opacity = seg(p, 0.745, 0.752) * 0.95 * dim;
+    // last chapter: the building outline draws itself and its walls rise around the whole site
+    const plan = seg(p, 0.872, 0.9), rise = ease(seg(p, 0.895, 0.93));
+    const dim = 0.35;
+    bldLineMat.opacity = seg(p, 0.872, 0.88) * 0.95 * dim;
     planLines.forEach((l, i) => {
       const t = clamp((plan * (planLines.length + 2) - i) / 3, 0, 1);
       l.visible = t > 0; l.scale.x = Math.max(0.001, t);
     });
     walls.visible = rise > 0.001; walls.scale.y = Math.max(0.001, rise);
     wallMat.opacity = 0.09 * dim;
-    const zoneOn = seg(p, 0.812, 0.83) * (1 - seg(p, 0.875, 0.895));
-    zones.forEach((z, i) => { z.visible = zoneOn > 0; z.material.opacity = zoneOn * z.userData.base * (0.85 + 0.15 * Math.sin(time * 2 + i * 1.7)); });
     const finale = seg(p, 0.875, 0.9);
     ringMat.opacity = finale * 0.9; personRing.material.opacity = finale * 0.9;
     worker3.visible = worker3.visible || fin > 0;
@@ -912,7 +899,8 @@ function start() {
   const steps = [...root.querySelectorAll('.s3d-step')];
   const words = [...root.querySelectorAll('.s3d-word')];
   const STAGES = [0, 0.075, 0.165, 0.26, 0.34, 0.415, 0.535, 0.65, 0.745, 0.875];
-  const report = root.querySelector('.s3d-report');
+  const panels = [...root.querySelectorAll('.s3d-report')];
+  const PANEL_ON = { ask: p => p > 0.665 && p < 0.742, build: p => p > 0.765 && p < 0.868 };
   const num = root.querySelector('.s3d-num'), bar = root.querySelector('.s3d-bar i');
   const pins = [...root.querySelectorAll('.s3d-pin')];
   const FIN = p => p > 0.93;
@@ -932,11 +920,6 @@ function start() {
     ppe: [null, p => p > 0.466 && p < 0.492, () => worker3.position.clone().add(V(0, 1.98, 0))],
     exit: [EXIT_PIN, p => p > 0.5 && p < 0.535],
     smoke: [SMOKE_PIN, p => p > 0.507 && p < 0.537],
-    plan: [V(BX0 + 3.2, 0.05, BZ1), p => p > 0.752 && p < 0.795],
-    model: [V(BX1, WALL_H, BZ0), p => p > 0.808 && p < 0.875],
-    water: [V(2.4, 0.1, 3.4), p => p > 0.818 && p < 0.875],
-    aircon: [V(-8.1, 0.1, 5.35), p => p > 0.822 && p < 0.875],
-    power: [V(17.6, 0.1, 3.4), p => p > 0.826 && p < 0.875],
     quality: [V(GANTRY_X, 2.45, 0), FIN], work: [V(WS.x, 3.0, WS.z), FIN], safety: [V(11.6, 3.65, 1.95), FIN],
     health: [V(MOTOR.x, 1.0, MOTOR.z), FIN], energy: [V(11.4, 1.9, -3.1), FIN], robots: [V(RB.x, 2.4, RB.z), FIN],
   };
@@ -1012,7 +995,7 @@ function start() {
       sp.style.setProperty('--ldx', (-dx).toFixed(1) + 'px');
     });
     drawBoxes(w, h);
-    if (report) report.classList.toggle('on', p > 0.665 && p < 0.742);
+    panels.forEach(el => { const f = PANEL_ON[el.dataset.panel]; if (f) el.classList.toggle('on', f(p)); });
     const hint = root.querySelector('.s3d-hint'); if (hint) hint.style.opacity = p > 0.02 ? 0 : 1;
   }
 

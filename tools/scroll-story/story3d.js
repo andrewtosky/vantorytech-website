@@ -1,8 +1,9 @@
 // Scroll story, 3D version, on the homepage. This is the readable source: it is bundled into
 // site/assets/story3d.min.js (see README.md), and site/assets/story3d-loader.js loads that file
 // only when a visitor scrolls near the story.
-// One product's trip through a site: AI checks on the line, machines, energy and safety, a short robot step,
-// the plant assistant, building your own AI, then the whole system.
+// A trip through a site: AI checks on a line that carries all kinds of products (meat, fruit, milk, eggs, tins,
+// boxes, bottles) and a line of metal parts, machines, energy and safety, a short robot step, the plant assistant,
+// building your own AI, then the whole system.
 import * as THREE from './three/three.module.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
 import { RoundedBoxGeometry } from './three/RoundedBoxGeometry.js';
@@ -95,7 +96,7 @@ function start() {
   const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2));
   const cyl = (rt, rb, h, s = 32) => new THREE.CylinderGeometry(rt, rb, h, s);
 
-  // ---------- conveyors: the bottle line and a parts line behind it ----------
+  // ---------- conveyors: the main line and a parts line behind it ----------
   const BELT_Y = 0.9, CX0 = -10, CX1 = 13.6;
   const PZ = -1.3, PX0 = -10, PX1 = 7.4;
   function conveyor(x0, x1, z) {
@@ -123,22 +124,113 @@ function start() {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
 
-  // ---------- bottles ----------
-  const bottleGeo = (() => {
-    const pts = [[0, 0], [0.095, 0], [0.105, 0.012], [0.105, 0.2], [0.098, 0.24], [0.06, 0.29], [0.038, 0.31], [0.036, 0.35], [0, 0.35]];
-    return new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 40);
-  })();
+  // ---------- products: a mix on one line, because the system suits any production line ----------
+  // several copies of one shape as a single geometry, so a crate of fruit is one thing to draw
+  // each spot: [x, y, z, scale x, scale y, scale z, turn]
+  function cluster(base, spots) {
+    const src = base.index ? base.toNonIndexed() : base, n = src.attributes.position.count * 3;
+    const pos = new Float32Array(n * spots.length), nor = new Float32Array(n * spots.length);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 1, 0);
+    spots.forEach(([x, y, z, sx = 1, sy = sx, sz = sx, turn = 0], k) => {
+      const c = src.clone().applyMatrix4(m.compose(V(x, y, z), q.setFromAxisAngle(up, turn), V(sx, sy, sz)));
+      pos.set(c.attributes.position.array, k * n); nor.set(c.attributes.normal.array, k * n);
+    });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    return g;
+  }
+  const ball = new THREE.SphereGeometry(1, 16, 12), cube = new THREE.BoxGeometry(1, 1, 1);
+  const sleeve = (r, h) => new THREE.CylinderGeometry(r, r, h, 40, 1, true);
+  const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 40);
+  const Q = {
+    label: new THREE.MeshStandardMaterial({ color: 0x2350F5, roughness: 0.5, side: THREE.DoubleSide }),
+    labelBad: new THREE.MeshStandardMaterial({ color: 0xE2553A, roughness: 0.5, side: THREE.DoubleSide }),
+    meat: new THREE.MeshPhysicalMaterial({ color: 0xA82A38, roughness: 0.42, clearcoat: 0.35 }),
+    fat: new THREE.MeshStandardMaterial({ color: 0xF6E2D8, roughness: 0.6 }),
+    film: new THREE.MeshPhysicalMaterial({ color: 0xFFFFFF, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.14, depthWrite: false }),
+    orange: new THREE.MeshStandardMaterial({ color: 0xF08A1D, roughness: 0.55 }),
+    apple: new THREE.MeshPhysicalMaterial({ color: 0x7FB02E, roughness: 0.35, clearcoat: 0.4 }),
+    leaf: new THREE.MeshStandardMaterial({ color: 0x3F7A2A, roughness: 0.7 }),
+    egg: new THREE.MeshStandardMaterial({ color: 0xE6BE94, roughness: 0.55 }),
+    pulp: new THREE.MeshStandardMaterial({ color: 0x9C968B, roughness: 0.95 }),
+    honey: new THREE.MeshPhysicalMaterial({ color: 0xD8860F, roughness: 0.12, clearcoat: 1 }),
+  };
+  const bottleGeo = lathe([[0, 0], [0.095, 0], [0.105, 0.012], [0.105, 0.2], [0.098, 0.24], [0.06, 0.29], [0.038, 0.31], [0.036, 0.35], [0, 0.35]]);
   const capGeo = cyl(0.042, 0.042, 0.05, 28);
-  const labelGeo = cyl(0.107, 0.107, 0.11, 40, 1, true);
-  const labelMat = new THREE.MeshStandardMaterial({ color: 0x2350F5, roughness: 0.5, side: THREE.DoubleSide });
-  const N_BOTTLES = 27, GAP = 0.86, SPAN = N_BOTTLES * GAP, FAULT = 12, GANTRY_X = 6;
-  const bottles = [];
-  for (let i = 0; i < N_BOTTLES; i++) {
+  // a slatted crate, piled with fruit
+  const crateGeo = cluster(cube, [
+    [0, 0.008, 0, 0.42, 0.016, 0.3],
+    [0, 0.04, 0.144, 0.42, 0.05, 0.012], [0, 0.104, 0.144, 0.42, 0.05, 0.012],
+    [0, 0.04, -0.144, 0.42, 0.05, 0.012], [0, 0.104, -0.144, 0.42, 0.05, 0.012],
+    [0.204, 0.068, 0, 0.012, 0.122, 0.276], [-0.204, 0.068, 0, 0.012, 0.122, 0.276],
+  ]);
+  const fruitGeo = (() => {
+    const s = [];
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 3; b++) s.push([(a - 1.5) * 0.097, 0.092, (b - 1) * 0.089, 0.047]);
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 2; b++) s.push([(a - 1) * 0.1, 0.152, (b - 0.5) * 0.094, 0.047]);
+    return cluster(ball, s);
+  })();
+  const leafGeo = cluster(ball, [[0.07, 0.196, 0.05, 0.03, 0.005, 0.015, 0.5], [-0.09, 0.196, -0.03, 0.03, 0.005, 0.015, -0.7], [0.02, 0.194, -0.06, 0.026, 0.005, 0.013, 1.2]]);
+  const crate = fruit => ({ size: [0.42, 0.2, 0.3], parts: [
+    [crateGeo, M.pallet, 0, 0, 0], [fruitGeo, fruit, 0, 0, 0], [leafGeo, Q.leaf, 0, 0, 0],
+    [rbox(0.15, 0.07, 0.004, 0.0015), Q.label, 0, 0.072, 0.153],
+  ] });
+  // the sloping top of a milk carton
+  const gableGeo = (() => {
+    const s = new THREE.Shape(); s.moveTo(-0.1, 0); s.lineTo(0.1, 0); s.lineTo(0, 0.09); s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(-0.1, 0.268, 0); return g;
+  })();
+  const spoutGeo = cyl(0.03, 0.03, 0.022, 24); spoutGeo.rotateX(0.733);
+  const milk = band => ({ size: [0.2, 0.4, 0.2], parts: [
+    [rbox(0.2, 0.27, 0.2, 0.01), M.white, 0, 0.135, 0], [gableGeo, M.white, 0, 0, 0], [rbox(0.2, 0.05, 0.014, 0.005), M.white, 0, 0.376, 0],
+    [rbox(0.204, 0.12, 0.204, 0.008), band, 0, 0.13, 0], [spoutGeo, M.cap, 0, 0.32, 0.057],
+  ] });
+  // what each product is made of: [shape, material, x, y, z]; size is [width, height, depth] for the detection boxes
+  const KINDS = {
+    meat: { size: [0.42, 0.11, 0.3], parts: [
+      [rbox(0.42, 0.045, 0.3, 0.02), M.graphite, 0, 0.0225, 0],
+      [cluster(rbox(0.178, 0.046, 0.24, 0.022), [[-0.094, 0.064, 0], [0.094, 0.064, 0]]), Q.meat, 0, 0, 0],
+      [cluster(cube, [[-0.177, 0.064, 0, 0.016, 0.046, 0.2], [0.011, 0.064, 0, 0.016, 0.046, 0.2],
+        [-0.1, 0.0874, -0.055, 0.07, 0.002, 0.007, 0.5], [-0.065, 0.0874, 0.035, 0.06, 0.002, 0.006, -0.5], [-0.115, 0.0874, 0.07, 0.05, 0.002, 0.006, 0.2],
+        [0.085, 0.0874, -0.06, 0.06, 0.002, 0.007, -0.5], [0.125, 0.0874, -0.01, 0.06, 0.002, 0.006, 0.6], [0.07, 0.0874, 0.045, 0.05, 0.002, 0.006, 0.1]]), Q.fat, 0, 0, 0],
+      [rbox(0.408, 0.062, 0.288, 0.026), Q.film, 0, 0.072, 0],
+      [rbox(0.13, 0.004, 0.09, 0.002), Q.label, 0.115, 0.105, 0.075], [rbox(0.09, 0.003, 0.016, 0.001), M.white, 0.115, 0.1075, 0.062],
+    ] },
+    oranges: crate(Q.orange),
+    bottle: { size: [0.21, 0.4, 0.21], parts: [[bottleGeo, M.bottle, 0, 0, 0], [sleeve(0.1065, 0.1), Q.label, 0, 0.12, 0], [capGeo, M.cap, 0, 0.375, 0]] },
+    milk: milk(Q.label),
+    tin: { size: [0.205, 0.24, 0.205], parts: [
+      [cyl(0.098, 0.098, 0.236, 40), M.steel, 0, 0.12, 0], [cluster(cyl(0.102, 0.102, 0.012, 40), [[0, 0.007, 0], [0, 0.233, 0]]), M.steel, 0, 0, 0],
+      [sleeve(0.0995, 0.17), Q.label, 0, 0.12, 0], [sleeve(0.1003, 0.03), M.white, 0, 0.12, 0],
+    ] },
+    eggs: { size: [0.4, 0.105, 0.28], parts: [
+      [rbox(0.4, 0.052, 0.28, 0.02), Q.pulp, 0, 0.026, 0],
+      [cluster(ball, [...Array(15)].map((_, k) => [((k % 5) - 2) * 0.074, 0.064, (Math.floor(k / 5) - 1) * 0.085, 0.031, 0.041, 0.031])), Q.egg, 0, 0, 0],
+      [rbox(0.15, 0.036, 0.004, 0.0015), Q.label, 0, 0.027, 0.1415],
+    ] },
+    box: { size: [0.34, 0.225, 0.26], parts: [
+      [rbox(0.34, 0.22, 0.26, 0.012), M.carton, 0, 0.11, 0], [new THREE.BoxGeometry(0.06, 0.004, 0.264), M.tape, 0, 0.2205, 0],
+      [rbox(0.14, 0.09, 0.004, 0.0015), Q.label, 0.06, 0.12, 0.1315], [rbox(0.1, 0.014, 0.003, 0.001), M.white, 0.06, 0.137, 0.134],
+    ] },
+    apples: crate(Q.apple),
+    jar: { size: [0.19, 0.225, 0.19], parts: [
+      [lathe([[0, 0], [0.085, 0], [0.095, 0.012], [0.095, 0.145], [0.084, 0.17], [0.07, 0.178], [0.07, 0.19], [0, 0.19]]), Q.honey, 0, 0, 0],
+      [cyl(0.077, 0.077, 0.038, 32), M.cap, 0, 0.206, 0], [sleeve(0.0965, 0.075), M.white, 0, 0.08, 0], [sleeve(0.0973, 0.03), Q.label, 0, 0.08, 0],
+    ] },
+    wrongLabel: milk(Q.labelBad),
+  };
+  const ORDER = ['apples', 'tin', 'bottle', 'jar', 'meat', 'oranges', 'milk', 'eggs', 'box'];
+  const N_ITEMS = 28, GAP = 0.86, SPAN = N_ITEMS * GAP, FAULT = 12, GANTRY_X = 6;
+  const items = [];
+  for (let i = 0; i < N_ITEMS; i++) {
+    const kind = KINDS[i === FAULT ? 'wrongLabel' : i === N_ITEMS - 1 ? 'bottle' : ORDER[i % ORDER.length]];
     const g = new THREE.Group();
-    mesh(bottleGeo, M.bottle, 0, 0, 0, g);
-    const l = mesh(new THREE.CylinderGeometry(0.1065, 0.1065, 0.1, 40, 1, true), labelMat, 0, 0.12, 0, g); l.castShadow = false;
-    mesh(capGeo, i === FAULT ? M.capBad : M.cap, 0, 0.375, 0, g);
-    scene.add(g); bottles.push(g);
+    kind.parts.forEach(([geo, mat, x, y, z]) => {
+      const m = mesh(geo, mat, x, y, z, g);
+      if (mat === Q.film || mat === Q.label || mat === Q.labelBad || mat === M.white && geo !== gableGeo && kind !== KINDS.milk && kind !== KINDS.wrongLabel) m.castShadow = false;
+    });
+    g.userData = { size: kind.size, turn: i === FAULT ? 0 : (((i * 37) % 7) - 3) * 0.018 };
+    scene.add(g); items.push(g);
   }
 
   // ---------- inspection gantry ----------
@@ -209,6 +301,7 @@ function start() {
   mesh(rbox(2.0, 1.9, 1.5, 0.08), M.paint, 0, 1.15, 0, packer);
   mesh(rbox(2.04, 0.2, 1.54, 0.05), M.graphite, 0, 0.1, 0, packer);
   mesh(rbox(1.3, 0.7, 0.02, 0.02), M.glass, -0.15, 1.3, 0.76, packer);
+  mesh(rbox(0.04, 0.62, 0.62, 0.02), M.rubber, -1.0, BELT_Y + 0.29, 0, packer); // infeed curtain
   mesh(rbox(2.02, 0.05, 1.52, 0.02), M.blueGlow, 0, 2.1, 0, packer);
   const hmi = mesh(rbox(0.32, 0.24, 0.04, 0.02), M.graphite, 0.75, 1.35, 0.78, packer);
   const hmiScreen = mesh(new THREE.PlaneGeometry(0.26, 0.17), new THREE.MeshBasicMaterial({ color: 0x3D6BFF }), 0.75, 1.35, 0.802, packer); hmiScreen.castShadow = false;
@@ -377,7 +470,9 @@ function start() {
   mesh(rbox(1.8, 0.04, 0.7, 0.01), M.steel, 0, 0.3, 0, ws);
   [-0.6, -0.2, 0.2, 0.6].forEach((x, i) => mesh(rbox(0.3, 0.16, 0.24, 0.03), i % 2 ? M.blue : M.tote, x, 1.03, -0.26, ws));
   const wsItem = new THREE.Group(); wsItem.position.set(0, 0.95, 0.12); ws.add(wsItem);
-  mesh(bottleGeo, M.bottle, 0, 0, 0, wsItem); const wsCap = mesh(capGeo, M.cap, 0, 0.375, 0, wsItem);
+  mesh(cluster(cube, [[0, 0.008, 0, 0.34, 0.016, 0.26], [0, 0.075, 0.123, 0.34, 0.15, 0.014], [0, 0.075, -0.123, 0.34, 0.15, 0.014], [0.163, 0.075, 0, 0.014, 0.15, 0.24], [-0.163, 0.075, 0, 0.014, 0.15, 0.24]]), M.white, 0, 0, 0, wsItem);
+  mesh(cluster(ball, [...Array(6)].map((_, k) => [((k % 3) - 1) * 0.1, 0.075, (Math.floor(k / 3) - 0.5) * 0.105, 0.05])), Q.apple, 0, 0, 0, wsItem);
+  const wsLid = mesh(rbox(0.36, 0.03, 0.28, 0.012), M.blue, 0, 0.162, 0, wsItem);
   mesh(rbox(0.06, 1.5, 0.06, 0.01), M.paint, 0.95, 1.6, -0.4, ws);
   mesh(rbox(1.0, 0.06, 0.06, 0.01), M.paint, 0.48, 2.33, -0.4, ws);
   mesh(rbox(0.06, 0.06, 0.45, 0.01), M.paint, 0.0, 2.33, -0.2, ws);
@@ -391,7 +486,7 @@ function start() {
   const mon = new THREE.Group(); mon.position.set(-1.05, 1.62, 0.3); mon.rotation.y = 0.35; ws.add(mon);
   mesh(rbox(0.66, 0.44, 0.04, 0.02), M.graphite, 0, 0, 0, mon);
   const monScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.375), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false })); monScreen.position.z = 0.021; mon.add(monScreen);
-  const STEPS = ['Pick parts', 'Fit the cap', 'Check the seal', 'Place in tray'];
+  const STEPS = ['Fill the pack', 'Fit the lid', 'Check the seal', 'Place in tray'];
   let lastStep = -2;
   function drawScreen(cur) {
     if (cur === lastStep) return; lastStep = cur;
@@ -639,6 +734,9 @@ function start() {
     [1.00, V(8.5, 26.0, 30.0), V(9.5, 1.0, 0.2)],
   ];
   const camPos = V(0, 0, 0), camTgt = V(0, 0, 0);
+  // phones: the text and the scene share a narrow screen, so the scene moves (in pixels) to where the text is not:
+  // below the opening text, then up above the text of the chapters after it (the last one has the most text)
+  const phone = { on: false, w: 1, h: 1, down: 0, up: 0, last: 0 };
   function cameraAt(p) {
     let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
     const a = KEYS[i], b = KEYS[i + 1];
@@ -654,6 +752,7 @@ function start() {
       camPos.sub(camTgt).multiplyScalar(k).add(camTgt);
     }
     camera.position.copy(camPos); camera.lookAt(camTgt);
+    if (phone.on) camera.setViewOffset(phone.w, phone.h, 0, lerp(-phone.down, phone.up, ease(seg(p, 0.045, 0.085))) * (1 - seg(p, 0.64, 0.7)) + phone.last * ease(seg(p, 0.85, 0.91)), phone.w, phone.h);
     sun.position.copy(camTgt).add(V(6, 14, 8)); sun.target.position.copy(camTgt);
   }
 
@@ -663,11 +762,17 @@ function start() {
   let faultOn = false, defectOn = false, dangerOn = false;
   const boxes = {};
   const box = (c, hx, hy, hz, bad) => ({ c, h: V(hx, hy, hz), bad });
+  // fits the box to the product's own corners, and follows it when it tips over
+  const boxRound = (g, gap, bad) => {
+    const [w, h, d] = g.userData.size, pts = [];
+    for (let i = 0; i < 8; i++) pts.push(V((i & 1 ? 1 : -1) * (w / 2 + gap), i & 2 ? h + gap : -gap, (i & 4 ? 1 : -1) * (d / 2 + gap)).applyEuler(g.rotation).add(g.position));
+    return { pts, bad };
+  };
   function update(p, time) {
-    // bottles
+    // products on the main line
     const run = p * 46;
-    faultOn = false; let scanning = false, bottleUnder = -1;
-    bottles.forEach((b, i) => {
+    faultOn = false; let scanning = false, under = -1;
+    items.forEach((b, i) => {
       const u = i * GAP + run;
       let x = CX0 + (u % SPAN), y = BELT_Y, z = 0, rx = 0, rz = 0, show = true;
       if (i === FAULT) {
@@ -676,16 +781,16 @@ function start() {
         if (ux > GANTRY_X - 0.4 && ux < GANTRY_X + 1.6) faultOn = true;
         if (ux >= GANTRY_X + 1.0) {
           const t = clamp((ux - (GANTRY_X + 1.0)) / 0.9, 0, 1);
-          x = GANTRY_X + 1.0; z = lerp(0, 0.95, ease(t)); y = t < 0.5 ? BELT_Y : lerp(BELT_Y, 0.05, ease((t - 0.5) * 2));
+          x = GANTRY_X + 1.0; z = lerp(0, 0.78, ease(t)); y = t < 0.5 ? BELT_Y : lerp(BELT_Y, 0.05, ease((t - 0.5) * 2));
           rx = t * 1.4; rz = t * 0.5;
         }
-      } else if (x > CX1 - 0.2) show = false;
-      if (Math.abs(x - GANTRY_X) < 0.35 && z === 0) { scanning = true; if (show) bottleUnder = i; }
-      b.visible = show; b.position.set(x, y, z); b.rotation.set(rx, 0, rz);
+      } else if (x > CX1 + 0.28) show = false; // inside the packer
+      if (Math.abs(x - GANTRY_X) < 0.35 && z === 0) { scanning = true; if (show) under = i; }
+      b.visible = show; b.position.set(x, y, z); b.rotation.set(rx, b.userData.turn, rz);
     });
     const early = p < 0.17;
-    boxes.bottle = early && bottleUnder >= 0 && bottleUnder !== FAULT ? box(bottles[bottleUnder].position.clone().add(V(0, 0.2, 0)), 0.12, 0.21, 0.12, false) : null;
-    boxes.fault = early && faultOn ? box(bottles[FAULT].position.clone().add(V(0, 0.2, 0)), 0.14, 0.22, 0.14, true) : null;
+    boxes.pack = early && under >= 0 && under !== FAULT ? boxRound(items[under], 0.015, false) : null;
+    boxes.fault = early && faultOn ? boxRound(items[FAULT], 0.035, true) : null;
 
     // parts line: a part with a surface defect is flagged and moved to the hold tote
     defectOn = false; let partUnder = -1;
@@ -723,7 +828,7 @@ function start() {
     // workstation: steps checked in order, guidance on screen
     const wsT = seg(p, 0.165, 0.255);
     drawScreen(wsT >= 1 ? 4 : Math.floor(wsT * 4));
-    wsCap.visible = wsT > 0.25;
+    wsLid.visible = wsT > 0.25;
     wsBeam.material.opacity = 0.1 + 0.16 * (0.5 + 0.5 * Math.sin(time * 3));
     worker1.rotation.z = Math.sin(time * 1.3) * 0.015;
 
@@ -899,6 +1004,7 @@ function start() {
   const steps = [...root.querySelectorAll('.s3d-step')];
   const words = [...root.querySelectorAll('.s3d-word')];
   const STAGES = [0, 0.075, 0.165, 0.26, 0.34, 0.415, 0.535, 0.65, 0.745, 0.875];
+  const STILL = 0.035; // the one still picture shown to people who turn motion off: the line with its different products
   const panels = [...root.querySelectorAll('.s3d-report')];
   const PANEL_ON = { ask: p => p > 0.665 && p < 0.742, build: p => p > 0.765 && p < 0.868 };
   const num = root.querySelector('.s3d-num'), bar = root.querySelector('.s3d-bar i');
@@ -906,7 +1012,7 @@ function start() {
   const FIN = p => p > 0.93;
   const EXIT_PIN = exitInner.localToWorld(V(DXL, 2.75, 0.3)), SMOKE_PIN = SMOKE0.clone().add(V(0.25, 1.55, 0));
   const PINS = {
-    fault: [null, p => faultOn && p < 0.17, () => bottles[FAULT].position.clone().add(V(0, 0.78, 0))],
+    fault: [null, p => faultOn && p < 0.17, () => items[FAULT].position.clone().add(V(0, 0.78, 0))],
     label: [V(GANTRY_X + 0.95, 1.95, 0.55), p => p > 0.082 && p < 0.112],
     defect: [null, p => defectOn && p < 0.122, () => parts[PF].position.clone().add(V(0, 0.42, 0))],
     steps: [V(WS.x + 0.2, 1.75, WS.z + 0.2), p => p > 0.18 && p < 0.255],
@@ -925,7 +1031,7 @@ function start() {
   };
   // AI detection boxes, drawn crisp in HTML over the 3D scene
   const labelLayer = root.querySelector('.s3d-labels');
-  const BOX_NAMES = ['bottle', 'fault', 'part', 'defect', 'exit', 'smoke'];
+  const BOX_NAMES = ['pack', 'fault', 'part', 'defect', 'exit', 'smoke'];
   const boxEls = {};
   BOX_NAMES.forEach(n => { const d = document.createElement('div'); d.className = 's3d-box'; d.dataset.box = n; if (labelLayer) labelLayer.prepend(d); boxEls[n] = d; });
   const corner = V(0, 0, 0);
@@ -935,7 +1041,8 @@ function start() {
       if (!b) { el.classList.remove('on'); return; }
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
       for (let i = 0; i < 8; i++) {
-        corner.set(b.c.x + (i & 1 ? b.h.x : -b.h.x), b.c.y + (i & 2 ? b.h.y : -b.h.y), b.c.z + (i & 4 ? b.h.z : -b.h.z)).project(camera);
+        if (b.pts) corner.copy(b.pts[i]); else corner.set(b.c.x + (i & 1 ? b.h.x : -b.h.x), b.c.y + (i & 2 ? b.h.y : -b.h.y), b.c.z + (i & 4 ? b.h.z : -b.h.z));
+        corner.project(camera);
         if (corner.z > 1) behind = true;
         const sx = (corner.x * 0.5 + 0.5) * w, sy = (-corner.y * 0.5 + 0.5) * h;
         x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
@@ -1009,14 +1116,23 @@ function start() {
     const shift = Math.min(0.26, 0.15 + Math.max(0, copyRight - 0.47) * 0.65);
     if (w / h > 1.15) camera.setViewOffset(w, h, -w * shift, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
+    Object.assign(phone, { on: false, w, h, down: 0, up: 0, last: 0 });
+    if (window.matchMedia('(max-width: 760px)').matches && w / h < 1.15 && copyEl && !reduce) {
+      cameraAt(0); camera.updateMatrixWorld();
+      const belt = (-tmp.set(2.2, BELT_Y, 0).project(camera).y * 0.5 + 0.5) * h;
+      const textEnd = copyEl.offsetTop + steps[0].offsetTop + steps[0].offsetHeight;
+      const lastTop = copyEl.offsetTop + steps[steps.length - 1].offsetTop;
+      Object.assign(phone, { on: true, down: clamp(textEnd + 84 - belt, 0, h * 0.3), up: h * 0.08, last: clamp(h * 0.47 - (73 + lastTop) / 2, 0, h * 0.3) });
+    }
   }
   function scrollProgress() {
-    if (reduce) return 0.5;
+    if (reduce) return STILL;
     const r = root.getBoundingClientRect(), total = root.offsetHeight - window.innerHeight;
     return clamp(-r.top / total, 0, 1);
   }
   let target = scrollProgress(), current = target, visible = true, last = performance.now();
   const clock = { t: 0 };
+  let drawn = 0;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (visible) {
@@ -1026,13 +1142,14 @@ function start() {
       if (Math.abs(target - current) < 0.00005) current = target;
       update(current, clock.t); cameraAt(current); overlay(current);
       renderer.render(scene, camera);
+      // fade the scene in once its first frames are drawn, so it never appears half ready
+      if (drawn < 3 && ++drawn === 3) root.classList.add('s3d-ready');
     }
     requestAnimationFrame(frame);
   }
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { rootMargin: '100px' }).observe(root);
   window.addEventListener('resize', resize);
   resize();
-  if (reduce) { update(0.5, 0); cameraAt(0.5); overlay(0.5); renderer.render(scene, camera); steps.forEach(el => { el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); }); }
+  if (reduce) { update(STILL, 0); cameraAt(STILL); overlay(STILL); renderer.render(scene, camera); steps.forEach(el => { el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); }); root.classList.add('s3d-ready'); }
   else requestAnimationFrame(frame);
-  root.classList.add('s3d-ready');
 }

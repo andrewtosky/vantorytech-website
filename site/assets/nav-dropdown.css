@@ -26,3 +26,7 @@
   .nav .nav-sol-menu a:hover,.nav .nav-sol-menu a:focus-visible,.nav .nav-sol .nav-sol-menu a[aria-current="page"]{background:transparent}
 }
 @media (prefers-reduced-motion:reduce){.nav-sol-btn svg{transition:none}}
+/* short laptop screens: hide the descriptions so the whole solutions menu fits */
+@media (min-width: 881px) and (max-height: 720px){.nav .nav-sol-menu a span{display:none}}
+/* phones: let the open menu scroll, so every link can be reached on short screens */
+@media (max-width:880px){.nav{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}}

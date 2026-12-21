@@ -59,6 +59,14 @@
 .sv-job ul { margin: 4px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 18px; color: var(--ink); }
 .sv-links { margin-top: auto !important; padding-top: 8px; }
 .sv-links a { font-size: 18px; font-weight: 700; color: var(--cobalt); }
+.sv-also.sv-plain { background: #fff; }
+.sv-dept { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 28px; }
+.sv-dept h3 { font-size: 20px; font-weight: 700; color: var(--ink); }
+.sv-dept ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.sv-dept li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: #2A3350; }
+@media (max-width: 1100px) { .sv-dept { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .sv-dept { gap: 28px 18px; } .sv-dept h3 { font-size: 18px; } .sv-dept li { font-size: 15px; } }
+.sv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sv-also { background: var(--mist); scroll-margin-top: 80px; }
 .sv-also-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .sv-also-list li { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -69,6 +77,7 @@
 .sv-qa-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
 .sv-qa-grid h3 { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.35; }
 .sv-qa-grid p { margin-top: 8px; font-size: 18px; line-height: 1.6; color: #2A3350; }
+@media (min-width: 961px) { .sv-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; } }
 @media (max-width: 1100px) { .sv-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 960px) { .sv-jobs, .sv-also-list, .sv-qa-grid, .sv-four { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .sv-jobs, .sv-two, .sv-also-list, .sv-qa-grid, .sv-four { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .sv-job { padding: 24px; } .sv-also-list li { flex-direction: column; gap: 8px; } }

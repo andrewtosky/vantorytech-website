@@ -117,3 +117,13 @@
 .s3d-actions .text-link svg { display: inline-block; vertical-align: -4px; margin-left: 6px; }
 /* Phones: the six 'one system' labels sit where the last chapter's text goes, so they are hidden on phones */
 @media (max-width: 760px) { .s3d-pin[data-pin="quality"], .s3d-pin[data-pin="work"], .s3d-pin[data-pin="safety"], .s3d-pin[data-pin="health"], .s3d-pin[data-pin="energy"], .s3d-pin[data-pin="robots"] { display: none; } }
+
+/* short phones: fewer lines in the panels so they never cover the chapter text */
+@media (max-width: 760px) and (max-height: 800px) { .s3d-report[data-panel="ask"] li:nth-child(n+5) { display: none; } }
+@media (max-width: 760px) and (max-height: 720px) {
+  .s3d-report { top: 104px; padding: 14px 16px 6px; }
+  .s3d-report-sub { display: none; }
+  .s3d-report ul { margin-top: 8px; }
+  .s3d-report li { padding: 5px 0; font-size: 12px; }
+  .s3d-report[data-panel="ask"] li:nth-child(n+3) { display: none; }
+}

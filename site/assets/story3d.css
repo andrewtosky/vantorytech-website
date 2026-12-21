@@ -5,27 +5,35 @@
 .s3d-ready .s3d-canvas { opacity: 1; }
 /* giant words behind the scene */
 .s3d-words { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.s3d-word { position: absolute; left: 50%; top: 16%; transform: translateX(calc(-50% + var(--drift, 0vw))); white-space: nowrap; font-size: clamp(90px, 17vw, 300px); font-weight: 700; letter-spacing: -.055em; line-height: .9; color: rgba(14,21,48,.075); opacity: 0; transition: opacity .7s ease, color .7s ease; }
-.s3d-word.on { opacity: 1; }
+.s3d-word { position: absolute; left: 50%; top: 16%; transform: translateX(calc(-50% + var(--drift, 0vw))); white-space: nowrap; font-size: clamp(90px, 17vw, 300px); font-weight: 700; letter-spacing: -.055em; line-height: .9; color: rgba(14,21,48,.075); opacity: 0; transition: opacity .25s ease, color .7s ease; }
+.s3d-word.on { opacity: 1; transition: opacity .7s ease .2s, color .7s ease; }
 .s3d-dark .s3d-word { color: rgba(140,165,255,.07); }
 /* copy */
 .s3d-copy { position: absolute; z-index: 4; left: max(28px, calc((100vw - 1240px) / 2)); bottom: 14vh; width: min(560px, calc(100vw - 56px)); pointer-events: none; }
-.s3d-step { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.s3d-step.on { opacity: 1; transform: none; pointer-events: auto; }
+/* the old chapter fades out before the new one fades in, so two headlines never sit on top of each other */
+.s3d-step { position: absolute; left: 0; bottom: 0; width: 100%; opacity: 0; transform: translateY(26px); transition: opacity .18s ease, transform 0s linear .18s; }
+.s3d-step.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity .5s ease .16s, transform .8s cubic-bezier(.2,.7,.2,1) .16s; }
 .s3d-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #2350F5; }
 .s3d-kicker::before { content: ""; width: 28px; height: 2px; background: currentColor; }
 .s3d-step h1, .s3d-step h2 { margin: 0; font-size: clamp(36px, 4.6vw, 72px); line-height: .98; letter-spacing: -.045em; font-weight: 600; color: var(--ink); text-wrap: balance; }
-.s3d-step p { margin: 20px 0 0; max-width: 440px; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.s3d-step p { margin: 20px 0 0; max-width: 440px; font-size: 17px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+/* the small label above each headline: small, blue and with room below it (the paragraph rule above would otherwise take over) */
+.s3d-step .s3d-kicker { margin: 0 0 16px; max-width: none; font-size: 13px; line-height: 1.3; color: #2350F5; }
 .s3d-step .btn { margin-top: 26px; }
 .s3d-dark .s3d-step h1, .s3d-dark .s3d-step h2 { color: #fff; }
 .s3d-dark .s3d-step p { color: rgba(220,228,255,.75); }
-.s3d-dark .s3d-kicker { color: #8FA6FF; }
+.s3d-dark .s3d-step .s3d-kicker { color: #8FA6FF; }
 .s3d-step h1, .s3d-step h2, .s3d-step p, .s3d-kicker { transition: color .7s ease; }
 /* progress */
 .s3d-meter { position: absolute; z-index: 4; right: max(28px, calc((100vw - 1240px) / 2)); bottom: 11vh; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .s3d-bar { position: relative; width: 120px; height: 2px; background: rgba(14,21,48,.12); overflow: hidden; }
 .s3d-bar i { position: absolute; inset: 0; background: #2350F5; transform-origin: left; transform: scaleX(0); }
+/* a soft backing keeps the chapter count clear when the scene passes behind it */
 .s3d-dark .s3d-meter { color: rgba(220,228,255,.7); }
+@media (min-width: 761px) {
+  .s3d-meter { margin: 0 -14px -8px 0; padding: 8px 14px; border-radius: 999px; background: rgba(238,240,244,.86); }
+  .s3d-dark .s3d-meter { background: rgba(6,11,28,.55); }
+}
 .s3d-dark .s3d-bar { background: rgba(255,255,255,.15); }
 .s3d-hint { position: absolute; z-index: 4; left: 50%; bottom: 3.5vh; transform: translateX(-50%); margin: 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
 .s3d-hint::after { content: ""; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(var(--muted), transparent); animation: s3d-drop 1.8s ease-in-out infinite; }
@@ -45,6 +53,7 @@
   .s3d-copy { bottom: 9vh; left: 22px; width: calc(100vw - 44px); }
   .s3d-step h1, .s3d-step h2 { font-size: 34px; }
   .s3d-step p { font-size: 15px; margin-top: 12px; }
+  .s3d-step .s3d-kicker { margin: 0 0 12px; font-size: 12px; }
   .s3d-meter { top: 88px; bottom: auto; right: 22px; }
   .s3d-bar { width: 70px; }
   .s3d-word { top: 14%; font-size: 26vw; }
@@ -102,11 +111,18 @@
 .s3d-box.bad { border-color: #E2553A; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 20px rgba(226,85,58,.45); }
 /* phones: fewer labels at once so they never stack */
 @media (max-width: 760px) { .s3d-pin[data-pin="label"], .s3d-pin[data-pin="ppe"] { display: none; } }
+/* Larger screens: the bars above the story push it down on the first screen, so the opening chapter sits higher and is never cut off */
+@media (min-width: 761px) { .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child { bottom: 76px; } }
 /* Phones: the opening chapter sits at the top of the stage, so the headline is fully visible on the first screen of the homepage */
 @media (max-width: 760px) {
   .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child { bottom: auto; top: calc(104px - 91vh); top: calc(104px - 100svh + 9vh); }
   .s3d-live:not(.s3d-reduced) .s3d-copy > .s3d-step:first-child::before { content: ""; position: absolute; z-index: -1; top: 0; right: -22px; bottom: -28px; left: -22px; background: linear-gradient(180deg, rgba(238,240,244,.9) 0, rgba(238,240,244,.9) 72%, rgba(238,240,244,0) 100%); pointer-events: none; }
   .s3d-live:not(.s3d-reduced) .s3d-words > .s3d-word:first-child { visibility: hidden; }
+  /* the chapter count starts with chapter 2, so it never runs into the opening label */
+  .s3d-meter { transition: opacity .3s ease; }
+  .s3d-copy:has(> .s3d-step:first-child.on) ~ .s3d-meter { opacity: 0; }
+  /* the opening text sits at the top, so the soft backing at the bottom would only wash out the scene */
+  .s3d-stage:has(.s3d-copy > .s3d-step:first-child.on)::before { opacity: 0; }
 }
 /* Last chapter: plan button, with the results link beside or under it; the link is blue on the light no-3D list and white on the dark finale */
 .s3d-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
@@ -127,3 +143,10 @@
   .s3d-report li { padding: 5px 0; font-size: 12px; }
   .s3d-report[data-panel="ask"] li:nth-child(n+3) { display: none; }
 }
+/* short phones: a taller soft backing, so the small label and badge stay easy to read over the scene */
+@media (max-width: 760px) and (max-height: 720px) { .s3d-stage::before { background: linear-gradient(0deg, rgba(238,240,244,.97) 0, rgba(238,240,244,.9) 50%, rgba(238,240,244,0) 70%); } }
+/* short laptop screens: closer rows, so the panels end above the chapter count */
+@media (min-width: 761px) and (max-height: 720px) { .s3d-report { padding: 18px 24px 10px; } .s3d-report-sub { margin: 4px 0 10px; } .s3d-report li { padding: 7px 0; } }
+/* small phones: the results link stays on one line, and the chapter count makes way for the chapter 8 and 9 panels */
+@media (max-width: 380px) { .s3d-step .text-link { font-size: 15px; white-space: nowrap; letter-spacing: -.01em; } }
+@media (max-width: 760px) and (max-height: 720px) { .s3d-stage:has(.s3d-report.on) .s3d-meter { opacity: 0; } }

@@ -68,6 +68,8 @@
 .s3d-static .s3d-step, .s3d-reduced .s3d-step { position: relative; opacity: 1; transform: none; }
 /* keep the copy readable over the scene */
 .s3d-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .8s ease; background: linear-gradient(90deg, rgba(6,11,28,.92) 0, rgba(6,11,28,.6) 30%, rgba(6,11,28,0) 55%); }
+/* wide screens: the scene sits to the right, so fade it out before it reaches the text */
+@media (min-width: 761px) and (min-aspect-ratio: 115/100) { .s3d-stage::after { background: linear-gradient(90deg, rgba(6,11,28,.96) 0, rgba(6,11,28,.92) 36%, rgba(6,11,28,.5) 47%, rgba(6,11,28,0) 57%); } }
 .s3d-dark .s3d-stage::after { opacity: 1; }
 /* in the dark chapters, labels sit above the shading so they stay crisp */
 .s3d-dark .s3d-labels { z-index: 4; }

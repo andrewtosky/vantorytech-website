@@ -1,6 +1,9 @@
 /* Easier reading across the site: darker body text, larger buttons and labels. Loaded after each page's own styles. */
 :root { --slate: #2F3850; --slate-on-dark: #C9D3E8; }
 body { font-size: 18px; }
+
+/* No gap around the page: browsers add 8px unless told not to, which showed as a thin white frame. */
+body { margin: 0; }
 .eyebrow { font-size: 14px; letter-spacing: 0.1em; }
 .lead { font-size: max(19px, 1em); }
 .btn { font-size: 17px; min-height: 52px; }

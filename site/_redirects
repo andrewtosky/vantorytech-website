@@ -1,3 +1,7 @@
 # Careers is hidden for now. To bring it back, see "Hidden pages" in README.md.
 /careers.html  /  302!
 /careers  /  302!
+
+# The bottling line example page is hidden too: the Industries page now covers every industry. See "Hidden pages" in README.md.
+/food-and-beverage.html  /industries.html  302!
+/food-and-beverage  /industries.html  302!

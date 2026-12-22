@@ -136,7 +136,7 @@ RECALLS = {
         <h2>Check every label and date code, not just a sample</h2>
         <p>Vantory helps Australian food and drink makers catch the wrong label, a missing allergen statement or a wrong date before product leaves the site, using AI cameras on the lines you already have.</p>
         <a class="btn btn-primary" href="plan.html">Get a free solution plan</a>
-        <p>Or <a href="food-and-beverage.html" style="color:#fff">see how quality checks work on a bottling line</a>.</p>
+        <p>Or <a href="solutions.html#quality" style="color:#fff">see how quality checks work</a>.</p>
       </div>''',
 }
 
@@ -270,7 +270,7 @@ LABELLING = {
         <h2>Make sure the right label is on every pack</h2>
         <p>Vantory helps Australian food and drink makers check every label, allergen statement and date code on the line, with AI cameras that clamp on and plug in.</p>
         <a class="btn btn-primary" href="plan.html">Get a free solution plan</a>
-        <p>Or <a href="food-and-beverage.html" style="color:#fff">see how quality checks work on a bottling line</a>.</p>
+        <p>Or <a href="solutions.html#quality" style="color:#fff">see how quality checks work</a>.</p>
       </div>''',
 }
 
@@ -409,7 +409,7 @@ AI_MFG = {
     'file': 'ai-in-manufacturing.html',
     'crumb': 'AI in manufacturing',
     'topic': 'Getting started',
-    'date': '2026-12-15', 'date_text': '15 December 2026',
+    'date': '2026-12-15', 'modified': '2026-12-22', 'date_text': '22 December 2026',
     'title_tag': 'AI in Manufacturing: Practical Uses for Australian Factories',
     'h1': 'AI in manufacturing: practical uses for Australian factories',
     'description': 'Where AI actually helps in an Australian factory today, from safety and quality checks to maintenance and energy, what it costs to start, and how to run a low-risk first trial.',
@@ -481,8 +481,8 @@ AI_MFG = {
       <p>Trust is the main reason Australian businesses give for not using AI. On a factory floor, a few rules go a long way:</p>
       <ul>
         <li><strong>People stay in charge.</strong> The AI alerts, and your team decides. Automatic actions such as rejecting a pack come later, only once you trust the results.</li>
-        <li><strong>Keep data on site.</strong> Ask where video and data are processed and stored, and who can access them remotely.</li>
-        <li><strong>No face recognition.</strong> Safety and quality systems do not need to identify people. Tell your workers what the cameras do, and consult them before installing.</li>
+        <li><strong>Know where your data is kept.</strong> On your own site is the safest. If it is in the cloud, check that it is stored in Australia. Ask who can access it remotely.</li>
+        <li><strong>Keep face recognition off unless you need it.</strong> Safety and quality systems do not need to identify people. If your site has a real need, check the privacy rules first. Tell your workers what the cameras do, and consult them before installing.</li>
         <li><strong>Measure, do not assume.</strong> Ask for results on your own line before you pay for a full rollout.</li>
       </ul>
 

@@ -38,7 +38,7 @@ def build(g):
     head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description"|name="description") content=")[^"]*"', lambda m: m.group(1) + esc(d) + '"', head)
     article = {"@context": "https://schema.org", "@type": "Article", "headline": g['h1'], "description": d,
                "mainEntityOfPage": url, "inLanguage": "en-AU", "image": BASE + "assets/og-image.jpg",
-               "datePublished": g.get("date", TODAY), "dateModified": g.get("date", TODAY),
+               "datePublished": g.get("date", TODAY), "dateModified": g.get("modified", g.get("date", TODAY)),
                "author": {"@type": "Organization", "name": "Vantory Technologies", "url": BASE},
                "publisher": {"@type": "Organization", "name": "Vantory Technologies", "url": BASE}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -49,7 +49,7 @@ def build(g):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in g['faq']]}
     ld = ''.join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False) for x in (article, crumbs, faq))
     styles = tpl[styles_start:main_start]
-    styles = styles.replace('.guide-note {', '.guide-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }\n.guide-table th { text-align: left; font-size: 13px; color: var(--slate); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 2px solid var(--line); }\n.guide-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); }\n.guide-note {', 1)
+    styles = styles.replace('.guide-note {', '.guide-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; }\n.guide-table th { text-align: left; font-size: 15px; color: var(--slate); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 2px solid var(--line); }\n.guide-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink); }\n.guide-note {', 1)
     toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, esc(t)) for i, t in g['toc'])
     faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), a) for q, a in g['faq'])
     main = '''<main>

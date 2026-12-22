@@ -33,6 +33,8 @@ Ryan and Andrew may use Claude to prepare changes. Claude always works on a new 
 
 The careers page (`site/careers.html`) is hidden while we are not hiring. To bring it back: delete the two careers lines in `site/_redirects`, add `<a href="careers.html">Careers</a>` back to the header and footer menus before the Contact link, and add the page back to `site/sitemap.xml`.
 
+The bottling line example (`site/food-and-beverage.html`, with its savings calculator) is hidden because it made the site look like it was only for bottling. Its address now opens the Industries page. To bring it back: delete its two lines in `site/_redirects`, link to it again from the Solutions page, and add it back to `site/sitemap.xml`.
+
 ## Commit messages
 
 This repository is public, so keep commit messages and pull request descriptions short and factual, for example "Update Solutions page wording".

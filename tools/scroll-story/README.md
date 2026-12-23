@@ -18,6 +18,7 @@ The 3D on the homepage and on the Industries page is built from the files in thi
 - `site/assets/industries-loader.js` works the same way as the homepage loader, so keep its `<script>` tag straight after the opening `<section>` tag too.
 - Each industry is one entry in the `SETS` list in `industries3d.js`, in the same order as the panels. To add or remove an industry, change both lists and the number `N`, and change the `935vh` in the styles by 85vh for each stop.
 - Links such as `industries.html#dairy-and-eggs` open the page at that industry.
+- Some labels only show for a moment, so they are timed to the visitor. `bad` marks the faulty product on a line: until its camera comes into view, that product is always the next one to reach it. At the warehouse stop, the person waits for someone to arrive before stepping towards the forklift.
 
 ## Rebuild after editing
 

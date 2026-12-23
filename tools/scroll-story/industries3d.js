@@ -587,9 +587,11 @@ function start() {
         [zone, fill].forEach((m, i) => { m.rotation.x = -PI / 2; m.position.set(0.55, 0.014 - i * 0.003, 0); m.scale.set(1.25, 0.86, 1); lift.add(m); });
         const walker = part(c => person(c, 0, 0, 0, M.hivis)); g.add(walker);
         this.walker = walker;
-        return t => {
-          // the forklift rolls in and stops; the person steps into its zone, then back out
-          const k = (t * 0.11) % 1, go = ease(seg(k, 0, 0.16)) - ease(seg(k, 0.86, 1)), step = ease(seg(k, 0.16, 0.3)) - ease(seg(k, 0.6, 0.74));
+        let k = 0.16;
+        return (t, dt, here) => {
+          // the forklift rolls in and stops; the person waits until someone arrives at this stop, steps into its zone, then back out
+          if (here || k < 0.16 || k > 0.2) k = (k + dt * 0.11) % 1;
+          const go = ease(seg(k, 0, 0.16)) - ease(seg(k, 0.86, 1)), step = ease(seg(k, 0.16, 0.3)) - ease(seg(k, 0.6, 0.74));
           lift.position.set(lerp(1.2, 1.75, go), 0, -1.35); walker.position.set(4.15 - step * 0.35, Math.abs(Math.sin(step * 9)) * 0.02, lerp(-3.75, -2.15, step)); walker.rotation.y = -PI / 2 - 0.25 - step * 0.45;
           const near = step > 0.55; this.near = near;
           ringMat.color.setHex(near ? 0xE2553A : 0x4D73FF); fillMat.opacity = near ? 0.13 + 0.05 * Math.sin(t * 7) : 0;
@@ -614,13 +616,24 @@ function start() {
     // products: one repeated shape per kind and finish
     const byKind = {}; d.line.forEach((k, n) => (byKind[k] = byKind[k] || []).push(n));
     const fleets = Object.keys(byKind).map(k => ({ at: byKind[k], meshes: shapesOf(k).map(s => { const m = new THREE.InstancedMesh(s.geo, s.mat, byKind[k].length); m.castShadow = s.cast; m.receiveShadow = true; m.frustumCulled = false; g.add(m); return m; }) }));
-    return { g, x: i * S, d, tick, gate, end, fleets, items: d.line.map((k, n) => ({ x: 0, on: true, kind: KINDS[k], turn: (((n * 37) % 7) - 3) * 0.02 })) };
+    return { g, x: i * S, d, tick, gate, end, fleets, items: d.line.map((k, n) => ({ slot: n, x: 0, on: true, kind: KINDS[k], turn: (((n * 37) % 7) - 3) * 0.02 })) };
   });
   const GAP = S / 10;
+  let fresh = true; // the first picture, or the first after a jump: nothing has been seen yet, so anything can move
+  const offScreen = x => { const o = toScreen(corner.set(x, BELT_Y, 0), [0, 0]), m = view.pxPerUnit * 0.5; return o[0] < -m || o[0] > view.w + m; };
+  // Until a stop's camera comes into view, its faulty product is always the next one to reach that camera, so the label shows
+  // as soon as someone arrives. It gets there by trading places with another product, and only while both are off screen.
+  function lineUpFault(s) {
+    const from = s.gate - 0.69, bad = s.items[s.d.bad], next = s.items.find(it => it.x > from && it.x <= from + GAP);
+    if (!next || next === bad || !(fresh || (offScreen(s.x + bad.x) && offScreen(s.x + next.x)))) return;
+    [bad.slot, next.slot, bad.x, next.x] = [next.slot, bad.slot, next.x, bad.x];
+  }
   function moveProducts(s, t) {
+    s.items.forEach(it => { it.x = -S / 2 + ((it.slot * GAP + t * 0.34) % S); });
+    if (s.d.bad !== undefined) lineUpFault(s);
     s.fleets.forEach(f => {
       f.at.forEach((n, j) => {
-        const it = s.items[n]; it.x = -S / 2 + ((n * GAP + t * 0.34) % S);
+        const it = s.items[n];
         it.on = it.x > -S / 2 + 0.36 && it.x < Math.min(S / 2 - 0.36, s.end - 0.1);
         mtx.compose(spot.set(it.x, BELT_Y, 0), q0.setFromAxisAngle(UP, it.turn), it.on ? one : tiny);
         f.meshes.forEach(m => m.setMatrixAt(j, mtx));
@@ -702,6 +715,7 @@ function start() {
     for (let i = 0; i < 8; i++) { const a = i & 1 ? hx : -hx, b = i & 4 ? hz : -hz; corner.set(cx + a * c + b * s, cy + (i & 2 ? hy : -hy), cz - a * s + b * c); toScreen(corner, o); x0 = Math.min(x0, o[0]); x1 = Math.max(x1, o[0]); y0 = Math.min(y0, o[1]); y1 = Math.max(y1, o[1]); }
     boxEl.style.transform = 'translate(' + (x0 - 4).toFixed(1) + 'px,' + (y0 - 4).toFixed(1) + 'px)'; boxEl.style.width = (x1 - x0 + 8).toFixed(1) + 'px'; boxEl.style.height = (y1 - y0 + 8).toFixed(1) + 'px';
   }
+  const AT_STOP = 0.2; // this close to a stop counts as being there: its label can show
   let active = -1, cut = 0;
   const keepClear = () => { const c = Math.max(0, Math.round(stage.getBoundingClientRect().bottom - window.innerHeight)); if (c !== cut) { cut = c; stage.style.setProperty('--ind-cut', c + 'px'); } };
   function overlay(s, dragPx) {
@@ -721,7 +735,7 @@ function start() {
     if (bar) bar.style.transform = 'scaleX(' + clamp((s - 0.5) / N, 0, 1).toFixed(4) + ')';
     if (hint) hint.style.opacity = s > 0.12 ? 0 : 1;
     // the label and the detection box belong to the industry in view
-    const set = sets[k - 1], show = !!set && off < 0.2; let boxed = false, bad = false, pinAt = set && set.d.pin, pinOn = !!pinAt;
+    const set = sets[k - 1], show = !!set && off < AT_STOP; let boxed = false, bad = false, pinAt = set && set.d.pin, pinOn = !!pinAt;
     if (show) {
       if (set.d.empty) { drawBox(set.x + GX, BELT_Y + 0.23, 0, 0.27, 0.22, 0.2); boxed = true; }
       else if (set.d.walker) { const w = set.d.walker.position; pinAt = corner.set(w.x, 1.98, w.z); pinOn = set.d.near; if (pinOn) { const p = pinAt.clone(); drawBox(set.x + w.x, 0.95, w.z, 0.32, 0.98, 0.32); pinAt = p; boxed = bad = true; } }
@@ -760,10 +774,11 @@ function start() {
   const warm = () => { sets.forEach(s => { s.g.visible = true; }); return renderer.compileAsync ? renderer.compileAsync(scene, camera).catch(() => {}) : Promise.resolve(); };
   // someone who scrolled before the 3D arrived glides on from the opening; a page reopened further along starts there
   let target = stopAt(progress()), current = target < 1 ? 0 : target, visible = true, last = performance.now(), clock = 0, drawn = 0, drag = 0, dragTo = 0;
-  function render(s, t) {
+  function render(s, t, dt = 0) {
     cameraAt(s, drag / view.pxPerUnit);
     const cx = (Math.max(1, s) - 1) * S, reach = s < 1 ? lerp(46, 13, clamp(s, 0, 1)) : view.d * 0.6 + 7.5;
-    sets.forEach(set => { set.g.visible = Math.abs(set.x - cx) < reach; if (!set.g.visible) return; if (set.tick) set.tick(t); moveProducts(set, t); });
+    sets.forEach((set, i) => { if (set.tick) set.tick(t, dt, Math.abs(s - i - 1) < AT_STOP); set.g.visible = Math.abs(set.x - cx) < reach; if (set.g.visible) moveProducts(set, t); });
+    fresh = false;
     overlay(s, drag);
     renderer.render(scene, camera);
   }
@@ -772,7 +787,7 @@ function start() {
     if (visible) {
       clock += dt; target = stopAt(progress()); current += (target - current) * (1 - Math.exp(-dt * 7.5)); if (Math.abs(target - current) < 0.0004) current = target;
       drag += (dragTo - drag) * (1 - Math.exp(-dt * 16));
-      render(current, clock); keepClear();
+      render(current, clock, dt); keepClear();
       // fade the scene in once its first frames are drawn, so it never appears half ready
       if (drawn < 3 && ++drawn === 3) root.classList.add('ind-ready');
     }
@@ -800,7 +815,7 @@ function start() {
   root.querySelector('.ind-track').addEventListener('focusin', e => { const i = panels.indexOf(e.target.closest('.ind-panel')); if (i >= 0 && i !== near()) goTo(i, 'auto'); });
   stage.addEventListener('scroll', () => { stage.scrollLeft = 0; stage.scrollTop = 0; });
   // links such as industries.html#dairy-and-eggs open on that industry
-  const jump = () => { const i = location.hash.length > 1 ? panels.findIndex(el => el.id === decodeURIComponent(location.hash.slice(1))) : -1; if (i > 0) { goTo(i, 'auto'); current = target = stopAt(progress()); } };
+  const jump = () => { const i = location.hash.length > 1 ? panels.findIndex(el => el.id === decodeURIComponent(location.hash.slice(1))) : -1; if (i > 0) { goTo(i, 'auto'); current = target = stopAt(progress()); fresh = true; } };
   window.addEventListener('hashchange', jump); jump();
   warm();
   new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { rootMargin: '100px' }).observe(root);

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solutions page pictures</title>
+<style>
+body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; background: #fff; color: #0E1530; }
+canvas { display: block; max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<p id="note">Loading</p>
+<canvas id="c" width="800" height="600"></canvas>
+<script type="module">
+import { makeStudio } from './studio.js';
+import { SCENES } from './scenes.js';
+const canvas = document.getElementById('c'), note = document.getElementById('note'), studio = makeStudio(canvas);
+const blob = () => new Promise(r => canvas.toBlob(r, 'image/png'));
+// make(name, width, height, samples) draws one picture and saves it next to the server's output folder
+window.make = async (name, W = 800, H = 600, N = 48, over = {}) => {
+  const t = performance.now(), info = await studio.shoot(Object.assign(SCENES[name](), over), W, H, N, (i, n) => { note.textContent = name + ' ' + i + ' of ' + n; });
+  await fetch('/' + name + '.png', { method: 'POST', body: await blob() });
+  await fetch('/' + name + '.json', { method: 'POST', body: JSON.stringify(info) });
+  note.textContent = name + ' saved'; return name + ' ' + Math.round(performance.now() - t) + ' ms ' + JSON.stringify(info.pins);
+};
+window.names = Object.keys(SCENES);
+note.textContent = 'Ready: ' + window.names.join(', ');
+</script>
+</body>
+</html>

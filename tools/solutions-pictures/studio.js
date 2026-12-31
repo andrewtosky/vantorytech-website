@@ -35,8 +35,8 @@ export function makeStudio(canvas) {
       float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       void main() {
         vec4 s = texture2D(a, vUv) / n;
-        // where the picture has to melt into the page, shadows on the floor fade out before they reach the edge (solid objects do not)
-        if (edge > 0.0) { vec2 m = min(vUv, 1.0 - vUv); s *= mix(smoothstep(0.0, edge, m.x) * smoothstep(0.0, edge, m.y), 1.0, smoothstep(0.6, 0.95, s.a)); }
+        // where the picture has to melt into the page, the faint outer part of the floor shadow is dropped, so no box shows around it (solid objects stay as they are)
+        if (edge > 0.0) { vec2 m = min(vUv, 1.0 - vUv); s *= mix(smoothstep(0.012, 0.1, s.a) * smoothstep(0.0, edge, m.x) * smoothstep(0.0, edge, m.y), 1.0, smoothstep(0.6, 0.95, s.a)); }
         vec3 back = mix(low, top, smoothstep(0.0, 1.0, vUv.y));
         back = mix(back, glow, 1.0 - smoothstep(0.0, at.z, length((vUv - at.xy) * vec2(aspect, 1.0))));
         vec3 c = neutral(s.rgb * exposure) + back * (1.0 - clamp(s.a, 0.0, 1.0));

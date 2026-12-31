@@ -43,7 +43,7 @@ export const SCENES = {
     person(b, -4.35, 0, 2.55, -0.75, { left: [0.36, 1.2, -0.13], right: [0.34, 1.17, 0.15], headTilt: -0.26 }); b.at(-4.35, 0, 2.55, -0.75, () => b.at(0.42, 1.22, 0.01, 0, g => { g.rotation.set(0, 0, 0.95); b.box(M.graphite, 0.3, 0.026, 0.42, 0, 0, 0, 0.02); b.box(P.blueGlow, 0.26, 0.004, 0.38, 0, 0.0145, 0, 0.002); }));
     forklift(b, 4.2, 0, 2.62, PI + 0.08); disc(b, P.zoneFill, 3.2, 0.012, 2.6, 1.5, 1.42, 0.86); ring(b, P.zoneLine, 3.2, 0.016, 2.6, 1.5, 1.57, 1.42, 0.86); person(b, 1.35, 0, 2.95, 0.35, { step: 1, left: [0.26, 1.1, -0.24], right: [-0.14, 0.9, 0.34] });
     cctv(b, 6.3, 0, 2.0, 2.75, [2.6, 0, 2.7], { spread: 0 }); plant(b, -5.75, 0, 2.6, 1.1); plant(b, -1.75, 0, -3.95, 1.0);
-    return { root: b.root, ...fit(b.root, { az: 27, el: 27, fov: 16, aspect: 1.5, pad: { l: 0.035, r: 0.035, t: 0.07, b: 0.035 } }), reach: 10.5, aperture: 0.05, back: { glow: 0xE4EAF7, edge: 0.16 }, pins: { quality: V(C, 2.12, Z), workstations: V(-3.9, 2.56, -2.3), machines: V(0.52, 1.6, -2.7), energy: V(3.52, 2.76, -3.95), safety: V(1.35, 1.9, 2.95), assistant: V(-4.35, 1.95, 2.55), 'control-tower': V(-6.2, 2.1, -1.5) } };
+    return { root: b.root, ...fit(b.root, { az: 27, el: 27, fov: 16, aspect: 1.5, pad: { l: 0.035, r: 0.035, t: 0.07, b: 0.035 } }), reach: 10.5, aperture: 0.05, back: { glow: 0xE4EAF7, edge: 0.05 }, pins: { quality: V(C, 2.12, Z), workstations: V(-3.9, 2.56, -2.3), machines: V(0.52, 1.6, -2.7), energy: V(3.52, 2.76, -3.95), safety: V(1.35, 1.9, 2.95), assistant: V(-4.35, 1.95, 2.55), 'control-tower': V(-6.2, 2.1, -1.5) } };
   },
 
   // a person steps into a forklift's path, seen by the CCTV
